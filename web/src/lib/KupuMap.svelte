@@ -63,6 +63,12 @@
   const LABEL_BUDGET_FULL_AT = 8;
   /** Clear space kept around each word label, in px. */
   const LABEL_CLEARANCE = { x: 8, y: 4 };
+  /** Phones (narrower than SMALL_SCREEN px) get sparser labels and more space around theme names. */
+  const SMALL_SCREEN = 640;
+  const SMALL_LABEL_AREA = 11000;
+  const SMALL_LABEL_CLEARANCE = { x: 12, y: 7 };
+  const SMALL_THEME_CLEARANCE = { x: 10, y: 10 };
+  const small = () => width < SMALL_SCREEN;
   const PADDING = 24;
 
   let container: HTMLDivElement;
@@ -259,7 +265,10 @@
         x1: x + half + 2,
         y1: y + halfH + 2,
       };
-      if (!boxes.some((o) => box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0)) boxes.push(box);
+      const c = small() ? SMALL_THEME_CLEARANCE : { x: 0, y: 0 };
+      const clear = (o: Rect) =>
+        box.x0 - c.x < o.x1 && box.x1 + c.x > o.x0 && box.y0 - c.y < o.y1 && box.y1 + c.y > o.y0;
+      if (!boxes.some(clear)) boxes.push(box);
     }
     return boxes;
   }
@@ -351,10 +360,10 @@
       width,
       height,
       budget: Math.round(
-        Math.min(LABEL_MAX, (width * height) / LABEL_AREA) *
+        Math.min(LABEL_MAX, (width * height) / (small() ? SMALL_LABEL_AREA : LABEL_AREA)) *
           (themes.length ? Math.min(1, Math.max(0.4, transform.k / LABEL_BUDGET_FULL_AT)) : 1),
       ),
-      clearance: LABEL_CLEARANCE,
+      clearance: small() ? SMALL_LABEL_CLEARANCE : LABEL_CLEARANCE,
       fontSize: FONT_SIZE,
       measure,
       forced,
