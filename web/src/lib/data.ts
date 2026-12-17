@@ -21,6 +21,7 @@ export interface Corpus {
 }
 
 export const CORPORA: Corpus[] = [
+  // Only the default is shown; others stay reachable with #c=<id> in the URL.
   {
     id: 'niupepa',
     name: 'Niupepa',
@@ -41,7 +42,7 @@ export const CORPORA: Corpus[] = [
   },
 ];
 
-export const DEFAULT_CORPUS = CORPORA[0];
+export const DEFAULT_CORPUS = CORPORA.find((c) => c.id === 'te-ara-tsne')!;
 
 export function findCorpus(id: string | null | undefined): Corpus | undefined {
   return CORPORA.find((c) => c.id === id);

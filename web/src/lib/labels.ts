@@ -30,6 +30,15 @@ export interface PlaceOptions {
   measure: (text: string, emphasis: boolean) => number;
   /** Always labelled, in order, before anything else (selection, hover). */
   forced?: LabelCandidate[];
+  /** Screen areas already taken (e.g. theme names); labels avoid them. */
+  blocked?: Rect[];
+}
+
+export interface Rect {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
 }
 
 const PAD = 2;
@@ -43,21 +52,21 @@ const CELL = 64;
  * with one already placed, or fall off screen, are skipped.
  */
 export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
-  const { width, height, budget, fontSize, measure, forced = [] } = opts;
+  const { width, height, budget, fontSize, measure, forced = [], blocked = [] } = opts;
   const cols = Math.max(1, Math.ceil(width / CELL));
   const rows = Math.max(1, Math.ceil(height / CELL));
   const grid: LabelBox[][] = Array.from({ length: cols * rows }, () => []);
   const placed: LabelBox[] = [];
   const seen = new Set<Kupu>();
 
-  const cellRange = (b: LabelBox) => [
+  const cellRange = (b: Rect) => [
     Math.max(0, Math.floor(b.x0 / CELL)),
     Math.min(cols - 1, Math.floor(b.x1 / CELL)),
     Math.max(0, Math.floor(b.y0 / CELL)),
     Math.min(rows - 1, Math.floor(b.y1 / CELL)),
   ];
 
-  const collides = (b: LabelBox) => {
+  const collides = (b: Rect) => {
     const [cx0, cx1, cy0, cy1] = cellRange(b);
     for (let cy = cy0; cy <= cy1; cy++) {
       for (let cx = cx0; cx <= cx1; cx++) {
@@ -87,6 +96,14 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
   };
 
   const onScreen = (b: LabelBox) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= width && b.y1 <= height;
+
+  for (const r of blocked) {
+    const [cx0, cx1, cy0, cy1] = cellRange(r);
+    const b = r as LabelBox; // only its rectangle is used for collisions
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) grid[cy * cols + cx].push(b);
+    }
+  }
 
   for (const c of forced) {
     if (seen.has(c.item)) continue;

@@ -6,21 +6,46 @@
   import { quadtree, type Quadtree } from 'd3-quadtree';
   import type { Kupu } from './data';
   import { colourBins, colourFor, type ColourBin } from './colour';
-  import { placeLabels, type LabelBox, type LabelCandidate } from './labels';
+  import { placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
+  import type { Theme } from './themes';
 
   let {
     items,
     selected,
+    highlight = [],
+    themes = [],
+    showThemes = true,
+    activeTheme = null,
     onselect,
+    onthemeselect = () => {},
   }: {
     items: Kupu[];
     selected: Kupu | null;
+    /** Words to ring and label ahead of others (e.g. a tour stop's cluster). */
+    highlight?: Kupu[];
+    themes?: Theme[];
+    /** Draw every theme's outline and name (the active theme is always drawn). */
+    showThemes?: boolean;
+    activeTheme?: Theme | null;
     onselect: (k: Kupu | null) => void;
+    onthemeselect?: (t: Theme) => void;
   } = $props();
 
+  interface ThemeBox extends Rect {
+    theme: Theme;
+    x: number;
+    y: number;
+  }
+
   const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-  const FONT_SIZE = 13;
+  const FONT_SIZE = 15;
   const MAX_DPR = 2;
+  /**
+   * With the themes layer on, the zoomed-out map is labelled only by theme
+   * names. Word labels fade in between these zoom levels (1 = whole map).
+   */
+  const WORD_LABELS_FROM = 2;
+  const WORD_LABELS_FULL = 3.5;
   const PADDING = 24;
 
   let container: HTMLDivElement;
@@ -40,6 +65,7 @@
   let bins: ColourBin[] = [];
   let hovered: Kupu | null = null;
   let labelBoxes: LabelBox[] = [];
+  let themeBoxes: ThemeBox[] = [];
   let frame = 0;
   let lastPointerType = 'mouse';
   const widthCache = new Map<string, number>();
@@ -114,6 +140,105 @@
     return w;
   }
 
+  const THEME_FONT = `600 13px ${FONT_FAMILY}`;
+  const THEME_PAD = 12;
+  /** Theme names are drawn as pills so they read as regions, not words. */
+  const PILL_PAD_X = 9;
+  const PILL_HALF_H = 11;
+  const THEME_GOLD = '#ffd278';
+
+  /**
+   * Draw theme outlines (a rounded, padded convex hull) and work out where
+   * their names go. Names are placed above each outline, active theme first,
+   * then larger themes, skipping any that would overlap.
+   */
+  function drawThemes(s: number, ox: number, oy: number): ThemeBox[] {
+    const visible = showThemes ? themes : activeTheme ? [activeTheme] : [];
+    if (visible.length === 0) return [];
+    const order = [...visible].sort(
+      (a, b) => Number(b === activeTheme) - Number(a === activeTheme) || b.members.length - a.members.length,
+    );
+    const boxes: ThemeBox[] = [];
+    for (const t of order) {
+      const active = t === activeTheme;
+      const cx = ox + s * t.centroid[0];
+      const cy = oy + s * t.centroid[1];
+      const pts = t.hull.map(([x, y]) => {
+        const sx = ox + s * x;
+        const sy = oy + s * y;
+        const dx = sx - cx;
+        const dy = sy - cy;
+        const d = Math.hypot(dx, dy) || 1;
+        return [sx + (dx / d) * THEME_PAD, sy + (dy / d) * THEME_PAD] as [number, number];
+      });
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const [x, y] of pts) {
+        minX = Math.min(minX, x);
+        minY = Math.min(minY, y);
+        maxX = Math.max(maxX, x);
+        maxY = Math.max(maxY, y);
+      }
+      if (pts.length < 3) {
+        const r = Math.max(THEME_PAD, ...pts.map(([x, y]) => Math.hypot(x - cx, y - cy)));
+        minX = cx - r;
+        maxX = cx + r;
+        minY = cy - r;
+        maxY = cy + r;
+      }
+      if (maxX < 0 || maxY < 0 || minX > width || minY > height) continue;
+
+      ctx.beginPath();
+      if (pts.length < 3) {
+        ctx.arc(cx, cy, (maxX - minX) / 2, 0, Math.PI * 2);
+      } else {
+        // Smooth closed curve through the midpoints of the hull's edges.
+        const mid = (a: number[], b: number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const start = mid(pts[pts.length - 1], pts[0]);
+        ctx.moveTo(start[0], start[1]);
+        for (let i = 0; i < pts.length; i++) {
+          const next = mid(pts[i], pts[(i + 1) % pts.length]);
+          ctx.quadraticCurveTo(pts[i][0], pts[i][1], next[0], next[1]);
+        }
+        ctx.closePath();
+      }
+      ctx.fillStyle = active ? 'rgba(255, 210, 120, 0.10)' : 'rgba(255, 210, 120, 0.035)';
+      ctx.fill();
+      ctx.setLineDash(active ? [] : [4, 4]);
+      ctx.lineWidth = active ? 1.5 : 1;
+      ctx.strokeStyle = active ? 'rgba(255, 210, 120, 0.9)' : 'rgba(255, 210, 120, 0.3)';
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Name, centred above the outline (or just inside the top edge if off screen).
+      const w = measureTheme(t.name);
+      const half = w / 2 + PILL_PAD_X;
+      const x = Math.min(Math.max(cx, half + 4), width - half - 4);
+      const y = Math.max(minY - PILL_HALF_H - 2, PILL_HALF_H + 4);
+      const box: ThemeBox = {
+        theme: t,
+        x,
+        y,
+        x0: x - half - 2,
+        y0: y - PILL_HALF_H - 2,
+        x1: x + half + 2,
+        y1: y + PILL_HALF_H + 2,
+      };
+      if (!boxes.some((o) => box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0)) boxes.push(box);
+    }
+    return boxes;
+  }
+
+  function measureTheme(text: string): number {
+    const key = 't:' + text;
+    let w = widthCache.get(key);
+    if (w === undefined) {
+      ctx.font = THEME_FONT;
+      w = ctx.measureText(text).width;
+      widthCache.set(key, w);
+    }
+    return w;
+  }
+
   function font(emphasis: boolean) {
     return emphasis ? `600 ${FONT_SIZE * 1.25}px ${FONT_FAMILY}` : `${FONT_SIZE}px ${FONT_FAMILY}`;
   }
@@ -130,6 +255,8 @@
     const oy = transform.y + transform.k * base.y;
     const rMax = radius(items[0]?.count ?? 1);
 
+    themeBoxes = drawThemes(s, ox, oy);
+
     // Points, one path per colour bin.
     for (const bin of bins) {
       ctx.beginPath();
@@ -144,6 +271,18 @@
       ctx.fillStyle = bin.colour;
       ctx.fill();
     }
+
+    // Rings for highlighted words.
+    ctx.beginPath();
+    for (const k of highlight) {
+      const [sx, sy] = toScreen(k);
+      const r = radius(k.count) + 2.5;
+      ctx.moveTo(sx + r, sy);
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    }
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(255, 210, 120, 0.9)';
+    ctx.stroke();
 
     // Highlight rings for hover and selection.
     for (const k of [hovered, selected]) {
@@ -168,7 +307,17 @@
       const [x, y] = toScreen(k);
       forced.push({ item: k, x, y, r: radius(k.count) + 3 });
     }
+    const wordAlpha =
+      showThemes && themes.length
+        ? Math.min(1, Math.max(0, (transform.k - WORD_LABELS_FROM) / (WORD_LABELS_FULL - WORD_LABELS_FROM)))
+        : 1;
+    const alwaysLabelled = new Set<Kupu>(highlight);
     function* candidates(): Generator<LabelCandidate> {
+      for (const k of highlight) {
+        const [x, y] = toScreen(k);
+        yield { item: k, x, y, r: radius(k.count) + 2.5 };
+      }
+      if (wordAlpha === 0) return;
       for (const k of items) {
         const x = ox + s * k.x;
         const y = oy + s * k.y;
@@ -183,6 +332,7 @@
       fontSize: FONT_SIZE,
       measure,
       forced,
+      blocked: themeBoxes,
     });
 
     ctx.textBaseline = 'middle';
@@ -194,10 +344,36 @@
       ctx.fillStyle = '#fff';
       for (const b of labelBoxes) {
         if (b.emphasis !== emphasis) continue;
+        ctx.globalAlpha = emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
         ctx.strokeText(b.item.label, b.x, b.y);
         ctx.fillText(b.item.label, b.x, b.y);
       }
     }
+    ctx.globalAlpha = 1;
+
+    // Theme names on top of everything, as gold pills (solid for the open theme).
+    ctx.font = THEME_FONT;
+    ctx.textAlign = 'center';
+    for (const b of themeBoxes) {
+      const active = b.theme === activeTheme;
+      ctx.beginPath();
+      ctx.roundRect(b.x0 + 2, b.y0 + 2, b.x1 - b.x0 - 4, b.y1 - b.y0 - 4, PILL_HALF_H);
+      ctx.fillStyle = active ? THEME_GOLD : 'rgba(28, 22, 10, 0.92)';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = active ? THEME_GOLD : 'rgba(255, 210, 120, 0.65)';
+      ctx.stroke();
+      ctx.fillStyle = active ? '#1a1206' : THEME_GOLD;
+      ctx.fillText(b.theme.name, b.x, b.y + 0.5);
+    }
+    ctx.textAlign = 'start';
+  }
+
+  function pickTheme(px: number, py: number): Theme | null {
+    for (const b of themeBoxes) {
+      if (px >= b.x0 - 4 && px <= b.x1 + 4 && py >= b.y0 - 4 && py <= b.y1 + 4) return b.theme;
+    }
+    return null;
   }
 
   /** The word under a screen point: a label first, then the nearest point. */
@@ -242,14 +418,38 @@
     return [width / 2, width < 640 ? height * 0.38 : height / 2];
   }
 
-  export function flyTo(k: Kupu, minZoom = 8) {
+  /**
+   * Animate so `k` sits at the focus point. By default zooms in to at least
+   * `minZoom`; pass `zoom` to use an exact zoom level instead.
+   */
+  export function flyTo(k: Kupu, opts: { zoom?: number; minZoom?: number } = {}) {
     if (!canvasSel || width === 0) return;
-    const scale = Math.max(transform.k, minZoom);
+    const scale = opts.zoom ?? Math.max(transform.k, opts.minZoom ?? 8);
     const [fx, fy] = focusPoint();
     const t = zoomIdentity
       .translate(fx, fy)
       .scale(scale)
       .translate(-(base.k * k.x + base.x), -(base.k * k.y + base.y));
+    canvasSel
+      .transition()
+      .duration(reducedMotion() ? 0 : 750)
+      .call(zoomer.transform, t);
+  }
+
+  /** Animate to fit a world-space box (e.g. a theme) around the focus point. */
+  export function flyToBounds(b: { x0: number; y0: number; x1: number; y1: number }) {
+    if (!canvasSel || width === 0) return;
+    const narrow = width < 640;
+    // On phones the bottom of the screen is taken by a card.
+    const availW = width * 0.8;
+    const availH = (narrow ? height * 0.45 : height * 0.7);
+    const bw = Math.max(b.x1 - b.x0, 1e-6) * base.k;
+    const bh = Math.max(b.y1 - b.y0, 1e-6) * base.k;
+    const scale = Math.min(40, Math.max(1, Math.min(availW / bw, availH / bh)));
+    const [fx, fy] = focusPoint();
+    const cx = base.k * (b.x0 + b.x1) / 2 + base.x;
+    const cy = base.k * (b.y0 + b.y1) / 2 + base.y;
+    const t = zoomIdentity.translate(fx, fy).scale(scale).translate(-cx, -cy);
     canvasSel
       .transition()
       .duration(reducedMotion() ? 0 : 750)
@@ -281,9 +481,13 @@
     schedule();
   });
 
-  // Redraw when the selection changes.
+  // Redraw when the selection, highlights or themes change.
   $effect(() => {
     void selected;
+    void highlight;
+    void themes;
+    void showThemes;
+    void activeTheme;
     schedule();
   });
 
@@ -324,10 +528,12 @@
   function onpointermove(e: PointerEvent) {
     lastPointerType = e.pointerType;
     if (e.pointerType !== 'mouse' || e.buttons !== 0) return;
-    const k = pick(...localPoint(e));
+    const p = localPoint(e);
+    const overTheme = pickTheme(...p) !== null;
+    const k = overTheme ? null : pick(...p);
+    canvas.style.cursor = k || overTheme ? 'pointer' : '';
     if (k !== hovered) {
       hovered = k;
-      canvas.style.cursor = k ? 'pointer' : '';
       schedule();
     }
   }
@@ -341,7 +547,10 @@
   }
 
   function onclick(e: MouseEvent) {
-    onselect(pick(...localPoint(e)));
+    const p = localPoint(e);
+    const t = pickTheme(...p);
+    if (t) onthemeselect(t);
+    else onselect(pick(...p));
   }
 </script>
 
@@ -352,7 +561,7 @@
     {onpointermove}
     {onpointerleave}
     {onclick}
-    aria-label="Map of kupu. Drag to pan, scroll or pinch to zoom, tap a word to select it."
+    aria-label="Pūmotomoto, a map of kupu. Drag to pan, scroll or pinch to zoom, tap a word to select it."
   ></canvas>
 </div>
 

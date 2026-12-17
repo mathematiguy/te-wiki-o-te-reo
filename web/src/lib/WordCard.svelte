@@ -16,7 +16,7 @@
   const nearby = $derived(nearestInLayout(items, kupu, 8));
 </script>
 
-<section class="card" aria-label="Selected word">
+<section class="card" aria-label="Selected word" data-tour="card">
   <header>
     <h2>{kupu.label}</h2>
     <button class="close" onclick={onclose} aria-label="Close">×</button>

@@ -47,4 +47,9 @@ describe('placeLabels', () => {
       ['alpha', false],
     ]);
   });
+
+  it('avoids blocked areas', () => {
+    const blocked = [{ x0: 0, y0: 90, x1: 400, y1: 110 }];
+    expect(placeLabels([{ item: a, x: 100, y: 100, r: 2 }], { ...opts, blocked })).toEqual([]);
+  });
 });
