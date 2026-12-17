@@ -195,19 +195,18 @@
     border-radius: 8px;
     cursor: pointer;
   }
-  .skip {
-    padding: 0 4px;
-    color: #999;
-    background: none;
-    border: none;
-  }
-  .skip:hover {
-    color: #fff;
-  }
+  /* Skip is a full button, as easy to see as Back: leaving the tour should never be hidden. */
+  .skip,
   .back {
-    color: #ddd;
+    color: #eee;
     background: #222;
-    border: 1px solid #444;
+    border: 1px solid #666;
+  }
+  .skip:hover,
+  .back:hover {
+    color: #fff;
+    background: #333;
+    border-color: #888;
   }
   .next {
     color: #fff;
@@ -219,7 +218,6 @@
     background: #d4473a;
   }
 
-  /* Keep clear of the zoom buttons in the bottom-right corner. */
   @media (max-width: 639px) {
     /* The labelled buttons fill the bottom right on phones, so this step's card goes up top. */
     .tour.bottom.beside-controls {
