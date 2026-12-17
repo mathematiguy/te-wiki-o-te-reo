@@ -1,0 +1,111 @@
+import type { Kupu } from './data';
+
+export interface LabelCandidate {
+  item: Kupu;
+  /** Screen position of the point, and its radius in px. */
+  x: number;
+  y: number;
+  r: number;
+}
+
+export interface LabelBox {
+  item: Kupu;
+  /** Text anchor (left edge, vertical middle). */
+  x: number;
+  y: number;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  emphasis: boolean;
+}
+
+export interface PlaceOptions {
+  width: number;
+  height: number;
+  /** Maximum number of non-forced labels. */
+  budget: number;
+  fontSize: number;
+  /** Measures label text at the given font size. */
+  measure: (text: string, emphasis: boolean) => number;
+  /** Always labelled, in order, before anything else (selection, hover). */
+  forced?: LabelCandidate[];
+}
+
+const PAD = 2;
+const GAP = 3;
+const CELL = 64;
+
+/**
+ * Greedy collision-free label placement. Candidates are taken in the order
+ * given (callers pass them most-frequent first), and each label goes to the
+ * right of its point, or to the left if that is blocked. Labels that collide
+ * with one already placed, or fall off screen, are skipped.
+ */
+export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
+  const { width, height, budget, fontSize, measure, forced = [] } = opts;
+  const cols = Math.max(1, Math.ceil(width / CELL));
+  const rows = Math.max(1, Math.ceil(height / CELL));
+  const grid: LabelBox[][] = Array.from({ length: cols * rows }, () => []);
+  const placed: LabelBox[] = [];
+  const seen = new Set<Kupu>();
+
+  const cellRange = (b: LabelBox) => [
+    Math.max(0, Math.floor(b.x0 / CELL)),
+    Math.min(cols - 1, Math.floor(b.x1 / CELL)),
+    Math.max(0, Math.floor(b.y0 / CELL)),
+    Math.min(rows - 1, Math.floor(b.y1 / CELL)),
+  ];
+
+  const collides = (b: LabelBox) => {
+    const [cx0, cx1, cy0, cy1] = cellRange(b);
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        for (const o of grid[cy * cols + cx]) {
+          if (b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0) return true;
+        }
+      }
+    }
+    return false;
+  };
+
+  const insert = (b: LabelBox) => {
+    const [cx0, cx1, cy0, cy1] = cellRange(b);
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) grid[cy * cols + cx].push(b);
+    }
+    placed.push(b);
+    seen.add(b.item);
+  };
+
+  const box = (c: LabelCandidate, side: 1 | -1, emphasis: boolean): LabelBox => {
+    const size = emphasis ? fontSize * 1.25 : fontSize;
+    const w = measure(c.item.label, emphasis);
+    const x = side === 1 ? c.x + c.r + GAP : c.x - c.r - GAP - w;
+    const h = size / 2;
+    return { item: c.item, x, y: c.y, x0: x - PAD, y0: c.y - h - PAD, x1: x + w + PAD, y1: c.y + h + PAD, emphasis };
+  };
+
+  const onScreen = (b: LabelBox) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= width && b.y1 <= height;
+
+  for (const c of forced) {
+    if (seen.has(c.item)) continue;
+    const right = box(c, 1, true);
+    insert(right.x1 <= width ? right : box(c, -1, true));
+  }
+
+  let count = 0;
+  for (const c of candidates) {
+    if (count >= budget) break;
+    if (seen.has(c.item)) continue;
+    for (const side of [1, -1] as const) {
+      const b = box(c, side, false);
+      if (onScreen(b) && !collides(b)) {
+        insert(b);
+        count++;
+        break;
+      }
+    }
+  }
+  return placed;
+}

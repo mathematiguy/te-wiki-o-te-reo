@@ -34,6 +34,40 @@ jupyter:
 docker:
 	docker build --tag $(IMAGE):latest .
 
+# --- Web front end (web/) -------------------------------------------------
+WEB_IMAGE ?= $(IMAGE)-web
+WEB_TTY := $(shell [ -t 0 ] && echo -t)
+WEB_RUN ?= docker run -i $(WEB_TTY) --init --rm -v $$(pwd)/web:/work/web -w /work/web \
+	-u $$(id -u):$$(id -g) -e HOME=/tmp $(WEB_PORT) $(WEB_IMAGE):latest
+WEB_PORT ?=
+
+.PHONY: web-docker web-install web-dev web-build web-preview web-test web-check
+web-docker:
+	docker build --tag $(WEB_IMAGE):latest web
+
+web/node_modules: web/package.json web/package-lock.json
+	$(WEB_RUN) npm ci --no-fund --no-audit
+	touch web/node_modules
+
+web-install: web/node_modules
+
+web-dev: WEB_PORT=-p 5173:5173
+web-dev: web/node_modules
+	$(WEB_RUN) npm run dev
+
+web-build: web/node_modules
+	$(WEB_RUN) npm run build
+
+web-preview: WEB_PORT=-p 4173:4173
+web-preview: web-build
+	$(WEB_RUN) npm run preview
+
+web-test: web/node_modules
+	$(WEB_RUN) npm test
+
+web-check: web/node_modules
+	$(WEB_RUN) npm run check
+
 .PHONY: enter
 enter: UID = root
 enter: GID = root
