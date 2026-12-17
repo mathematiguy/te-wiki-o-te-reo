@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage{pumotomoto}
+\usepackage{pmnumbers}
+
+% Every number and word below is printed by Python from the salience stage's output,
+% outputs/salience/te-ara-tsne/numbers.json (reports/values.py). Build: make repro && make reports.
+\begin{pycode}
+S = N["salience/te-ara-tsne"]
+PR = S["params"]
+ZOOMS = PR["zooms"]
+EX = [(e["word"], e["zoom"]) for e in S["examples"]]
+chosen = next(c for c in S["comparison"] if c["chosen"])
+z_of = {z["zoom"]: z for z in S["per_zoom"]}
+mid = ZOOMS[len(ZOOMS) // 2]
+
+
+def rho(x):
+    return f(x, 2).replace("-", "−")
+
+
+def comparison_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{rrl" + "r" * len(ZOOMS) + "}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Global & \sffamily\bfseries Frequency & & "
+          + " & ".join(rf"\sffamily\bfseries {z}×" for z in ZOOMS) + r" \\")
+    print(r"\midrule\endhead")
+    for c in S["comparison"]:
+        mark = r"\textbf{chosen}" if c["chosen"] else ""
+        print(rf"{c['global_weight']} & {c['frequency_weight']} & {mark} & "
+              + " & ".join(rho(x) for x in c["spearman_with_count"]) + r" \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def comparison_words():
+    for i, (w, z) in enumerate(EX):
+        print(r"\Needspace{8\baselineskip}")
+        print(rf"\subsection*{{Around \emph{{{word(w)}}} at {z}×}}")
+        print(r"\begin{description}[style=sameline, leftmargin=3.2cm, font=\small\sffamily\bfseries]")
+        print(rf"\item[By frequency] {words(S['examples'][i]['by_frequency'][:PR_TOP])}")
+        for c in S["comparison"]:
+            label = rf"G {c['global_weight']}, F {c['frequency_weight']}"
+            if c["chosen"]:
+                label = r"\textcolor{accent}{" + label + "}"
+            print(rf"\item[{label}] {words(c['examples'][i])}")
+        print(r"\end{description}")
+
+
+PR_TOP = len(S["comparison"][0]["examples"][0])
+
+
+def per_zoom_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{rrrP{10.4cm}}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Zoom & \sffamily\bfseries Radius & \sffamily\bfseries $\rho$ & "
+          r"\sffamily\bfseries Highest scores \\")
+    print(r"\midrule\endhead")
+    for z in S["per_zoom"]:
+        print(rf"{z['zoom']}× & {f(z['radius'], 3)} & {rho(z['spearman_with_count'])} & "
+              rf"{words(w for w, _ in z['top'])} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def frequent_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{lr" + "r" * len(ZOOMS) + "}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Word & \sffamily\bfseries Count & "
+          + " & ".join(rf"\sffamily\bfseries {z}×" for z in ZOOMS) + r" \\")
+    print(r"\midrule\endhead")
+    for w in S["frequent"]:
+        print(rf"{word(w['word'])} & {n(w['count'])} & " + " & ".join(f(x, 2) for x in w["salience"]) + r" \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def hub_list(key):
+    return ", ".join(rf"{word(w)} ({n(c)})" for w, c in S["hubs"][key][:8])
+
+
+def example_section(e):
+    print(r"\Needspace{8\baselineskip}")
+    print(rf"\subsection*{{Around \emph{{{word(e['word'])}}} at {e['zoom']}× ({n(e['window'])} words)}}")
+    print(r"\begin{description}[style=sameline, leftmargin=3.2cm, font=\small\sffamily\bfseries]")
+    print(rf"\item[By frequency] {words(e['by_frequency'])}")
+    print(rf"\item[Centrality only] {words(e['by_local'])}")
+    print(rf"\item[Score] {words(e['by_score'])}")
+    print(r"\end{description}")
+\end{pycode}
+
+\title{Which words to label: salience}
+\date{Scores from the \code{salience} DVC stage, for the layout \file{web/public/data/te-ara-tsne.csv}, using the
+  \code{word2vec} stage's vectors (\file{models/te-ara}).}
+\lede{A way to choose the map's labels by what each part of the map is about, rather than by frequency alone:
+  how it works, the settings tried, and the words it picks. Draft: the method and its commentary were written by
+  Claude (an AI assistant) for review.}
+
+\begin{document}
+\makereporttitle
+
+\begin{kpis}{3}
+\kpi{\py{n(S["in_model"])} of \py{n(S["words"])}}{map words scored (the rest by frequency alone)}
+\kpi{\py{len(ZOOMS)}}{zoom levels, \py{ZOOMS[0]}× to \py{ZOOMS[-1]}×}
+\kpi{\py{rho(z_of[mid]["spearman_with_count"])}}{rank correlation with frequency at \py{mid}×}
+\end{kpis}
+
+\begin{headline}
+At the moment the map labels the most frequent words on screen first. That favours words like \emph{te}, \emph{i}
+and \emph{ka}, which say little about an area. The \emph{salience} score asks instead which words best represent
+the part of the map around them, while still preferring words that are reasonably common. The site does not use
+it yet: this document is for deciding whether it should.
+\end{headline}
+
+\section*{How a word is scored}
+
+For each zoom level (1× is the whole map), a word's \emph{window} is the words within radius $0.5/\text{zoom}$ of
+it on the map, whose longer side is 1: roughly what is on screen when the map is centred on it. In each window:
+
+\begin{enumerate}
+\item \textbf{Similarity.} Every pair of words in the window is compared by their word vectors, with CSLS
+  similarity: cosine similarity, minus a penalty for words that are close to everything (each word's mean cosine
+  to its \py{PR["hub_neighbours"]} nearest words in the whole vocabulary).
+\item \textbf{Graph.} Two words are linked when each is among the other's \py{PR["out_degree"]} most similar words
+  in the window (\emph{mutual} nearest neighbours).
+\item \textbf{Centrality.} The word's PageRank in that graph (damping \py{PR["damping"]}), times the number of
+  words in the window, so 1 is average. A word is central when the words around it are linked to it and to each
+  other. Windows with fewer than \py{PR["min_window"]} words give every word 1.
+\item \textbf{Frequency.} The centrality is multiplied by $(\log \text{count} / \text{mean} \log
+  \text{count})^{\py{PR["frequency_weight"]}}$, so a central word that is also reasonably common wins.
+\end{enumerate}
+
+Because each word is scored within its own window, every area of the map has its own winners, which spreads the
+labels across the map. The site would look up each word's score at the nearest zoom level and label the highest
+first, keeping the rules that stop labels overlapping.
+
+\begin{note}{The vectors}
+The 2018 vectors that the map's layout was made from are not in the repository. The scores use the
+\code{word2vec} stage's vectors, made with the same method and settings, which are close but not identical. They
+lack \py{n(len(S["missing"]))} of the map's words, mostly English words that cleaning now removes and phrases
+that formed differently: \py{words(S["missing"][:12])}, \ldots{} Those words are scored by frequency alone.
+\end{note}
+
+\section*{Hubs, and why the links must be mutual}
+
+In word vectors, a few words turn up among almost everyone's nearest neighbours; here they are mostly rare words,
+whose vectors stay close together because they are seen so seldom. With plain cosine, the words appearing in the
+most other words' \py{PR["out_degree"]} nearest (and how many) are \py{hub_list("plain_top")}. CSLS reduces
+that: \py{hub_list("csls_top")}. Requiring links both ways means no word can have more than \py{PR["out_degree"]}
+links, however many words count it among their nearest; words with that many include
+\py{words(w for w, _ in S["hubs"]["mutual_top"][:8])}.
+
+\section*{Settings compared}
+
+Two weights were compared: the frequency weight above, and a \emph{global} weight, which divides the score by the
+word's centrality over the whole vocabulary raised to that power (meant to stop a word central everywhere from
+winning everywhere). The rank correlation ($\rho$) between score and frequency, at each zoom:
+
+\begin{pycode}
+comparison_table()
+\end{pycode}
+
+With the global weight on, the top words across the map at \py{P["stages"]["salience"]["report"]["map_zoom"]}× are
+\py{words(next(c for c in S["comparison"] if c["global_weight"] == 1.0 and c["frequency_weight"] == PR["frequency_weight"])["top_whole_map"][:8])}.
+Mutual links leave no word central everywhere (whole-map centrality runs from \py{f(S["global_range"][0], 2)} to
+\py{f(S["global_range"][2], 2)}, median \py{f(S["global_range"][1], 2)}), so the division mostly inflates words
+whose nearest words are spread across the map, such as \py{words(w for w, _ in S["global_lowest"][:6])}. The
+global weight is therefore off (0). Without frequency (F 0) the scores lean to rare words; with full frequency
+(F 1) the grammar words win most areas again. The words each setting picks in the example areas:
+
+\begin{pycode}
+comparison_words()
+\end{pycode}
+
+\section*{The chosen settings}
+
+Global weight \py{PR["global_weight"]}, frequency weight \py{PR["frequency_weight"]}. The highest scores at each
+zoom, over the whole map:
+
+\begin{pycode}
+per_zoom_table()
+\end{pycode}
+
+The grammar words still score highly in their own area, the dense centre of the map, where they are what is
+there. The most frequent words' scores:
+
+\begin{pycode}
+frequent_table()
+\end{pycode}
+
+\section*{Example areas}
+
+The words in each example word's window, ranked by frequency, by their centrality alone, and by their score
+(centrality and frequency together), each word's own values at that zoom, as the site would rank them:
+
+\begin{pycode}
+for e in S["examples"]:
+    example_section(e)
+\end{pycode}
+
+\provenance
+
+\end{document}

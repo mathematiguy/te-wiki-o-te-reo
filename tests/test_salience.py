@@ -2,15 +2,31 @@
 
 import numpy as np
 
-from pumotomoto.salience import Params, csls, normalise_layout, pagerank, salience
+from pumotomoto.salience import (
+    Params,
+    csls,
+    frequency_factor,
+    local_centrality,
+    mutual_neighbours,
+    normalise_layout,
+    pagerank,
+    salience,
+)
 
 
-def test_pagerank_favours_the_node_everyone_points_to():
-    # Node 0 is everyone's most similar; with out_degree 1 every edge goes to it (0 points to 1).
-    sim = np.array([[0, 1, 0.5, 0.5], [1, 0, 0.2, 0.1], [0.9, 0.1, 0, 0.3], [0.9, 0.2, 0.3, 0]], dtype=float)
-    pr = pagerank(sim, out_degree=1, damping=0.85, iterations=200, tolerance=1e-12)
-    assert pr.argmax() == 0
+def test_mutual_neighbours_drops_one_way_links():
+    # 0 and 1 are each other's closest; 2's closest is 0, but 0's is 1: no link for 2.
+    sim = np.array([[0, 0.9, 0.5], [0.9, 0, 0.1], [0.5, 0.1, 0]])
+    a = mutual_neighbours(sim, 1)
+    assert a.tolist() == [[False, True, False], [True, False, False], [False, False, False]]
+
+
+def test_pagerank_sums_to_one_and_ranks_linked_words_above_isolated_ones():
+    # 0, 1, 2 are mutually close; 3 is closest to them but none of them to it.
+    sim = np.array([[0, 0.9, 0.9, 0.1], [0.9, 0, 0.9, 0.1], [0.9, 0.9, 0, 0.1], [0.2, 0.2, 0.2, 0]])
+    pr = pagerank(sim, out_degree=2, damping=0.85, iterations=200, tolerance=1e-12)
     assert abs(pr.sum() - 1) < 1e-9
+    assert pr[:3].min() > pr[3]
 
 
 def test_csls_formula():
@@ -41,15 +57,37 @@ def test_normalise_layout_spans_one():
     assert np.allclose((xy.max(axis=0) + xy.min(axis=0)) / 2, 0)
 
 
-def test_salience_ranks_within_each_window_and_leaves_small_windows_at_one():
+def two_groups():
+    """Two far-apart groups of 20 words on the map, each with its own direction in vector space,
+    and one word alone between them."""
     rng = np.random.default_rng(1)
-    # Two far-apart groups on the map; in each, word 0 / 20 is the vector everyone else is near.
     xy = np.vstack([rng.normal(0, 0.01, size=(20, 2)) - 0.4, rng.normal(0, 0.01, size=(20, 2)) + 0.4, [[0.0, 0.0]]])
     centres = rng.normal(size=(2, 16))
-    v = np.vstack([centres[0] + rng.normal(0, 0.3, size=(20, 16)), centres[1] + rng.normal(0, 0.3, size=(20, 16)),
+    v = np.vstack([centres[0] + rng.normal(0, 0.5, size=(20, 16)), centres[1] + rng.normal(0, 0.5, size=(20, 16)),
                    rng.normal(size=(1, 16))])
-    v[0], v[20] = centres[0], centres[1]
-    s = salience(xy, csls(v, 5), Params(zooms=[4.0], out_degree=3, hub_neighbours=5, min_window=5))
-    assert s[:20, 0].argmax() == 0
-    assert s[20:40, 0].argmax() == 0
-    assert s[40, 0] == 1.0  # alone in its window
+    return xy, v
+
+
+def test_small_windows_have_average_local_centrality():
+    xy, v = two_groups()
+    local = local_centrality(xy, csls(v, 5), Params(zooms=[4.0, 10000.0], out_degree=3, hub_neighbours=5, min_window=5))
+    assert local[40].tolist() == [1.0, 1.0]  # alone in its window at both zooms
+    assert np.allclose(local[:, 1], 1.0)  # at zoom 10,000 every window is tiny
+    assert abs(local[:20, 0].mean() - 1) < 1e-9  # a group's window is the group: average 1
+
+
+def test_score_is_local_over_global_times_frequency():
+    xy, v = two_groups()
+    counts = np.arange(1, 42, dtype=float) * 10
+    params = Params(zooms=[4.0], out_degree=3, hub_neighbours=5, min_window=5, frequency_weight=2.0)
+    scores, parts = salience(xy, csls(v, 5), counts, params)
+    assert np.allclose(scores[:, 0], parts["local"][:, 0] / parts["global"] * parts["frequency"])
+    off, _ = salience(xy, csls(v, 5), counts, Params(**{**params.__dict__, "global_weight": 0.0}))
+    assert np.allclose(off[:, 0], parts["local"][:, 0] * parts["frequency"])
+    assert np.allclose(parts["frequency"], frequency_factor(counts, 2.0))
+    assert abs(parts["global"].mean() - 1) < 1e-9
+
+
+def test_frequency_factor():
+    f = frequency_factor(np.array([np.e, np.e**3]), 1.0)
+    assert np.allclose(f, [0.5, 1.5])

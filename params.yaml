@@ -92,21 +92,36 @@ stages:
     numbers: outputs/translations/te-ara-tsne
 
   # ----------------------------------------------------------- salience (which words to label)
-  # pumotomoto/salience.py: each word's PageRank among the words around it, at each zoom.
+  # pumotomoto/salience.py: each word's PageRank among the words around it, at each zoom, weighted
+  # by frequency (and optionally divided by its PageRank over the whole vocabulary).
 
   salience:
     output: web/public/data/te-ara-tsne.salience.json
     numbers: outputs/salience/te-ara-tsne
     zooms: [2, 3, 4, 6, 8, 12, 16, 24]   # 1 = the whole map; a word's window is radius 0.5 / zoom
-    out_degree: 10                      # each word points to its 10 most similar words in the window
+    out_degree: 10                      # link words that are in each other's 10 most similar in the window
     hub_neighbours: 10                  # CSLS: neighbours for each word's hubness r(x)
     damping: 0.85                       # PageRank's usual damping
-    min_window: 12                      # windows with fewer words give salience 1 (average)
+    min_window: 12                      # windows with fewer words give local centrality 1 (average)
+    frequency_weight: 0.5               # score x (log count / mean log count) ** this
+    global_weight: 0.0                  # score / (whole-map centrality) ** this; off: it inflated
+                                        # words whose neighbours are spread out (see the report)
     report:                             # only for the report (numbers.json)
       top: 12
       frequent: 12
+      map_zoom: 4                       # zoom for the "top words on the whole map" lists
+      compare_top: 8
       examples:
-        - {word: aroha, zoom: 6}
         - {word: tuna, zoom: 8}
+        - {word: manu, zoom: 8}
+        - {word: pakanga, zoom: 6}
         - {word: kura, zoom: 6}
+        - {word: aroha, zoom: 6}
         - {word: whare, zoom: 4}
+      compare:                          # other weights to compare with the chosen ones
+        - {global_weight: 0.0, frequency_weight: 0.0}
+        - {global_weight: 0.0, frequency_weight: 0.5}
+        - {global_weight: 0.0, frequency_weight: 1.0}
+        - {global_weight: 1.0, frequency_weight: 0.0}
+        - {global_weight: 1.0, frequency_weight: 0.5}
+        - {global_weight: 1.0, frequency_weight: 1.0}

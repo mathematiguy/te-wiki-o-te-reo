@@ -4,7 +4,7 @@
     python3 -m pumotomoto.stages.salience --model ... --layout ... --output ... --numbers ...
 
 Words on the map that the model doesn't have (its phrases and cleaning differ a little from the
-2018 run that made the layout) get salience 1, the average, at every zoom.
+2018 run that made the layout) get average centrality: their score is their frequency factor alone.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import numpy as np
 import yaml
 from gensim.models import Word2Vec
 
-from pumotomoto.salience import Params, csls, normalise_layout, salience, window_ranking
+from pumotomoto.salience import Params, csls, frequency_factor, mutual_neighbours, normalise_layout, salience
 from pumotomoto.themes import read_layout
 
 
@@ -46,7 +46,8 @@ def write_json(words, zooms, scores, path: Path) -> None:
 @click.option("--numbers", "numbers_path", required=True, type=click.Path(path_type=Path))
 def main(model_path, layout_path, params_path, output_path, numbers_path):
     cfg = yaml.safe_load(params_path.read_text(encoding="utf-8"))["stages"]["salience"]
-    params = Params(**{k: cfg[k] for k in ("zooms", "out_degree", "hub_neighbours", "damping", "min_window")})
+    keys = ("zooms", "out_degree", "hub_neighbours", "damping", "min_window", "frequency_weight", "global_weight")
+    params = Params(**{k: cfg[k] for k in keys})
     report = cfg["report"]
 
     layout = read_layout(layout_path)
@@ -59,49 +60,77 @@ def main(model_path, layout_path, params_path, output_path, numbers_path):
     xy = xy_all[have]
     vectors = np.array([wv[words[i]] for i in have], dtype=np.float64)
     sim = csls(vectors, params.hub_neighbours)
-    scores = np.ones((len(words), len(params.zooms)))
-    scores[have] = salience(xy, sim, params)
+    counts = np.array([w.count for w in layout.words], dtype=float)
+    freq_all = frequency_factor(counts, params.frequency_weight)
+    scores = np.repeat(freq_all[:, None], len(params.zooms), axis=1)  # missing words: frequency alone
+    scores[have], parts = salience(xy, sim, counts[have], params)
+    scores[have] *= freq_all[have, None] / parts["frequency"][:, None]  # one frequency scale for all words
     write_json(words, params.zooms, scores, output_path)
 
-    # Numbers for the report: how salience differs from frequency, overall and in example windows.
-    counts = np.array([w.count for w in layout.words], dtype=float)
+    # Numbers for the report: how the score differs from frequency, overall and in example windows.
     cos = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
     cos = cos @ cos.T
     np.fill_diagonal(cos, -np.inf)
-    plain_hubs = np.bincount(np.argsort(-cos, axis=1)[:, : params.out_degree].ravel(), minlength=len(have))
+    k = params.out_degree
+    plain_hubs = np.bincount(np.argsort(-cos, axis=1)[:, :k].ravel(), minlength=len(have))
     sim_ = sim.copy()
     np.fill_diagonal(sim_, -np.inf)
-    csls_hubs = np.bincount(np.argsort(-sim_, axis=1)[:, : params.out_degree].ravel(), minlength=len(have))
+    csls_hubs = np.bincount(np.argsort(-sim_, axis=1)[:, :k].ravel(), minlength=len(have))
+    mutual_degree = mutual_neighbours(sim, k).sum(axis=1)
+    glob = parts["global"]
 
+    # Example areas: the words in a window round each example word, ranked by each word's own
+    # scores (as the site would rank what is on screen).
     index = {w: j for j, w in enumerate(words[i] for i in have)}
+    zi_of = {z: i for i, z in enumerate(params.zooms)}
     examples = []
     for ex in report["examples"]:
-        j = index[ex["word"]]
-        window, pr = window_ranking(xy, sim, j, ex["zoom"], params)
-        names = [words[have[w]] for w in window]
-        by_freq = sorted(range(len(window)), key=lambda a: -counts[have[window[a]]])
-        by_sal = sorted(range(len(window)), key=lambda a: -pr[a])
+        j, zi = index[ex["word"]], zi_of[ex["zoom"]]
+        window = np.flatnonzero(((xy - xy[j]) ** 2).sum(axis=1) <= (0.5 / ex["zoom"]) ** 2)
         top = report["top"]
+        rank = lambda key: [words[have[o]] for o in window[np.argsort(-key[window], kind="stable")][:top]]  # noqa: E731
         examples.append({
             "word": ex["word"],
             "zoom": ex["zoom"],
             "window": len(window),
-            "by_frequency": [names[a] for a in by_freq[:top]],
-            "by_salience": [[names[a], round(float(pr[a]), 2)] for a in by_sal[:top]],
+            "by_frequency": rank(counts[have]),
+            "by_local": rank(parts["local"][:, zi]),
+            "by_score": rank(scores[have, zi]),
         })
 
     per_zoom = []
     for zi, z in enumerate(params.zooms):
         s = scores[have, zi]
         order = np.argsort(-s)
-        windows = int((s != 1).sum())
         per_zoom.append({
             "zoom": z,
             "radius": 0.5 / z,
-            "ranked": windows,
+            "ranked": int((parts["local"][:, zi] != 1).sum()),
             "spearman_with_count": round(spearman(s, counts[have]), 3),
             "top": [[words[have[o]], round(float(s[o]), 2)] for o in order[: report["top"]]],
         })
+
+    # The same parts combined with other weights, to show why params.yaml's were chosen.
+    comparison = []
+    for setting in report["compare"]:
+        gw, fw = setting["global_weight"], setting["frequency_weight"]
+        sc = parts["local"] / glob[:, None] ** gw * frequency_factor(counts[have], fw)[:, None]
+        z_all = zi_of[report["map_zoom"]]
+        row = {
+            "global_weight": gw,
+            "frequency_weight": fw,
+            "chosen": gw == params.global_weight and fw == params.frequency_weight,
+            "spearman_with_count": [round(spearman(sc[:, i], counts[have]), 2) for i in range(len(params.zooms))],
+            "top_whole_map": [words[have[o]] for o in np.argsort(-sc[:, z_all])[: report["top"]]],
+            "examples": [],
+        }
+        for ex in report["examples"]:
+            j = index[ex["word"]]
+            d2 = ((xy - xy[j]) ** 2).sum(axis=1)
+            window = np.flatnonzero(d2 <= (0.5 / ex["zoom"]) ** 2)
+            order = window[np.argsort(-sc[window, zi_of[ex["zoom"]]])][: report["compare_top"]]
+            row["examples"].append([words[have[o]] for o in order])
+        comparison.append(row)
 
     frequent = [words[i] for i in range(report["frequent"])]
     numbers = {
@@ -110,8 +139,7 @@ def main(model_path, layout_path, params_path, output_path, numbers_path):
         "words": len(words),
         "in_model": len(have),
         "missing": missing,
-        "params": {**{k: getattr(params, k) for k in ("out_degree", "hub_neighbours", "damping", "min_window")},
-                   "zooms": params.zooms},
+        "params": {**{p: getattr(params, p) for p in keys if p != "zooms"}, "zooms": params.zooms},
         "per_zoom": per_zoom,
         "frequent": [
             {"word": w, "count": int(counts[words.index(w)]),
@@ -121,8 +149,14 @@ def main(model_path, layout_path, params_path, output_path, numbers_path):
         "hubs": {
             "plain_top": [[words[have[o]], int(plain_hubs[o])] for o in np.argsort(-plain_hubs)[: report["top"]]],
             "csls_top": [[words[have[o]], int(csls_hubs[o])] for o in np.argsort(-csls_hubs)[: report["top"]]],
+            "mutual_top": [[words[have[o]], int(mutual_degree[o])] for o in np.argsort(-mutual_degree)[: report["top"]]],
+            "global_top": [[words[have[o]], round(float(glob[o]), 2)] for o in np.argsort(-glob)[: report["top"]]],
+            "isolated": int((mutual_degree == 0).sum()),
         },
         "examples": examples,
+        "comparison": comparison,
+        "global_range": [round(float(glob.min()), 2), round(float(np.median(glob)), 2), round(float(glob.max()), 2)],
+        "global_lowest": [[words[have[o]], round(float(glob[o]), 2)] for o in np.argsort(glob)[: report["top"]]],
     }
     out = {"stage": "salience", "sources": [str(model_path), str(layout_path), "params.yaml"], "numbers": numbers}
     numbers_path.mkdir(parents=True, exist_ok=True)

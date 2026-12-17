@@ -347,12 +347,12 @@ stages:
       nfiles: 1
     - path: pumotomoto/salience.py
       hash: md5
-      md5: 1db509b7332317dc13ea3125f6791c65
-      size: 4268
+      md5: 302469b017af6d6030d05c6e074758a2
+      size: 5941
     - path: pumotomoto/stages/salience.py
       hash: md5
-      md5: 16a3ab5aca06576e57dde95f47ac202e
-      size: 5977
+      md5: d991eb69e4613aa17dbc3d6bc57e2e93
+      size: 8230
     - path: web/public/data/te-ara-tsne.csv
       hash: md5
       md5: 8e13cfe7f6051c264f804541cbbdf5db
@@ -375,25 +375,46 @@ stages:
           hub_neighbours: 10
           damping: 0.85
           min_window: 12
+          frequency_weight: 0.5
+          global_weight: 0.0
           report:
             top: 12
             frequent: 12
+            map_zoom: 4
+            compare_top: 8
             examples:
-            - word: aroha
-              zoom: 6
             - word: tuna
               zoom: 8
+            - word: manu
+              zoom: 8
+            - word: pakanga
+              zoom: 6
             - word: kura
+              zoom: 6
+            - word: aroha
               zoom: 6
             - word: whare
               zoom: 4
+            compare:
+            - global_weight: 0.0
+              frequency_weight: 0.0
+            - global_weight: 0.0
+              frequency_weight: 0.5
+            - global_weight: 0.0
+              frequency_weight: 1.0
+            - global_weight: 1.0
+              frequency_weight: 0.0
+            - global_weight: 1.0
+              frequency_weight: 0.5
+            - global_weight: 1.0
+              frequency_weight: 1.0
     outs:
     - path: outputs/salience/te-ara-tsne
       hash: md5
-      md5: 77df4247bd09b6f6143215cf1b27300c.dir
-      size: 12852
+      md5: a3844b0d23560ff9c14728a532afb1ca.dir
+      size: 22262
       nfiles: 1
     - path: web/public/data/te-ara-tsne.salience.json
       hash: md5
-      md5: 07fe625a8f94f5853c579c054a0db132
-      size: 245936
+      md5: 8b8b9c5c8d41b768e4173a9beb8b73e8
+      size: 252712

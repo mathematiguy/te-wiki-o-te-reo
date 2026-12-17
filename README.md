@@ -56,7 +56,8 @@ make analysis-test     # pipeline unit tests
 sources/teara-mi-content.txt
   └─ clean_te_ara ─ phrases ─ word2vec ─ layouts (frozen) ─┬─ build_themes
                                                            ├─ cluster_candidates
-                                                           └─ build_translations
+                                                           ├─ build_translations
+                                                           └─ salience (also uses word2vec)
 ```
 
 `reports/pipeline/2026-12-17.tex` (compiled with `make reports`) describes the whole pipeline:
@@ -122,6 +123,13 @@ unsure of have `check: true`. The `build_translations` stage checks there is exa
 every word on the map and writes `web/public/data/te-ara-tsne.translations.json` (and counts to
 `outputs/translations/te-ara-tsne/numbers.json`). After reviewing, set `status: reviewed` and run
 `make repro`; the site then stops calling the translations drafts.
+
+**Salience (which words to label).** The `salience` stage scores every word, at zoom levels 2× to
+24×, by how central it is among the words around it on the map: its PageRank in a graph linking
+words that are among each other's nearest by their word vectors (CSLS similarity), weighted by
+frequency. It writes `web/public/data/te-ara-tsne.salience.json`, which the site does not use yet,
+and the numbers for `reports/salience/te-ara-tsne.tex`, which explains the method and compares
+settings. It uses the `word2vec` stage's vectors, since the 2018 vectors behind the layout are lost.
 
 ## Attribution
 

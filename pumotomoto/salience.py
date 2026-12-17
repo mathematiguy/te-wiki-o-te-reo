@@ -2,15 +2,24 @@
 
 For a view of the map at zoom z (1 = the whole map), a word's *window* is the words within
 radius 0.5 / z of it in the layout (whose longer side spans 1): roughly what is on screen when
-the map is centred on it. Inside each window we build a directed graph from the word vectors:
-every word points to its k most similar words in the window. Its PageRank in that graph,
-times the window's size (so 1 is average), is its salience at that zoom: a word scores highly
-when many of the words around it count it among their closest.
+the map is centred on it. A word's score at that zoom is the product of three parts:
+
+1. Local centrality. Inside the window, link two words when each is among the other's k most
+   similar words in the window (mutual nearest neighbours), and take the word's PageRank in
+   that graph, times the window's size (so 1 is average). Requiring the link both ways cuts off
+   "hubs": words, often rare ones, that are close to everything but whose own nearest words are
+   elsewhere.
+2. Divided by global centrality ** global_weight: the word's PageRank in the same kind of graph
+   over the whole vocabulary (also scaled so 1 is average), so a word central everywhere gets no
+   bonus anywhere. With mutual links there turn out to be no such words (global centrality is
+   at most about 1.4), and dividing inflates words whose neighbours are spread over the map
+   (global centrality near 0.3), so params.yaml sets global_weight to 0: off.
+3. Times frequency: (log count / mean log count) ** frequency_weight, so a topical word that is
+   also reasonably common beats both a rare word and a grammar word.
 
 Similarity is CSLS (cross-domain similarity local scaling) rather than plain cosine:
 csls(x, y) = 2 cos(x, y) - r(x) - r(y), where r(x) is x's mean cosine to its nearest neighbours
-over the whole vocabulary. This penalises "hubs", words close to everything, which plain cosine
-would rank first everywhere.
+over the whole vocabulary, which also penalises hubs.
 
 Because each word is ranked within its own window, every part of the map has its own winners:
 the scores spread labels across the map rather than concentrating them on its densest cluster.
@@ -26,10 +35,12 @@ import numpy as np
 @dataclass
 class Params:
     zooms: list[float]
-    out_degree: int = 10  # k: edges from each word to its most similar words in the window
+    out_degree: int = 10  # k: each word's most similar words in the window (links are mutual)
     hub_neighbours: int = 10  # neighbours used for CSLS's r(x)
     damping: float = 0.85
-    min_window: int = 12  # smaller windows give every word salience 1
+    min_window: int = 12  # smaller windows give every word local centrality 1
+    frequency_weight: float = 1.0
+    global_weight: float = 1.0
     iterations: int = 100
     tolerance: float = 1e-9
 
@@ -52,18 +63,31 @@ def csls(vectors: np.ndarray, hub_neighbours: int) -> np.ndarray:
     return 2 * cos - r[:, None] - r[None, :]
 
 
-def pagerank(sim: np.ndarray, out_degree: int, damping: float, iterations: int, tolerance: float) -> np.ndarray:
-    """PageRank of the graph where each node points (equally) to its `out_degree` most similar others."""
+def mutual_neighbours(sim: np.ndarray, k: int) -> np.ndarray:
+    """Boolean adjacency: i and j linked when each is among the other's k most similar."""
     n = len(sim)
-    k = min(out_degree, n - 1)
+    k = min(k, n - 1)
     s = sim.copy()
     np.fill_diagonal(s, -np.inf)
-    targets = np.argpartition(-s, k - 1, axis=1)[:, :k]  # each row's k most similar
+    top = np.argpartition(-s, k - 1, axis=1)[:, :k]
+    a = np.zeros((n, n), dtype=bool)
+    a[np.repeat(np.arange(n), k), top.ravel()] = True
+    return a & a.T
+
+
+def pagerank(sim: np.ndarray, out_degree: int, damping: float, iterations: int, tolerance: float) -> np.ndarray:
+    """PageRank over the mutual-nearest-neighbour graph of `sim` (sums to 1). A word with no
+    links spreads its rank evenly, as in standard PageRank."""
+    n = len(sim)
+    adj = mutual_neighbours(sim, out_degree).astype(float)
+    degree = adj.sum(axis=1)
+    linked = degree > 0
+    walk = np.zeros_like(adj)
+    walk[linked] = adj[linked] / degree[linked, None]
     rank = np.full(n, 1.0 / n)
     for _ in range(iterations):
-        incoming = np.zeros(n)
-        np.add.at(incoming, targets.ravel(), np.repeat(rank / k, k))
-        new = (1 - damping) / n + damping * incoming
+        dangling = rank[~linked].sum()
+        new = (1 - damping) / n + damping * (rank @ walk + dangling / n)
         done = np.abs(new - rank).sum() < tolerance
         rank = new
         if done:
@@ -71,8 +95,19 @@ def pagerank(sim: np.ndarray, out_degree: int, damping: float, iterations: int, 
     return rank
 
 
-def salience(xy: np.ndarray, sim: np.ndarray, params: Params) -> np.ndarray:
-    """Salience of every word at every zoom: an array of shape (words, zooms)."""
+def global_centrality(sim: np.ndarray, params: Params) -> np.ndarray:
+    """Each word's PageRank over the whole vocabulary, times its size (1 is average)."""
+    return pagerank(sim, params.out_degree, params.damping, params.iterations, params.tolerance) * len(sim)
+
+
+def frequency_factor(counts: np.ndarray, weight: float) -> np.ndarray:
+    """(log count / mean log count) ** weight."""
+    logs = np.log(counts)
+    return (logs / logs.mean()) ** weight
+
+
+def local_centrality(xy: np.ndarray, sim: np.ndarray, params: Params) -> np.ndarray:
+    """Each word's PageRank in its own window, times the window's size: shape (words, zooms)."""
     n = len(xy)
     out = np.ones((n, len(params.zooms)))
     d2 = ((xy[:, None, :] - xy[None, :, :]) ** 2).sum(axis=2)
@@ -88,10 +123,10 @@ def salience(xy: np.ndarray, sim: np.ndarray, params: Params) -> np.ndarray:
     return out
 
 
-def window_ranking(xy, sim, centre: int, zoom: float, params: Params) -> tuple[np.ndarray, np.ndarray]:
-    """The words in `centre`'s window at `zoom` (indices) and their PageRank there, for reports."""
-    d2 = ((xy - xy[centre]) ** 2).sum(axis=1)
-    window = np.flatnonzero(d2 <= (0.5 / zoom) ** 2)
-    pr = pagerank(sim[np.ix_(window, window)], params.out_degree, params.damping, params.iterations,
-                  params.tolerance)
-    return window, pr * len(window)
+def salience(xy, sim, counts, params: Params) -> tuple[np.ndarray, dict]:
+    """Scores of shape (words, zooms), and the parts they are made of (for reports)."""
+    local = local_centrality(xy, sim, params)
+    glob = global_centrality(sim, params)
+    freq = frequency_factor(counts, params.frequency_weight)
+    scores = local / glob[:, None] ** params.global_weight * freq[:, None]
+    return scores, {"local": local, "global": glob, "frequency": freq}
