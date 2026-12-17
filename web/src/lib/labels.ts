@@ -18,6 +18,8 @@ export interface LabelBox {
   x1: number;
   y1: number;
   emphasis: boolean;
+  /** Which side of its point the label is on. */
+  side: 1 | -1;
   /** The label's text: the word, or its English when English comes first. */
   text: string;
   /** A second, smaller line under the label, if any. */
@@ -41,6 +43,11 @@ export interface PlaceOptions {
    * (forced labels are placed regardless).
    */
   clearance?: { x: number; y: number };
+  /**
+   * Labels shown last time, and the side they were on. They are placed first, on the same side,
+   * so labels stay put while the map moves instead of popping in and out.
+   */
+  sticky?: Map<Kupu, 1 | -1>;
   /** The label's text (default: the word's label). */
   text?: (item: Kupu) => string;
   /** A second line for a label; labels with one are taller. */
@@ -67,12 +74,13 @@ const CELL = 64;
  * Greedy collision-free label placement. Candidates are taken in the order
  * given (callers pass them most-frequent first), and each label goes to the
  * right of its point, or to the left if that is blocked. A label with a second
- * line keeps its first line level with the point and the second below it. Labels that collide
+ * line keeps its first line level with the point and the second below it. Labels in
+ * `sticky` (those shown last frame) are placed before the rest, on the side they were on. Labels that collide
  * with one already placed, or fall off screen, are skipped.
  */
 export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
   const { width, height, budget, fontSize, measure, forced = [], blocked = [] } = opts;
-  const { clearance = { x: 0, y: 0 } } = opts;
+  const { clearance = { x: 0, y: 0 }, sticky } = opts;
   const { text: textOf = (k: Kupu) => k.label, sub: subOf, subFontSize = fontSize * 0.8, measureSub = (t: string) => measure(t, false) } = opts;
   const cols = Math.max(1, Math.ceil(width / CELL));
   const rows = Math.max(1, Math.ceil(height / CELL));
@@ -127,6 +135,7 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
       x1: x + w + PAD,
       y1: c.y + h + below + PAD,
       emphasis,
+      side,
       text,
       ...(sub ? { sub } : {}),
     };
@@ -149,17 +158,28 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
   }
 
   let count = 0;
-  for (const c of candidates) {
-    if (count >= budget) break;
-    if (seen.has(c.item)) continue;
-    for (const side of [1, -1] as const) {
+  const tryPlace = (c: LabelCandidate, sides: readonly (1 | -1)[]) => {
+    for (const side of sides) {
       const b = box(c, side, false);
       if (onScreen(b) && !collides(b)) {
         insert(b);
         count++;
-        break;
+        return;
       }
     }
+  };
+  const list = sticky?.size ? [...candidates] : candidates;
+  if (sticky?.size) {
+    // Labels already showing keep their place (and side) if they still fit.
+    for (const c of list) {
+      if (count >= budget) break;
+      const side = sticky.get(c.item);
+      if (side && !seen.has(c.item)) tryPlace(c, [side]);
+    }
+  }
+  for (const c of list) {
+    if (count >= budget) break;
+    if (!seen.has(c.item)) tryPlace(c, [1, -1]);
   }
   return placed;
 }

@@ -103,3 +103,33 @@ describe('placeLabels clearance', () => {
     expect(spaced.map((l) => l.item.word)).toEqual(['alpha', 'beta']);
   });
 });
+
+describe('placeLabels sticky', () => {
+  it('keeps labels that were showing, on the same side, ahead of more frequent words', () => {
+    const cands: LabelCandidate[] = [
+      { item: a, x: 100, y: 100, r: 2 },
+      { item: b, x: 100, y: 102, r: 2 },
+    ];
+    // Normally alpha (first) takes the right, beta the left.
+    expect(placeLabels(cands, opts).map((l) => [l.item.word, l.side])).toEqual([
+      ['alpha', 1],
+      ['beta', -1],
+    ]);
+    // If beta was showing on the right, it keeps that spot and alpha goes left.
+    const kept = placeLabels(cands, { ...opts, sticky: new Map([[b, 1 as const]]) });
+    expect(kept.map((l) => [l.item.word, l.side])).toEqual([
+      ['beta', 1],
+      ['alpha', -1],
+    ]);
+  });
+
+  it('drops a sticky label that no longer fits, and still respects the budget', () => {
+    const [l] = placeLabels([{ item: a, x: 395, y: 100, r: 2 }], { ...opts, sticky: new Map([[a, 1 as const]]) });
+    expect(l.side).toBe(-1);
+    const cands: LabelCandidate[] = [
+      { item: a, x: 100, y: 100, r: 2 },
+      { item: b, x: 300, y: 200, r: 2 },
+    ];
+    expect(placeLabels(cands, { ...opts, budget: 1, sticky: new Map([[b, 1 as const]]) }).map((x) => x.item.word)).toEqual(['beta']);
+  });
+});

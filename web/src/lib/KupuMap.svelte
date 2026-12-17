@@ -90,6 +90,13 @@
   let labelBoxes: LabelBox[] = [];
   let themeBoxes: ThemeBox[] = [];
   let frame = 0;
+  /**
+   * Steady labels: the labels shown last frame and their side (placed first next frame, so they
+   * don't pop in and out as the map moves), and when each appeared (new ones fade in).
+   */
+  let sticky = new Map<Kupu, 1 | -1>();
+  let shownAt = new Map<Kupu, number>();
+  const FADE_MS = 150;
   let lastPointerType = 'mouse';
   const widthCache = new Map<string, number>();
 
@@ -367,6 +374,7 @@
       fontSize: FONT_SIZE,
       measure,
       forced,
+      sticky,
       blocked: themeBoxes,
       text: english ? (k) => englishShort(k) ?? k.label : undefined,
       sub: english ? (k) => (englishShort(k) ? k.label : undefined) : undefined,
@@ -374,14 +382,33 @@
       measureSub,
     });
 
+    const now = performance.now();
+    const fade = !reducedMotion();
+    const nextSticky = new Map<Kupu, 1 | -1>();
+    const nextShownAt = new Map<Kupu, number>();
+    let fading = false;
+    for (const b of labelBoxes) {
+      if (!b.emphasis) nextSticky.set(b.item, b.side);
+      nextShownAt.set(b.item, shownAt.get(b.item) ?? now);
+    }
+    sticky = nextSticky;
+    shownAt = nextShownAt;
+
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     for (const b of labelBoxes) {
       if (focus.has(b.item)) continue;
-      ctx.globalAlpha = b.emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
+      let alpha = b.emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
+      const age = now - shownAt.get(b.item)!;
+      if (fade && !b.emphasis && age < FADE_MS) {
+        alpha *= age / FADE_MS;
+        fading = true;
+      }
+      ctx.globalAlpha = alpha;
       drawLabel(b);
     }
     ctx.globalAlpha = 1;
+    if (fading) schedule(); // keep drawing until the new labels have faded in
 
     // Theme names on top of everything, as gold pills (solid for the open theme).
     ctx.font = THEME_FONT;
@@ -560,6 +587,14 @@
       canvasSel.interrupt().call(zoomer.transform, zoomIdentity);
     }
     schedule();
+  });
+
+  // New highlights (a tour stop, a theme) or a new layout or language: choose labels afresh.
+  $effect(() => {
+    void items;
+    void highlight;
+    void english;
+    sticky = new Map();
   });
 
   // Redraw when the selection, highlights or themes change.
