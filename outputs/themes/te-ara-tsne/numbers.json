@@ -1,0 +1,3886 @@
+{
+ "stage": "build_themes",
+ "sources": [
+  "themes/te-ara-tsne.yaml",
+  "web/public/data/te-ara-tsne.csv",
+  "params.yaml"
+ ],
+ "numbers": {
+  "layout": "web/public/data/te-ara-tsne.csv",
+  "spec": "themes/te-ara-tsne.yaml",
+  "words": 3560,
+  "themed_words": 1959,
+  "themes_count": 98,
+  "reviewed": 0,
+  "passes": [
+   {
+    "name": "base",
+    "description": "`base`: DBSCAN (eps 1.6, min_samples 5) over all words",
+    "scope": "all",
+    "eps": 1.6,
+    "min_samples": 5
+   },
+   {
+    "name": "gaps",
+    "description": "`gaps`: DBSCAN (eps 2.2, min_samples 4) over words not in themes drawn from `base`",
+    "scope": "unthemed",
+    "after": [
+     "base"
+    ],
+    "eps": 2.2,
+    "min_samples": 4
+   },
+   {
+    "name": "gaps-fine",
+    "description": "`gaps-fine`: DBSCAN (eps 1.5, min_samples 4) run separately inside each cluster of pass `gaps`",
+    "within": "gaps",
+    "eps": 1.5,
+    "min_samples": 4
+   },
+   {
+    "name": "gaps-finer",
+    "description": "`gaps-finer`: DBSCAN (eps 1.3, min_samples 3) run separately inside each cluster of pass `gaps`",
+    "within": "gaps",
+    "eps": 1.3,
+    "min_samples": 3
+   }
+  ],
+  "checks": {
+   "max_extent": 0.16,
+   "max_swallowed": 2
+  },
+  "themes": [
+   {
+    "id": "kupu-hono",
+    "name": "Ngā kupu hono",
+    "english": "Little connecting words",
+    "name_status": "draft",
+    "notes": "Name composed for this map; please check it reads naturally.",
+    "extent": 0.0562,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "te",
+      "cluster": "base:0",
+      "size": 29
+     }
+    ],
+    "words": [
+     "te",
+     "i",
+     "o",
+     "ngā",
+     "ki",
+     "ka",
+     "e",
+     "me",
+     "ana",
+     "atu",
+     "mai",
+     "ai",
+     "ā",
+     "anō",
+     "hoki",
+     "nei",
+     "tētahi",
+     "tonu",
+     "rā",
+     "ake",
+     "kē",
+     "taua",
+     "arā",
+     "reira",
+     "taha",
+     "otirā",
+     "ngātahitia",
+     "whakataki",
+     "takanga"
+    ]
+   },
+   {
+    "id": "tau",
+    "name": "Ngā tau",
+    "english": "Numbers",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0244,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "rua",
+      "cluster": "base:13",
+      "size": 15
+     }
+    ],
+    "words": [
+     "rua",
+     "kotahi",
+     "toru",
+     "whā",
+     "ono",
+     "hia",
+     "rima",
+     "waru",
+     "whitu",
+     "hia_kē_nei",
+     "iwa",
+     "ruarua_nei",
+     "tekau_mā_waru",
+     "mā_rima",
+     "rima_tekau"
+    ]
+   },
+   {
+    "id": "toko",
+    "name": "Te tatau tāngata",
+    "english": "Counting people",
+    "name_status": "draft",
+    "notes": "Covers tāne/wāhine and the toko- counting words; name composed for this map.",
+    "extent": 0.019,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tāne",
+      "cluster": "base:40",
+      "size": 10
+     }
+    ],
+    "words": [
+     "tāne",
+     "wāhine",
+     "tokorua",
+     "tokotoru",
+     "tokowhā",
+     "tokorima",
+     "tokowhitu",
+     "tokoono",
+     "tokowaru",
+     "tokoiwa"
+    ]
+   },
+   {
+    "id": "marama",
+    "name": "Ngā marama",
+    "english": "Months of the year",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0248,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "marama",
+      "cluster": "base:21",
+      "size": 15
+     }
+    ],
+    "words": [
+     "marama",
+     "mei",
+     "hune",
+     "āperira",
+     "maehe",
+     "pēpuere",
+     "hānuere",
+     "hūrae",
+     "noema",
+     "oketopa",
+     "tīhema",
+     "hepetema",
+     "ākuhata",
+     "āperire",
+     "māehe"
+    ]
+   },
+   {
+    "id": "kaupeka",
+    "name": "Ngā kaupeka",
+    "english": "Seasons",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0185,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "ngahuru",
+      "cluster": "base:93",
+      "size": 8
+     }
+    ],
+    "words": [
+     "ngahuru",
+     "raumati",
+     "takurua",
+     "hōtoke",
+     "tōmuatanga",
+     "roanga",
+     "kōanga",
+     "pipiri"
+    ]
+   },
+   {
+    "id": "manu",
+    "name": "Ngā manu",
+    "english": "Birds",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0118,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kiwi",
+      "cluster": "base:132",
+      "size": 5
+     }
+    ],
+    "words": [
+     "kiwi",
+     "kererū",
+     "kākā",
+     "tūī",
+     "weka"
+    ]
+   },
+   {
+    "id": "kai",
+    "name": "Te mahi kai",
+    "english": "Food and food gathering",
+    "name_status": "draft",
+    "notes": "Includes a few stray words such as wūru (wool).",
+    "extent": 0.0614,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tuna",
+      "cluster": "base:96",
+      "size": 43
+     }
+    ],
+    "words": [
+     "tuna",
+     "kōura",
+     "tītī",
+     "aruhe",
+     "kiko",
+     "kākano",
+     "keri",
+     "īnanga",
+     "pāua",
+     "mangō",
+     "whakatipuria",
+     "tunu",
+     "pipi",
+     "huahua",
+     "kānga",
+     "pī",
+     "kōhua",
+     "kāpia",
+     "kuku",
+     "wīti",
+     "tāwhiti",
+     "otaota",
+     "piharau",
+     "rarauhe",
+     "tunua",
+     "kina",
+     "wūru",
+     "tio",
+     "maimoa",
+     "māra_kūmara",
+     "pirau",
+     "kōpura",
+     "pūpū",
+     "parauri",
+     "kiekie",
+     "raupō",
+     "rumaki",
+     "pōhā",
+     "kōrari",
+     "mango",
+     "paopao",
+     "karoro",
+     "pirita"
+    ]
+   },
+   {
+    "id": "waka",
+    "name": "Ngā waka",
+    "english": "Ancestral canoes and navigators",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0538,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tainui",
+      "cluster": "base:108",
+      "size": 17
+     },
+     {
+      "pass": "base",
+      "seed": "whātonga",
+      "cluster": "base:166",
+      "size": 7
+     }
+    ],
+    "words": [
+     "tainui",
+     "tākitimu",
+     "aotea",
+     "mataatua",
+     "tamatea",
+     "tamatekapua",
+     "mātaatua",
+     "kurahaupō",
+     "horouta",
+     "pāoa",
+     "whātonga",
+     "ngātokimatawhaorua",
+     "hoturoa",
+     "tūāhu",
+     "āraiteuru",
+     "ruanui",
+     "nukutawhiti",
+     "kiwa",
+     "māmari",
+     "ruawharo",
+     "toitehuatahi",
+     "rakataura",
+     "kawerauamaki",
+     "māhuhukiterangi"
+    ]
+   },
+   {
+    "id": "iwi",
+    "name": "Ngā iwi",
+    "english": "Iwi and hapū",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0831,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "ngāti",
+      "cluster": "base:39",
+      "size": 44
+     }
+    ],
+    "words": [
+     "ngāti",
+     "arawa",
+     "ngāti_porou",
+     "ngāi",
+     "tūhoe",
+     "ngāti_kahungunu",
+     "ngāti_awa",
+     "whakatōhea",
+     "ngāi_tūhoe",
+     "ngāti_maru",
+     "rongowhakaata",
+     "rarawa",
+     "ngāti_hine",
+     "whānauaapanui",
+     "whatuiāpiti",
+     "aitangaamāhaki",
+     "aupōuri",
+     "ūpokoiri",
+     "rāhiri",
+     "ngāti_pāoa",
+     "ngāti_kurī",
+     "marutūahu",
+     "ngāti_ira",
+     "āti_haunuiapāpārangi",
+     "ngāi_tai",
+     "karangatanga_hapū",
+     "ngāti_kahu",
+     "waiohua",
+     "taoū",
+     "ngāti_pūkeko",
+     "hāmua",
+     "aitangaahauiti",
+     "ngāti_manawa",
+     "ngāti_tamaterā",
+     "ngāti_pūkenga",
+     "ngāi_tara",
+     "ngāti_hinepare",
+     "ngāti_toarangatira",
+     "ngāti_ranginui",
+     "uriohau",
+     "wera_hauraki",
+     "ngāti_rāhiri",
+     "rangi_topeora",
+     "tapuika"
+    ]
+   },
+   {
+    "id": "iwi-tonga",
+    "name": "Ngā iwi o te tonga o Te Ika-a-Māui",
+    "english": "Iwi of the lower North Island",
+    "name_status": "draft",
+    "notes": "Name composed for this map; the group is mostly iwi of the lower and western North Island.",
+    "extent": 0.0407,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "waikato",
+      "cluster": "base:51",
+      "size": 14
+     }
+    ],
+    "words": [
+     "waikato",
+     "taranaki",
+     "ngāti_toa",
+     "āti_awa",
+     "ngāti_raukawa",
+     "ngāti_maniapoto",
+     "rangitāne",
+     "ngāti_apa",
+     "ngāti_tama",
+     "ngāti_ruanui",
+     "rauru",
+     "ngāti_mutunga",
+     "muaūpoko",
+     "whatanui"
+    ]
+   },
+   {
+    "id": "whare",
+    "name": "Te whare",
+    "english": "Houses and the wharenui",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0287,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "whare",
+      "cluster": "base:127",
+      "size": 14
+     }
+    ],
+    "words": [
+     "whare",
+     "wharenui",
+     "pātaka",
+     "tuanui",
+     "poupou",
+     "tekoteko",
+     "whakapakoko",
+     "mahau",
+     "wharepuni",
+     "matapihi",
+     "paepae",
+     "kūaha",
+     "porowhita",
+     "haukitūranga"
+    ]
+   },
+   {
+    "id": "whanau",
+    "name": "Te whānau",
+    "english": "Family and relations",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0827,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tama",
+      "cluster": "base:22",
+      "size": 35
+     },
+     {
+      "pass": "base",
+      "seed": "ōna_tuākana",
+      "cluster": "base:184",
+      "size": 5
+     }
+    ],
+    "words": [
+     "tama",
+     "tamāhine",
+     "tuakana",
+     "tōna_whaea",
+     "whaea",
+     "tōna_pāpā",
+     "teina",
+     "mere",
+     "tana_pāpā",
+     "tuahine",
+     "mātāmua",
+     "pāpā",
+     "irāmutu",
+     "tungāne",
+     "pouaru",
+     "wahine_tuarua",
+     "taina",
+     "matua_kēkē",
+     "ōna_tuākana",
+     "tana_hoa_wahine",
+     "horomona",
+     "hera",
+     "mahue_iho",
+     "whaitiri",
+     "tuākana",
+     "apanui",
+     "maraea",
+     "tōna_kōkā",
+     "tōna_whāea",
+     "tuāhine",
+     "mereana",
+     "hape",
+     "whakamoea",
+     "kōkā",
+     "ani",
+     "āporo",
+     "tāina",
+     "huatahi",
+     "mokopuna_tuarua",
+     "tēina"
+    ]
+   },
+   {
+    "id": "tamariki",
+    "name": "Ngā tamariki",
+    "english": "Children and parents",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0206,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tamariki",
+      "cluster": "base:14",
+      "size": 6
+     }
+    ],
+    "words": [
+     "tamariki",
+     "pakeke",
+     "whāngai",
+     "mātua",
+     "kōtiro",
+     "kōhungahunga"
+    ]
+   },
+   {
+    "id": "whakawhanau",
+    "name": "Te whakawhānau",
+    "english": "Birth and babies",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0191,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "whakawhānau",
+      "cluster": "base:161",
+      "size": 7
+     }
+    ],
+    "words": [
+     "whakawhānau",
+     "pā_harakeke",
+     "pihi",
+     "pēpi",
+     "nohinohi",
+     "wana",
+     "pākeke"
+    ]
+   },
+   {
+    "id": "mate",
+    "name": "Te mate",
+    "english": "Illness, injury and death",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0343,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "mate",
+      "cluster": "base:12",
+      "size": 12
+     }
+    ],
+    "words": [
+     "mate",
+     "hinga",
+     "pāngia",
+     "taotū",
+     "māuiui",
+     "hemo",
+     "whara",
+     "mate_kohi",
+     "mate_pukupuku",
+     "rewharewha",
+     "mate_manawa",
+     "tinitini"
+    ]
+   },
+   {
+    "id": "tangihanga",
+    "name": "Te nehunga",
+    "english": "Burial and mourning",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0262,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "urupā",
+      "cluster": "base:69",
+      "size": 11
+     }
+    ],
+    "words": [
+     "urupā",
+     "tūpāpaku",
+     "tanumia",
+     "nehua",
+     "nehu",
+     "tāpuke",
+     "tanu",
+     "tāpuketia",
+     "nehunga",
+     "whānau_pani",
+     "tāpukena"
+    ]
+   },
+   {
+    "id": "tiriti",
+    "name": "Te Tiriti o Waitangi",
+    "english": "The Treaty of Waitangi",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0309,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tiriti",
+      "cluster": "base:23",
+      "size": 11
+     }
+    ],
+    "words": [
+     "tiriti",
+     "waitangi",
+     "haina",
+     "aroaro",
+     "rōpū_whakamana",
+     "hainatanga",
+     "hainatia",
+     "tukunga",
+     "wāhanga_tuarua",
+     "whakapāha",
+     "hainahia"
+    ]
+   },
+   {
+    "id": "ture",
+    "name": "Te ture",
+    "english": "Law and the courts",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0408,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "ture",
+      "cluster": "base:47",
+      "size": 16
+     }
+    ],
+    "words": [
+     "ture",
+     "kōti_whenua_māori",
+     "kōti",
+     "kōmihana",
+     "pire",
+     "whakawā",
+     "kaitono",
+     "act",
+     "uiui",
+     "kōti_whenua",
+     "kōti_pīra",
+     "whakariterite",
+     "whakawākanga",
+     "kōmihana_uiui",
+     "kāwanatanga_rīpera",
+     "kōmihana_roera"
+    ]
+   },
+   {
+    "id": "kereme",
+    "name": "Ngā kerēme",
+    "english": "Treaty claims and settlements",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0457,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "take",
+      "cluster": "base:50",
+      "size": 20
+     }
+    ],
+    "words": [
+     "take",
+     "kerēme",
+     "whakataunga",
+     "taraipiunara",
+     "kēhi",
+     "kokoraho",
+     "nawe",
+     "tūtohu",
+     "hanganga_ture",
+     "whakataunga_tiriti",
+     "urupare",
+     "āta_titiro",
+     "whiriwhiringa",
+     "tāpaetanga",
+     "takahitanga",
+     "kereme",
+     "kirimina",
+     "kaituku",
+     "rawa_hao_ika",
+     "mātāpono_tiriti"
+    ]
+   },
+   {
+    "id": "raupatu",
+    "name": "Te raupatu",
+    "english": "Land confiscation",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0273,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "raupatu",
+      "cluster": "base:68",
+      "size": 9
+     }
+    ],
+    "words": [
+     "raupatu",
+     "muru",
+     "murua",
+     "raupatutia",
+     "murunga",
+     "whakahokinga",
+     "whakaea",
+     "raupatuhia",
+     "rohenga"
+    ]
+   },
+   {
+    "id": "pakanga",
+    "name": "Ngā pakanga",
+    "english": "Battles, fighting and weapons",
+    "name_status": "draft",
+    "notes": "Merged from two clusters that sit side by side.",
+    "extent": 0.1168,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "patua",
+      "cluster": "base:55",
+      "size": 11
+     },
+     {
+      "pass": "base",
+      "seed": "whakaeke",
+      "cluster": "base:81",
+      "size": 21
+     },
+     {
+      "pass": "base",
+      "seed": "whakarērea",
+      "cluster": "base:154",
+      "size": 7
+     },
+     {
+      "pass": "base",
+      "seed": "pū",
+      "cluster": "base:157",
+      "size": 6
+     },
+     {
+      "pass": "base",
+      "seed": "whakahaua",
+      "cluster": "base:159",
+      "size": 6
+     },
+     {
+      "pass": "gaps",
+      "seed": "pā",
+      "cluster": "gaps:18",
+      "size": 16
+     },
+     {
+      "pass": "gaps",
+      "seed": "rere",
+      "cluster": "gaps:46",
+      "size": 5
+     },
+     {
+      "pass": "gaps",
+      "seed": "ahi",
+      "cluster": "gaps:118",
+      "size": 3
+     },
+     {
+      "pass": "gaps",
+      "seed": "pakaru",
+      "cluster": "gaps:155",
+      "size": 5
+     },
+     {
+      "pass": "gaps",
+      "seed": "taui",
+      "cluster": "gaps:159",
+      "size": 4
+     }
+    ],
+    "words": [
+     "pā",
+     "pakanga",
+     "riri",
+     "whawhai",
+     "pū",
+     "rere",
+     "patua",
+     "ahi",
+     "hoariri",
+     "whakarērea",
+     "whakaeke",
+     "whakaekea",
+     "mau_pū",
+     "puehu",
+     "pakaru",
+     "horo",
+     "whakaekenga",
+     "mau_hereheretia",
+     "herehere",
+     "pupuhi",
+     "matā",
+     "tutū",
+     "whati",
+     "whakatauria",
+     "panaia",
+     "waitaua",
+     "pūhia",
+     "huakina",
+     "mau_herehere",
+     "mura",
+     "mauhere",
+     "ārahina",
+     "oma",
+     "whakahaua",
+     "makere",
+     "takatū",
+     "kōkiritia",
+     "rīriri",
+     "whakapaetia",
+     "nohoia",
+     "ōrākau",
+     "marau",
+     "mauheretia",
+     "kaiwawao",
+     "houhia",
+     "tukinga",
+     "whakatahi",
+     "whakatata",
+     "pukehinahina",
+     "whana",
+     "whakamatea",
+     "taui",
+     "pakū",
+     "aukatia",
+     "ākina",
+     "rokohanga",
+     "tomokia",
+     "peia",
+     "awhitia",
+     "rapa",
+     "eke_hōiho",
+     "kōkiritanga",
+     "arahina",
+     "karapotia",
+     "tauā",
+     "whakaekengia",
+     "whakahaungia",
+     "karawhiua",
+     "karawhiu",
+     "parekuratia",
+     "tūmū",
+     "pāhuatia",
+     "haukotia",
+     "aratakina",
+     "hoki_whakamuri",
+     "pakangatia",
+     "rāwaho",
+     "hauraro",
+     "kōhurutia",
+     "urutomo",
+     "ruapekapeka",
+     "torutoru",
+     "ngakia",
+     "aoake"
+    ]
+   },
+   {
+    "id": "hoia",
+    "name": "Ngā hōia",
+    "english": "Soldiers and the armed forces",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0306,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "hōia",
+      "cluster": "base:30",
+      "size": 16
+     }
+    ],
+    "words": [
+     "hōia",
+     "hokowhitu",
+     "ope_hōia",
+     "tūao",
+     "īhipa",
+     "aotearoa_th_māori",
+     "parani",
+     "karipori",
+     "puni_hōia",
+     "rangatū",
+     "haihana",
+     "pirihimana_mau_pū",
+     "rōpū_paionia",
+     "itari",
+     "hapanihi",
+     "haukāinga"
+    ]
+   },
+   {
+    "id": "kingitanga",
+    "name": "Te Kīngitanga",
+    "english": "The Māori King movement",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0286,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kīngi",
+      "cluster": "base:42",
+      "size": 9
+     }
+    ],
+    "words": [
+     "kīngi",
+     "rata",
+     "wherowhero",
+     "mahuta",
+     "pōtatau",
+     "korokī",
+     "taingākawa",
+     "kāhui_ariki",
+     "tūmate"
+    ]
+   },
+   {
+    "id": "rangatira",
+    "name": "Ngā rangatira",
+    "english": "Nineteenth-century chiefs",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0425,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "pōmare",
+      "cluster": "base:99",
+      "size": 19
+     }
+    ],
+    "words": [
+     "pōmare",
+     "hongi",
+     "hongi_hika",
+     "pareihe",
+     "kawiti",
+     "patuone",
+     "nene",
+     "wharepōuri",
+     "tiakitai",
+     "moetara",
+     "pūoho",
+     "nukupewapewa",
+     "horetā",
+     "tāmati_wāka_nene",
+     "kawepō",
+     "tamaiharanui",
+     "tirarau",
+     "murupaenga",
+     "tūwhare"
+    ]
+   },
+   {
+    "id": "kawana",
+    "name": "Te Kāwana",
+    "english": "Governors and the Crown",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0312,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kāwana",
+      "cluster": "base:63",
+      "size": 12
+     }
+    ],
+    "words": [
+     "kāwana",
+     "kerei",
+     "rewi",
+     "kāwana_hōri_kerei",
+     "wheoro",
+     "hōri_kerei",
+     "rewi_maniapoto",
+     "pūhipi",
+     "wahanui",
+     "kāwana_kerei",
+     "awaitaia",
+     "ngāpora"
+    ]
+   },
+   {
+    "id": "poropiti",
+    "name": "Pai Mārire me Parihaka",
+    "english": "Te Kooti, Pai Mārire and Parihaka",
+    "name_status": "draft",
+    "notes": "Te Kooti, Pai Mārire, Parihaka and related words.",
+    "extent": 0.0255,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kooti",
+      "cluster": "base:66",
+      "size": 9
+     }
+    ],
+    "words": [
+     "kooti",
+     "hauhau",
+     "tītokowaru",
+     "parihaka",
+     "pai_mārire",
+     "pononga",
+     "apataki",
+     "kūpapa",
+     "maihāroa"
+    ]
+   },
+   {
+    "id": "matakite",
+    "name": "Ngā poropiti",
+    "english": "Prophets and Māori faiths",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0138,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "poropiti",
+      "cluster": "base:71",
+      "size": 5
+     }
+    ],
+    "words": [
+     "poropiti",
+     "matakite",
+     "hāhi_ringatū",
+     "rua_kēnana",
+     "poropititanga"
+    ]
+   },
+   {
+    "id": "hahi",
+    "name": "Te hāhi",
+    "english": "Churches and missionaries",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0432,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "hāhi",
+      "cluster": "base:38",
+      "size": 8
+     },
+     {
+      "pass": "base",
+      "seed": "mihinare",
+      "cluster": "base:82",
+      "size": 10
+     }
+    ],
+    "words": [
+     "hāhi",
+     "rātana",
+     "whakapono",
+     "mihinare",
+     "karaitiana",
+     "pīhopa",
+     "mihingare",
+     "hāhi_mihinare",
+     "hāhi_rātana",
+     "pirihi",
+     "hāhi_mōmona",
+     "hāhi_wēteriana",
+     "hāhi_mihingare",
+     "hāhi_katorika",
+     "whakapono_karaitiana",
+     "reimana",
+     "kaikauwhau",
+     "hāhi_karaitiana"
+    ]
+   },
+   {
+    "id": "matauranga",
+    "name": "Te mātauranga",
+    "english": "Learning and teaching",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0284,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "mātauranga",
+      "cluster": "base:35",
+      "size": 11
+     }
+    ],
+    "words": [
+     "mātauranga",
+     "ako",
+     "whakaako",
+     "akoranga",
+     "whakaakoranga",
+     "whakangungu",
+     "kōhanga_reo",
+     "ngaio",
+     "āringa",
+     "akoako",
+     "mātai"
+    ]
+   },
+   {
+    "id": "kura",
+    "name": "Ngā kura",
+    "english": "Schools and teachers",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0452,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kura",
+      "cluster": "base:15",
+      "size": 6
+     },
+     {
+      "pass": "base",
+      "seed": "kaiako",
+      "cluster": "base:104",
+      "size": 6
+     }
+    ],
+    "words": [
+     "kura",
+     "kāreti",
+     "aute",
+     "kaiako",
+     "kaiwhakaako",
+     "kura_tuarua",
+     "ākonga",
+     "hukarere",
+     "māhita",
+     "kura_māhita",
+     "school",
+     "maharaia"
+    ]
+   },
+   {
+    "id": "hakinakina",
+    "name": "Te hākinakina",
+    "english": "Sport",
+    "name_status": "draft",
+    "notes": "Includes country names that appear in sports reporting.",
+    "extent": 0.0479,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tākaro",
+      "cluster": "base:43",
+      "size": 31
+     }
+    ],
+    "words": [
+     "tākaro",
+     "whakataetae",
+     "tīma",
+     "ahitereiria",
+     "kapa",
+     "karapu",
+     "kaitākaro",
+     "hākinakina",
+     "whutupaoro",
+     "kēmu",
+     "āwherika",
+     "tākaro_whutupaoro",
+     "tīma_whutupaoro",
+     "purei",
+     "nēpia",
+     "rīki",
+     "tēnehi",
+     "kirikiti",
+     "whutupōro",
+     "awherika",
+     "purei_whutupaoro",
+     "kapa_ōpango",
+     "wini",
+     "korowha",
+     "papa_tākaro",
+     "mekemeke",
+     "hahaupōro",
+     "taumāhekeheke",
+     "whakataetaetanga",
+     "kānata",
+     "hōkī"
+    ]
+   },
+   {
+    "id": "whakairo",
+    "name": "Te whakairo",
+    "english": "Carving and decoration",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0205,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "whakairo",
+      "cluster": "base:24",
+      "size": 7
+     }
+    ],
+    "words": [
+     "whakairo",
+     "tukutuku",
+     "kaiwhakairo",
+     "whakapaipai",
+     "tārai",
+     "whakarākai",
+     "kōwhaiwhai"
+    ]
+   },
+   {
+    "id": "raranga",
+    "name": "Te raranga me te tā moko",
+    "english": "Weaving, tā moko and art",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0246,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "tauira",
+      "cluster": "base:26",
+      "size": 7
+     }
+    ],
+    "words": [
+     "tauira",
+     "toi",
+     "tawhito",
+     "raranga",
+     "tā_moko",
+     "tauiratia",
+     "kairaranga"
+    ]
+   },
+   {
+    "id": "rehia",
+    "name": "Ngā mahi a te rēhia",
+    "english": "Music and performing arts",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0287,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kapa_haka",
+      "cluster": "base:87",
+      "size": 10
+     },
+     {
+      "pass": "base",
+      "seed": "puoro",
+      "cluster": "base:121",
+      "size": 5
+     }
+    ],
+    "words": [
+     "kapa_haka",
+     "whakangahau",
+     "pēne",
+     "kanikani",
+     "puoro",
+     "kaiwaiata",
+     "whare_tapere",
+     "taiopenga",
+     "pūoru",
+     "ngahau",
+     "whakatangitangi",
+     "kōnohete",
+     "piana",
+     "pūoro",
+     "rekoata"
+    ]
+   },
+   {
+    "id": "niupepa",
+    "name": "Ngā niupepa",
+    "english": "Newspapers and print",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.033,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "pānui",
+      "cluster": "base:61",
+      "size": 10
+     }
+    ],
+    "words": [
+     "pānui",
+     "reta",
+     "nūpepa",
+     "niupepa",
+     "pepa",
+     "karere",
+     "pānuitanga",
+     "perehi",
+     "taura_whiri",
+     "niupepa_reo_māori"
+    ]
+   },
+   {
+    "id": "papaho",
+    "name": "Te pāpāho",
+    "english": "Radio, television and the internet",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0326,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "whakaaturanga",
+      "cluster": "base:72",
+      "size": 14
+     }
+    ],
+    "words": [
+     "whakaaturanga",
+     "hōtaka",
+     "whakaata",
+     "reo_irirangi",
+     "pouaka_whakaata",
+     "pāho",
+     "irirangi",
+     "ipurangi",
+     "kauwhata",
+     "pārongo",
+     "pāhotanga",
+     "moheni",
+     "hōngere",
+     "reorua"
+    ]
+   },
+   {
+    "id": "tuhituhi",
+    "name": "Te tuhituhi",
+    "english": "Writing, books and language",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0746,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kōrero",
+      "cluster": "base:3",
+      "size": 41
+     }
+    ],
+    "words": [
+     "kōrero",
+     "kupu",
+     "pukapuka",
+     "tuhi",
+     "whakamārama",
+     "tuhinga",
+     "tuhituhi",
+     "tāia",
+     "tuhia",
+     "whakaputaina",
+     "kaituhi",
+     "puka",
+     "mete",
+     "whakahua",
+     "ētita",
+     "whakamāori",
+     "tuhituhinga",
+     "kohinga",
+     "rangikāheke",
+     "karaipiture",
+     "pakimaero",
+     "whakamāoritanga",
+     "takaanui",
+     "whārangi",
+     "whakamāramatanga",
+     "whakapākehā",
+     "haurongo",
+     "papakupu",
+     "toa_takitini",
+     "tu",
+     "pakipūmeka",
+     "polynesian",
+     "pīpīwharauroa",
+     "witi_ihimaera",
+     "hautaka",
+     "whakaputahia",
+     "kairīpoata",
+     "rōpū_poronihiana",
+     "ororongo",
+     "kaipānui",
+     "maheni"
+    ]
+   },
+   {
+    "id": "korero-tuku-iho",
+    "name": "Ngā kōrero tuku iho",
+    "english": "Traditions and history",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0207,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "whakapapa",
+      "cluster": "base:36",
+      "size": 9
+     }
+    ],
+    "words": [
+     "whakapapa",
+     "kōrero_tuku_iho",
+     "pūrākau",
+     "takea_mai",
+     "onamata",
+     "nehe",
+     "whakaemi",
+     "pakiwaitara",
+     "tāhuhu_kōrero"
+    ]
+   },
+   {
+    "id": "ohanga",
+    "name": "Te ōhanga",
+    "english": "Economy and business",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0489,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "ahuwhenua",
+      "cluster": "base:89",
+      "size": 14
+     }
+    ],
+    "words": [
+     "ahuwhenua",
+     "ōhanga",
+     "ahumahi",
+     "whanaketanga",
+     "umanga",
+     "whakawhanake",
+     "pakihi",
+     "tāpoi",
+     "hao_ika",
+     "paheketanga",
+     "mahi_tāpoi",
+     "ohanga",
+     "arumoni",
+     "ahumoni"
+    ]
+   },
+   {
+    "id": "moni",
+    "name": "Te moni",
+    "english": "Money and payment",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.047,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "utu",
+      "cluster": "base:28",
+      "size": 23
+     }
+    ],
+    "words": [
+     "utu",
+     "moni",
+     "nama",
+     "pūtea",
+     "kaipupuri",
+     "$_miriona",
+     "wāriu",
+     "tāke",
+     "pāuna",
+     "uara",
+     "kaiwhiwhi",
+     "kāpeneheihana",
+     "pūtea_taurewa",
+     "utunga",
+     "tahua_moni",
+     "whakamāmā",
+     "hunga_whai_pānga",
+     "rēti",
+     "$",
+     "kainoho",
+     "tohatoha",
+     "mōkete",
+     "reiti"
+    ]
+   },
+   {
+    "id": "torangapu",
+    "name": "Te tōrangapū",
+    "english": "Politics and elections",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.035,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "pōti",
+      "cluster": "base:100",
+      "size": 17
+     }
+    ],
+    "words": [
+     "pōti",
+     "tūru",
+     "mema_pāremata",
+     "rōpū_reipa",
+     "reipa",
+     "rohe_pōti",
+     "pōtitanga",
+     "rōpū_tōrangapū",
+     "tāite",
+     "nāhinara",
+     "pāti",
+     "eruera_tirikātene",
+     "hei_kaiwhakauru",
+     "rōpū_nāhinara",
+     "kaiwhakauru",
+     "kaiwhakataetae",
+     "whakahētanga_hoko_whenua"
+    ]
+   },
+   {
+    "id": "poari",
+    "name": "Ngā poari",
+    "english": "Committees and boards",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0645,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "mema",
+      "cluster": "base:33",
+      "size": 24
+     }
+    ],
+    "words": [
+     "mema",
+     "komiti",
+     "kaunihera",
+     "kaiwhakahaere",
+     "poari",
+     "ārohe",
+     "tumuaki",
+     "hēkeretari",
+     "tiamana",
+     "poari_kaitiaki",
+     "perehitini",
+     "pōtitia",
+     "wātene",
+     "heamana",
+     "komiti_whakahaere",
+     "kaunihera_ārohe",
+     "kōwhiria",
+     "porowini",
+     "komiti_āiwi",
+     "kairangi",
+     "pāka",
+     "hai_mema",
+     "komiti_tohutohu",
+     "board"
+    ]
+   },
+   {
+    "id": "whenua",
+    "name": "Ngā awa me ngā takutai",
+    "english": "Rivers, harbours and coasts",
+    "name_status": "draft",
+    "notes": "Name composed for this map.",
+    "extent": 0.0346,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "awa",
+      "cluster": "base:64",
+      "size": 14
+     }
+    ],
+    "words": [
+     "awa",
+     "whanga",
+     "pae_maunga",
+     "pūaha",
+     "kōawa",
+     "ākau",
+     "kūrae",
+     "tomokanga",
+     "tūhua",
+     "maunganui",
+     "rangitoto",
+     "tahatika",
+     "tīkapa",
+     "tararua"
+    ]
+   },
+   {
+    "id": "maunga",
+    "name": "Ngā maunga",
+    "english": "Mountains and high places",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0246,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "maunga",
+      "cluster": "base:44",
+      "size": 6
+     }
+    ],
+    "words": [
+     "maunga",
+     "pae",
+     "toka",
+     "tihi",
+     "pari",
+     "tapuwae"
+    ]
+   },
+   {
+    "id": "waipounamu",
+    "name": "Te Waipounamu",
+    "english": "South Island places",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0603,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "ikaamāui",
+      "cluster": "base:53",
+      "size": 7
+     },
+     {
+      "pass": "base",
+      "seed": "takutai",
+      "cluster": "base:86",
+      "size": 19
+     }
+    ],
+    "words": [
+     "ikaamāui",
+     "waipounamu",
+     "wai_pounamu",
+     "ōtākou",
+     "waitaha",
+     "takutai",
+     "kapiti",
+     "wairau",
+     "murihiku",
+     "kaikōura",
+     "tai_poutini",
+     "whakatetonga",
+     "rakiura",
+     "hakaroa",
+     "waitematā",
+     "whakateraki",
+     "whangaroa",
+     "arahura",
+     "moanaaraukawa",
+     "pito_tonga",
+     "tōtaranui",
+     "whakauta",
+     "māwhera",
+     "pākihiwhakatekatekaawaitaha",
+     "taitapu",
+     "pito_raki"
+    ]
+   },
+   {
+    "id": "moana-nui",
+    "name": "Te Moananui-a-Kiwa",
+    "english": "The Pacific and the wider world",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0385,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "aotearoa",
+      "cluster": "base:9",
+      "size": 10
+     },
+     {
+      "pass": "base",
+      "seed": "rarotonga",
+      "cluster": "base:118",
+      "size": 5
+     }
+    ],
+    "words": [
+     "aotearoa",
+     "moananuiakiwa",
+     "tāwāhi",
+     "amerika",
+     "poronihia",
+     "rarotonga",
+     "tahiti",
+     "hawaii",
+     "āhia",
+     "hāmoa",
+     "ūropi",
+     "kuki_airani",
+     "whakawhitinga",
+     "whītī",
+     "poronīhia"
+    ]
+   },
+   {
+    "id": "kakahu",
+    "name": "Ngā kākahu me ngā taonga",
+    "english": "Clothing, adornment and weapons",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0353,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "korowai",
+      "cluster": "base:107",
+      "size": 15
+     }
+    ],
+    "words": [
+     "korowai",
+     "taiaha",
+     "makawe",
+     "māhunga",
+     "pōtae",
+     "kakī",
+     "raukura",
+     "mere_pounamu",
+     "tokotoko",
+     "pakihiwi",
+     "heru",
+     "hoari",
+     "ōna_makawe",
+     "pāhau",
+     "haehae"
+    ]
+   },
+   {
+    "id": "taputapu",
+    "name": "Ngā taputapu",
+    "english": "Tools, fibre and fishing gear",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0524,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kiri",
+      "cluster": "base:79",
+      "size": 30
+     }
+    ],
+    "words": [
+     "kiri",
+     "kupenga",
+     "taura",
+     "tao",
+     "aho",
+     "hīnaki",
+     "tāniko",
+     "kaihopu",
+     "whakairia",
+     "kaitaka",
+     "miro",
+     "whatua",
+     "whata",
+     "maka",
+     "kakau",
+     "kōkōwai",
+     "tautau",
+     "whiri",
+     "rei",
+     "hahau",
+     "tātā",
+     "tahā",
+     "tuitui",
+     "ngira",
+     "naomia",
+     "tuia",
+     "kono",
+     "mōunu",
+     "tāhere",
+     "wai_ngārahu"
+    ]
+   },
+   {
+    "id": "pamu",
+    "name": "Ngā pāmu",
+    "english": "Farming and industry",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0304,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "pāmu",
+      "cluster": "base:151",
+      "size": 13
+     }
+    ],
+    "words": [
+     "pāmu",
+     "ihu_oneone",
+     "ohu",
+     "miraka_kau",
+     "wheketere",
+     "pāmu_hipi",
+     "kāmura",
+     "kuti_hipi",
+     "whare_patu_mīti",
+     "hōtera",
+     "kutikuti_hipi",
+     "wāpu",
+     "pāmu_miraka_kau"
+    ]
+   },
+   {
+    "id": "kararehe",
+    "name": "Ngā kararehe me ngā hua whenua",
+    "english": "Livestock and crops",
+    "name_status": "draft",
+    "notes": "Introduced livestock and crops; name composed for this map.",
+    "extent": 0.0237,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kararehe",
+      "cluster": "base:75",
+      "size": 10
+     }
+    ],
+    "words": [
+     "kararehe",
+     "taputapu",
+     "rīwai",
+     "poaka",
+     "hipi",
+     "witi",
+     "tupeka",
+     "mīti",
+     "utanga",
+     "heihei"
+    ]
+   },
+   {
+    "id": "kare-a-roto",
+    "name": "Ngā kare-ā-roto",
+    "english": "Feelings",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0412,
+    "sources": [
+     {
+      "pass": "base",
+      "seed": "kino",
+      "cluster": "base:105",
+      "size": 9
+     }
+    ],
+    "words": [
+     "kino",
+     "wehi",
+     "pōuri",
+     "mataku",
+     "mamae",
+     "ea",
+     "whakatakariri",
+     "taumahatanga",
+     "pukuriri"
+    ]
+   },
+   {
+    "id": "ingoa",
+    "name": "Ngā ingoa tāngata",
+    "english": "Personal names",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.1267,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "ko",
+      "cluster": "gaps:1",
+      "size": 87
+     }
+    ],
+    "words": [
+     "ko",
+     "rāua",
+     "īngoa",
+     "wiremu",
+     "hēnare",
+     "hoani",
+     "hōne",
+     "pāora",
+     "hēmi",
+     "hōri",
+     "hirini",
+     "maata",
+     "wī",
+     "rīpeka",
+     "mohi",
+     "pine",
+     "hēni",
+     "meri",
+     "parata",
+     "tāmati",
+     "paratene",
+     "hoa_rangatira",
+     "maria",
+     "hato",
+     "pita",
+     "rāwiri",
+     "rina",
+     "hoa_wahine",
+     "tame",
+     "taare",
+     "awatere",
+     "īngoa_karanga",
+     "arihia",
+     "mea_tapa",
+     "hana",
+     "ānaru",
+     "harawira",
+     "tūreiti",
+     "pānapa",
+     "materoa",
+     "īhaka",
+     "arapeta",
+     "airini",
+     "tana_hoa_tāne",
+     "eru",
+     "erihana",
+     "hoa_tāne",
+     "eramiha",
+     "whanaunga_tata",
+     "paraire",
+     "hare",
+     "keita",
+     "katerina",
+     "henare",
+     "hāmiora",
+     "īngoa_kārangaranga",
+     "īhakara",
+     "hone",
+     "hepi",
+     "herekiekie",
+     "reremoana",
+     "hārata",
+     "hānara",
+     "maaka",
+     "īngoa_iriiri",
+     "hopere",
+     "kereama",
+     "hēni_materoa",
+     "maioha",
+     "hēnare_tomoana",
+     "rangitaamo",
+     "tukumana",
+     "wirihana",
+     "ākuanei_pea",
+     "pakipaki",
+     "tuini_ngāwai",
+     "māreikura",
+     "rehutai",
+     "reihana",
+     "taipua",
+     "kōtimana",
+     "pāpāhia",
+     "hata",
+     "atirau",
+     "hūtana",
+     "matutaera",
+     "pātiti"
+    ]
+   },
+   {
+    "id": "wa",
+    "name": "Te wā",
+    "english": "Time and movement",
+    "name_status": "draft",
+    "notes": "A loose group of time and movement words.",
+    "extent": 0.144,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tau",
+      "cluster": "gaps:3",
+      "size": 76
+     }
+    ],
+    "words": [
+     "tau",
+     "nō",
+     "noho",
+     "wā",
+     "haere",
+     "muri",
+     "tae",
+     "tērā",
+     "tekau",
+     "mua",
+     "tohu",
+     "rau",
+     "tīmata",
+     "heke",
+     "pea",
+     "rangi",
+     "taenga",
+     "tōmua",
+     "huri",
+     "haerenga",
+     "taka",
+     "tīmatanga",
+     "mutunga",
+     "whakamutunga",
+     "tahuri",
+     "hokinga",
+     "eke",
+     "ū",
+     "wehe",
+     "rautau",
+     "piki",
+     "nuku",
+     "tae_noa",
+     "tērā_pea",
+     "whakatika",
+     "tupu",
+     "pakanga_tuarua",
+     "muri_iho",
+     "toro",
+     "neke",
+     "wehenga",
+     "taumata",
+     "hekenga",
+     "taunga",
+     "whetū",
+     "matariki",
+     "hiki",
+     "taka_rawa",
+     "paunga",
+     "kake",
+     "tōmuri",
+     "huringa",
+     "tūpono",
+     "hūnuku",
+     "paki",
+     "hokihoki",
+     "urunga",
+     "toronga",
+     "otinga",
+     "taro_ake",
+     "tatū_rawa",
+     "ekenga",
+     "torotoro",
+     "tatau",
+     "tuatahitanga",
+     "tūtakitanga",
+     "whakapaunga",
+     "kakenga",
+     "nohonoho",
+     "pokapūtanga",
+     "pakarutanga_mai",
+     "koru",
+     "tata_paunga",
+     "tekau_mā_iwa",
+     "whakapāpā",
+     "rua_mano"
+    ]
+   },
+   {
+    "id": "hoatu-tango",
+    "name": "Te hoatu me te tango",
+    "english": "Giving, taking and placing",
+    "name_status": "draft",
+    "notes": "Mostly passive verbs of giving, taking and placing; name composed for this map.",
+    "extent": 0.1521,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tū",
+      "cluster": "gaps:11",
+      "size": 70
+     }
+    ],
+    "words": [
+     "tū",
+     "riro",
+     "whakatūria",
+     "tukuna",
+     "tukua",
+     "hangaia",
+     "whiwhi",
+     "kawe",
+     "whakahokia",
+     "whakaritea",
+     "tonoa",
+     "tangohia",
+     "waiho",
+     "hoatu",
+     "tohua",
+     "whakahoki",
+     "kawea",
+     "tango",
+     "mauria",
+     "hari",
+     "whakatūnga",
+     "puritia",
+     "whakatakotoria",
+     "whakanoho",
+     "tuwhera",
+     "whakanōhia",
+     "whiua",
+     "hopukina",
+     "waihangatia",
+     "whakatūhia",
+     "meinga",
+     "heria",
+     "tatari",
+     "whakaarahia",
+     "whakaīngoatia",
+     "rāhuitia",
+     "tīkina",
+     "katoatia",
+     "whakatuwheratia",
+     "whakawātea",
+     "noatia",
+     "hangā",
+     "āwhinatia",
+     "manaakitia",
+     "whakatuwhera",
+     "wehea",
+     "whakahaerea",
+     "tīmataria",
+     "tohungia",
+     "nekehia",
+     "tiakina",
+     "meatia",
+     "rēhita",
+     "waihotia",
+     "utaina",
+     "whakawhitia",
+     "heri",
+     "wāwāhi",
+     "whakataungia",
+     "rēhitatia",
+     "wāhia",
+     "hikitia",
+     "takohatia",
+     "tāpiritia",
+     "kohaina",
+     "unuhia",
+     "whakamātauria",
+     "wāwāhia",
+     "tuaruatia",
+     "porotēhi"
+    ]
+   },
+   {
+    "id": "maha",
+    "name": "Te tokomaha",
+    "english": "How many and how much",
+    "name_status": "draft",
+    "notes": "A loose group of quantity words and words for people; name composed for this map.",
+    "extent": 0.1236,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tēnei",
+      "cluster": "gaps:9",
+      "size": 64
+     }
+    ],
+    "words": [
+     "tēnei",
+     "ētahi",
+     "nui",
+     "kua",
+     "pākehā",
+     "rawa",
+     "ōna",
+     "ēnei",
+     "rānei",
+     "katoa",
+     "kātahi",
+     "hunga",
+     "tāngata",
+     "pērā",
+     "maha",
+     "roa",
+     "ērā",
+     "mutu",
+     "nuinga",
+     "aua",
+     "konei",
+     "anake",
+     "whānui",
+     "nāwai",
+     "iho",
+     "pēnei",
+     "whāia",
+     "tini",
+     "tokomaha",
+     "oti",
+     "inā",
+     "ina",
+     "pau",
+     "tauiwi",
+     "waihoki",
+     "whakahirahira",
+     "nāianei",
+     "mita",
+     "huhua",
+     "nunui",
+     "nōhia",
+     "whāiti",
+     "mano",
+     "waipiro",
+     "teitei",
+     "putu",
+     "whakatipuranga",
+     "hipa",
+     "nui_whakaharahara",
+     "haeretia",
+     "hora",
+     "ō_mua",
+     "tokoiti",
+     "ināianei",
+     "ahurei",
+     "nō_konā",
+     "toitū",
+     "kapi_katoa",
+     "tārewa",
+     "pau_noa",
+     "huhua_noa",
+     "otiia",
+     "anā",
+     "tiketike"
+    ]
+   },
+   {
+    "id": "whakakahore",
+    "name": "Te whakakāhore",
+    "english": "Negation and possibility",
+    "name_status": "draft",
+    "notes": "A loose grammatical group (kāore, ahakoa, pai, taea…); name composed for this map.",
+    "extent": 0.1162,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "kāore",
+      "cluster": "gaps:12",
+      "size": 57
+     }
+    ],
+    "words": [
+     "kāore",
+     "kore",
+     "ahakoa",
+     "kaha",
+     "noa",
+     "heoi",
+     "āhua",
+     "pai",
+     "taea",
+     "rite",
+     "tika",
+     "aha",
+     "kīhai",
+     "engari",
+     "ngaro",
+     "āta",
+     "rerekē",
+     "kāre",
+     "noa_iho",
+     "ehara",
+     "kore_rawa",
+     "āhei",
+     "hāunga",
+     "uaua",
+     "ōrite",
+     "mēnā",
+     "kāhore",
+     "wātea",
+     "pakari",
+     "tōtika",
+     "pūtake",
+     "pēhea",
+     "mārō",
+     "tūroro",
+     "takitahi",
+     "mārika",
+     "ngāwari",
+     "ritenga",
+     "kotahi_anake",
+     "hōhonu",
+     "hiahiatia",
+     "wawe",
+     "hāunga_tērā",
+     "matemate",
+     "tareka",
+     "whakamua",
+     "korenga",
+     "konā",
+     "auau",
+     "memeha",
+     "taea_noatia",
+     "ngoikore",
+     "iti_noa_iho",
+     "teka",
+     "takirua",
+     "kapo",
+     "tēhea"
+    ]
+   },
+   {
+    "id": "pakiwaitara",
+    "name": "Ngā pakiwaitara",
+    "english": "Traditional stories and their people",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.1222,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "wahine",
+      "cluster": "gaps:19",
+      "size": 52
+     }
+    ],
+    "words": [
+     "wahine",
+     "tamaiti",
+     "mokopuna",
+     "koroua",
+     "moenga",
+     "kuia",
+     "uenuku",
+     "mananui",
+     "toroa",
+     "tūrongo",
+     "kae",
+     "purewa",
+     "tinirau",
+     "ruatapu",
+     "tūtānekai",
+     "hinemoa",
+     "pinepine",
+     "roimata",
+     "hine",
+     "oriori",
+     "hinenuitepō",
+     "tūtāmure",
+     "māhinaarangi",
+     "kahukura",
+     "apakura",
+     "waiata_tangi",
+     "tāwhaki",
+     "ngāti_rangiwewehi",
+     "pīhanga",
+     "rangihouhiri",
+     "tamarau",
+     "rohu",
+     "whakamoe",
+     "puhiwahine",
+     "ihi",
+     "kaniātakirau",
+     "aokapurangi",
+     "ure",
+     "ipo",
+     "kahutiaterangi",
+     "mahuika",
+     "rika",
+     "rangiipāia",
+     "tamahore",
+     "whatihua",
+     "tūheitia",
+     "ruia",
+     "hihi",
+     "heuheu_tūkino_ii",
+     "whaiāipo",
+     "hinematioro",
+     "mihikitekapua"
+    ]
+   },
+   {
+    "id": "ao-hurihuri",
+    "name": "Te ao hurihuri",
+    "english": "Culture, identity and the modern world",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0934,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tikanga",
+      "cluster": "gaps:16",
+      "size": 38
+     }
+    ],
+    "words": [
+     "tikanga",
+     "āhuatanga",
+     "taiao",
+     "ahurea",
+     "whanake",
+     "tuakiri",
+     "rerekētanga",
+     "taonga_puoro",
+     "whanonga",
+     "aronga",
+     "tūāhua",
+     "whai_hiranga",
+     "panoni",
+     "pūtaiao",
+     "marea",
+     "whakaoranga",
+     "hangarau",
+     "ohaoha",
+     "akomanga",
+     "huatau",
+     "ao_hurihuri",
+     "ēnei_tūmomo",
+     "ngaronga",
+     "ao_hōu",
+     "hāngai_pū",
+     "whīwhiwhi",
+     "hunga_rangatahi",
+     "kikokiko",
+     "āria",
+     "rorohiko",
+     "horopaki",
+     "māoritanga",
+     "wairua_auaha",
+     "tuwheratanga",
+     "whānuitanga",
+     "whai_kiko",
+     "hoahoanga",
+     "urutau"
+    ]
+   },
+   {
+    "id": "moana",
+    "name": "Te moana me ngā moutere",
+    "english": "Sea, islands and coast",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.1046,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "moana",
+      "cluster": "gaps:38",
+      "size": 38
+     }
+    ],
+    "words": [
+     "moana",
+     "moutere",
+     "tai",
+     "uta",
+     "paenga",
+     "tuawhenua",
+     "takutai_moana",
+     "tua",
+     "mahinga_kai",
+     "wahapū",
+     "hiwi",
+     "tahataha",
+     "tūtata",
+     "maioro",
+     "marangai",
+     "ngaru",
+     "awaawa",
+     "papakāinga",
+     "mānia",
+     "whakarunga",
+     "ngāherehere",
+     "awarua",
+     "pā_tūwatawata",
+     "marara",
+     "hauturu",
+     "ōkahu",
+     "whakararo",
+     "tūwatawata",
+     "pātaka_kai",
+     "poronihia_tata",
+     "moutere_ririki",
+     "pukepuke",
+     "whakaterāwhiti",
+     "raorao",
+     "ōnoke",
+     "whakapuaka",
+     "whakaroto",
+     "karapoti"
+    ]
+   },
+   {
+    "id": "kahungunu",
+    "name": "Ngā rangatira o Kahungunu",
+    "english": "Ngāti Kahungunu leaders",
+    "name_status": "draft",
+    "notes": "Mostly Ngāti Kahungunu leaders (Te Hāpuku, Tomoana, Takamoana), with a few others such as Wī Pere.",
+    "extent": 0.0883,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "a",
+      "cluster": "gaps:0",
+      "size": 30
+     }
+    ],
+    "words": [
+     "a",
+     "hāpuku",
+     "moananui",
+     "parāone",
+     "mānihera",
+     "īhāia",
+     "piripi",
+     "teira",
+     "wī_pere",
+     "tāreha",
+     "tomoana",
+     "koreneho",
+     "whaanga",
+     "āperahama",
+     "rāniera",
+     "kurupō",
+     "ngātuere",
+     "karu_whā",
+     "hīkaka",
+     "hēnare_matua",
+     "whakapiri",
+     "hāre",
+     "tiramōrehu",
+     "riperata",
+     "hineipaketia",
+     "tamahau_mahupuku",
+     "korou",
+     "karaitiana_takamoana",
+     "takamoana",
+     "rēnata_kawepō"
+    ]
+   },
+   {
+    "id": "whanaketanga",
+    "name": "Te whanaketanga",
+    "english": "Development, health and community",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0798,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "mahi",
+      "cluster": "gaps:5",
+      "size": 30
+     }
+    ],
+    "words": [
+     "mahi",
+     "kaupapa",
+     "tōrangapū",
+     "hauora",
+     "hapori",
+     "rangahau",
+     "whāinga",
+     "whakahaerenga",
+     "whakatairanga",
+     "whakapau_kaha",
+     "whakahou",
+     "kaipakihi",
+     "pāpori",
+     "whakawhānui",
+     "whakatinana",
+     "whakapai_ake",
+     "whakaara_ake",
+     "kairangahau",
+     "angitu",
+     "whakarerekē",
+     "tāmi",
+     "ahu_whakamua",
+     "whakarerekētanga",
+     "whakaurunga",
+     "angitū",
+     "anā_kē",
+     "whakahāngai",
+     "mahitahi",
+     "hanganga_hou",
+     "porotū"
+    ]
+   },
+   {
+    "id": "taiao",
+    "name": "Te taiao",
+    "english": "Animals, crops and weather",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0867,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "manu",
+      "cluster": "gaps:42",
+      "size": 28
+     }
+    ],
+    "words": [
+     "manu",
+     "kūmara",
+     "kurī",
+     "kiore",
+     "moa",
+     "ngārara",
+     "whakatō",
+     "hue",
+     "mahana",
+     "taro",
+     "uwhi",
+     "makariri",
+     "mātao",
+     "pāmamao",
+     "āhuarangi",
+     "kēkeno",
+     "tuatara",
+     "tūpuhi",
+     "mārakerake",
+     "kekeno",
+     "weriweri",
+     "ikeike",
+     "ahunga",
+     "manu_tukutuku",
+     "hae",
+     "makuru",
+     "whakatōngia",
+     "whakatōkia"
+    ]
+   },
+   {
+    "id": "whakataunga",
+    "name": "Ngā whakataunga",
+    "english": "Decisions and approvals",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.068,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tautokona",
+      "cluster": "gaps:102",
+      "size": 28
+     }
+    ],
+    "words": [
+     "tautokona",
+     "whakakorea",
+     "whakaurua",
+     "whakamanahia",
+     "pānuitia",
+     "whakahaeretia",
+     "whakataua",
+     "tohea",
+     "whakamanatia",
+     "whakakorehia",
+     "whakamanaia",
+     "whakahēngia",
+     "whakakāhoretia",
+     "whakamāramatia",
+     "kōti_matua",
+     "whakatauhia",
+     "tautohetia",
+     "whakaaengia",
+     "whakakāhore",
+     "whiriwhiria",
+     "whakamāoritia",
+     "āta_tirohia",
+     "whakahētia",
+     "whakawākia",
+     "whakarerekētia",
+     "tautohea",
+     "whakawhānuitia",
+     "whakakapia"
+    ]
+   },
+   {
+    "id": "atua",
+    "name": "Ngā atua me te tapu",
+    "english": "Atua, tapu and karakia",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0707,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tapu",
+      "cluster": "gaps:50",
+      "size": 27
+     }
+    ],
+    "words": [
+     "tapu",
+     "atua",
+     "karakia",
+     "mauri",
+     "kawa",
+     "wera",
+     "haumi",
+     "tangaroa",
+     "tuarā",
+     "uku",
+     "rewa",
+     "tūmatauenga",
+     "huaki",
+     "whiria",
+     "tāwhirimātea",
+     "matika",
+     "mē",
+     "pure",
+     "āpiti",
+     "kakara",
+     "popo",
+     "haumia",
+     "parapara",
+     "tāmure",
+     "werawera",
+     "tāne_mahuta",
+     "kimihia"
+    ]
+   },
+   {
+    "id": "waiata",
+    "name": "Te waiata me te haka",
+    "english": "Song, haka and film",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0814,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "waiata",
+      "cluster": "gaps:36",
+      "size": 25
+     }
+    ],
+    "words": [
+     "waiata",
+     "haka",
+     "whakaari",
+     "kiriata",
+     "tito",
+     "poi",
+     "titoa",
+     "waiatatia",
+     "takatāpui",
+     "waka_huia",
+     "kōpae",
+     "titonga",
+     "tohungatā",
+     "waiata_rongonui",
+     "pakiwaituhi",
+     "tuini",
+     "kaiwhakaari",
+     "atamira",
+     "kaiwhakataki",
+     "kōnae",
+     "korimako",
+     "tui",
+     "rīpene",
+     "mahinga_toi",
+     "waiataāringa"
+    ]
+   },
+   {
+    "id": "whakahaere",
+    "name": "Te whakahaere",
+    "english": "Administration and reports",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0691,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "whakahaere",
+      "cluster": "gaps:25",
+      "size": 22
+     }
+    ],
+    "words": [
+     "whakahaere",
+     "whakatau",
+     "whakatakoto",
+     "whakamana",
+     "pūrongo",
+     "whakaritenga",
+     "whakatikatika",
+     "whiriwhiri",
+     "tirotiro",
+     "whakakore",
+     "rīpoata",
+     "āture",
+     "kaikiri",
+     "whakatōpū",
+     "arotake",
+     "whakamanatanga",
+     "hauwarea",
+     "kaipōti",
+     "kaikōmihana",
+     "whakahiato",
+     "whakakorenga",
+     "whakatakotoranga"
+    ]
+   },
+   {
+    "id": "tupou",
+    "name": "Ngā tūpou",
+    "english": "Pronouns",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0446,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "au",
+      "cluster": "gaps:83",
+      "size": 20
+     }
+    ],
+    "words": [
+     "au",
+     "koe",
+     "taku",
+     "mātou",
+     "kaua",
+     "ahau",
+     "tē",
+     "koutou",
+     "mokomoko",
+     "tātou",
+     "tōku",
+     "haramai",
+     "ra",
+     "ē",
+     "ano",
+     "ma",
+     "mokemoke",
+     "aku",
+     "ō_mātou",
+     "ōku"
+    ]
+   },
+   {
+    "id": "pa-whawhai",
+    "name": "Ngā pā whawhai",
+    "english": "Battle sites",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0688,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "parekura",
+      "cluster": "gaps:122",
+      "size": 20
+     }
+    ],
+    "words": [
+     "parekura",
+     "mokoia",
+     "nū_pāremata",
+     "maungatautari",
+     "moutoa",
+     "rotoatara",
+     "pakake",
+     "namu",
+     "ranga",
+     "rangitāhau",
+     "horonga",
+     "motunui",
+     "pukerangiora",
+     "ngātapa",
+     "mōtītī",
+     "rangiriri",
+     "ngutuotemanu",
+     "haowhenua",
+     "pōrere",
+     "kihikihi"
+    ]
+   },
+   {
+    "id": "kupu-iti",
+    "name": "Ngā kupu iti",
+    "english": "Small grammar words",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0511,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "he",
+      "cluster": "gaps:2",
+      "size": 19
+     }
+    ],
+    "words": [
+     "he",
+     "mō",
+     "hei",
+     "nā",
+     "mea",
+     "mā",
+     "tā",
+     "āna",
+     "nāna",
+     "tētehi",
+     "tāna",
+     "hai",
+     "mōna",
+     "ētehi",
+     "māna",
+     "inarā",
+     "kāhui",
+     "āpiti_atu",
+     "ina_koa"
+    ]
+   },
+   {
+    "id": "mangai",
+    "name": "Ngā māngai",
+    "english": "Ministers and spokespeople",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0612,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "minita",
+      "cluster": "gaps:48",
+      "size": 17
+     }
+    ],
+    "words": [
+     "minita",
+     "kanohi",
+     "māngai",
+     "kaikōrero",
+     "kaitohutohu",
+     "takawaenga",
+     "kaitōrangapū",
+     "paraihe",
+     "mema_paremata",
+     "makitānara",
+     "rongokako",
+     "hei_waha_kōrero",
+     "waha_kōrero",
+     "kaiwhakarite",
+     "matiu_rata",
+     "tirikātene",
+     "kaiwhiriwhiri"
+    ]
+   },
+   {
+    "id": "rahi",
+    "name": "Te rahi me te iti",
+    "english": "Big and small",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0709,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "hua",
+      "cluster": "gaps:51",
+      "size": 17
+     }
+    ],
+    "words": [
+     "hua",
+     "tipu",
+     "rahi",
+     "iti",
+     "kau",
+     "taumaha",
+     "paku",
+     "mātotoru",
+     "pakupaku",
+     "korekore",
+     "kapi",
+     "iti_iho",
+     "pahure",
+     "toe",
+     "itiiti",
+     "paku_iho",
+     "pakupaku_noa"
+    ]
+   },
+   {
+    "id": "hui",
+    "name": "Ngā hui me ngā whakanui",
+    "english": "Gatherings and celebrations",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0407,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "hui",
+      "cluster": "gaps:24",
+      "size": 16
+     }
+    ],
+    "words": [
+     "hui",
+     "whakanui",
+     "whakanuia",
+     "whakatuwheratanga",
+     "huihuinga",
+     "huinga",
+     "koroneihana",
+     "kirihimete",
+     "hui_whakanui",
+     "haratua",
+     "poukai",
+     "mahuru",
+     "poutūterangi",
+     "whakarewaina",
+     "huritau",
+     "kohitātea"
+    ]
+   },
+   {
+    "id": "whakapapa",
+    "name": "Te whakapapa",
+    "english": "Descent and ancestry",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0427,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "hapū",
+      "cluster": "gaps:35",
+      "size": 16
+     }
+    ],
+    "words": [
+     "hapū",
+     "uri",
+     "tipuna",
+     "tupuna",
+     "tātai",
+     "kāwai",
+     "uri_whakaheke",
+     "kāwai_rangatira",
+     "ōna_tūpuna",
+     "taumau",
+     "awanuiarangi",
+     "tipuna_taketake",
+     "tātai_whakapapa",
+     "marutūāhu",
+     "ngāti_koura",
+     "ngāti_rongomaiwahine"
+    ]
+   },
+   {
+    "id": "hoko-whenua",
+    "name": "Te hoko whenua",
+    "english": "Land blocks, titles and sales",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0427,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "whenua",
+      "cluster": "gaps:7",
+      "size": 15
+     }
+    ],
+    "words": [
+     "whenua",
+     "hokona",
+     "pānga",
+     "poraka",
+     "eka",
+     "taitara",
+     "rāhui",
+     "ōrākei",
+     "whenua_rāhui",
+     "toenga",
+     "heketea",
+     "rārangi_īngoa",
+     "rīhitia",
+     "miriona_heketea",
+     "whakatekau"
+    ]
+   },
+   {
+    "id": "tauhokohoko",
+    "name": "Te tauhokohoko",
+    "english": "Trade, explorers and whaling",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0393,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "ahu",
+      "cluster": "gaps:49",
+      "size": 15
+     }
+    ],
+    "words": [
+     "ahu",
+     "hokohoko",
+     "tauhokohoko",
+     "kaumoana",
+     "kuki",
+     "taunaha",
+     "kāpene_kuki",
+     "kaihōpara",
+     "hōpara",
+     "patu_tohorā",
+     "parau",
+     "kaipatu_tohorā",
+     "whakawhitiwhiti",
+     "tūhura",
+     "whaiwhai_tohorā"
+    ]
+   },
+   {
+    "id": "tuwharetoa",
+    "name": "Ngā ariki o Tūwharetoa",
+    "english": "Tūwharetoa paramount chiefs",
+    "name_status": "draft",
+    "notes": "Te Heuheu line plus some other names; check the grouping as well as the name.",
+    "extent": 0.052,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "ariki",
+      "cluster": "gaps:81",
+      "size": 15
+     }
+    ],
+    "words": [
+     "ariki",
+     "heuheu",
+     "kawau",
+     "pare",
+     "tohi",
+     "tomo",
+     "iwikau",
+     "pairi",
+     "whenuanui",
+     "tūhaere",
+     "waitohi",
+     "horonuku",
+     "heuheu_tūkino",
+     "āpihai",
+     "tohia"
+    ]
+   },
+   {
+    "id": "tatauranga",
+    "name": "Ngā tatauranga",
+    "english": "Statistics and population",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0397,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tatauranga",
+      "cluster": "gaps:64",
+      "size": 14
+     }
+    ],
+    "words": [
+     "tatauranga",
+     "neke_atu",
+     "ōrau",
+     "taupori",
+     "haurua",
+     "paheke",
+     "miriona",
+     "hāwhe",
+     "toharite",
+     "hia_mano",
+     "hia_rau",
+     "ōrau_noa_iho",
+     "kotahi_mano",
+     "hauwhā"
+    ]
+   },
+   {
+    "id": "ropu",
+    "name": "Ngā rōpū",
+    "english": "Groups and movements",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0626,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "rōpū",
+      "cluster": "gaps:20",
+      "size": 13
+     }
+    ],
+    "words": [
+     "rōpū",
+     "kotahitanga",
+     "āmotu",
+     "rōpū_wāhine_toko",
+     "whakatūranga",
+     "tamatoa",
+     "hui_ātau",
+     "tōpūtanga",
+     "kaiwhakaū",
+     "rōpū_rangatahi",
+     "aranga_ake",
+     "huataki",
+     "hōia_mōrehu"
+    ]
+   },
+   {
+    "id": "ngata",
+    "name": "Ngata, Te Rangi Hīroa me Pōmare",
+    "english": "Āpirana Ngata and his contemporaries",
+    "name_status": "draft",
+    "notes": "Name composed for this map.",
+    "extent": 0.0448,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "ngata",
+      "cluster": "gaps:71",
+      "size": 13
+     }
+    ],
+    "words": [
+     "ngata",
+     "āpirana_ngata",
+     "timi_kara",
+     "rangi_hīroa",
+     "pei",
+     "māui_pōmare",
+     "āpirana",
+     "hurinui",
+     "ahorangi",
+     "rotohiko",
+     "tā_āpirana_ngata",
+     "rangihau",
+     "raumoa"
+    ]
+   },
+   {
+    "id": "taone",
+    "name": "Ngā tāone nui",
+    "english": "Cities, here and overseas",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0349,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "ākarana",
+      "cluster": "gaps:58",
+      "size": 12
+     }
+    ],
+    "words": [
+     "ākarana",
+     "ingarangi",
+     "pōneke",
+     "hōhipera",
+     "rānana",
+     "poihākena",
+     "teihana",
+     "ōtautahi",
+     "wīwī",
+     "ōtepoti",
+     "poutāpeta",
+     "katinga"
+    ]
+   },
+   {
+    "id": "whanga",
+    "name": "Ngā whanga me ngā kāinga",
+    "english": "Harbours and coastal settlements",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0416,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "tauranga",
+      "cluster": "gaps:73",
+      "size": 12
+     }
+    ],
+    "words": [
+     "tauranga",
+     "hokianga",
+     "pēwhairangi",
+     "tāmaki",
+     "whakatāne",
+     "maketū",
+     "kaipara",
+     "whāngārei",
+     "tokomaru",
+     "manukau",
+     "ūnga",
+     "ūawa"
+    ]
+   },
+   {
+    "id": "tohu",
+    "name": "Ngā tohu",
+    "english": "Awards and honours",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.039,
+    "sources": [
+     {
+      "pass": "gaps",
+      "seed": "toa",
+      "cluster": "gaps:80",
+      "size": 12
+     }
+    ],
+    "words": [
+     "toa",
+     "whakawhiwhia",
+     "ūhia",
+     "kapu",
+     "mētara",
+     "hōnore",
+     "toanga",
+     "tiwhikete",
+     "hiriwa",
+     "hīra",
+     "kāti_koa",
+     "tohu_whakahōnore"
+    ]
+   },
+   {
+    "id": "ahuatanga",
+    "name": "Ngā āhuatanga o te tangata",
+    "english": "Personal qualities",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0541,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "tangata",
+      "cluster": "gaps-fine:6.0",
+      "size": 21
+     }
+    ],
+    "words": [
+     "tangata",
+     "mōhio",
+     "mārama",
+     "titiro",
+     "hāngai",
+     "hinengaro",
+     "tiro",
+     "māia",
+     "mātau",
+     "matatau",
+     "whakahoahoa",
+     "pukumahi",
+     "kakama",
+     "manawanui",
+     "hihiri",
+     "hihiko",
+     "whakahīhī",
+     "māhaki",
+     "hautoa",
+     "pūkeke",
+     "māhorahora"
+    ]
+   },
+   {
+    "id": "whakaaro",
+    "name": "Ngā whakaaro me ngā wawata",
+    "english": "Thoughts and hopes",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0223,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "whakaaro",
+      "cluster": "gaps-fine:6.2",
+      "size": 7
+     }
+    ],
+    "words": [
+     "whakaaro",
+     "hiahia",
+     "aro",
+     "ngana",
+     "tūmanako",
+     "wawata",
+     "pīrangi"
+    ]
+   },
+   {
+    "id": "tono",
+    "name": "Te tono me te whakaae",
+    "english": "Requests and agreement",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0245,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "tono",
+      "cluster": "gaps-fine:6.4",
+      "size": 7
+     }
+    ],
+    "words": [
+     "tono",
+     "whakaae",
+     "whakahau",
+     "inoi",
+     "oati",
+     "whakatūpato",
+     "whakapā_atu"
+    ]
+   },
+   {
+    "id": "mohiotanga",
+    "name": "Te mōhiotanga",
+    "english": "Knowledge and understanding",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0287,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "ao",
+      "cluster": "gaps-fine:6.7",
+      "size": 7
+     }
+    ],
+    "words": [
+     "ao",
+     "pūkenga",
+     "māramatanga",
+     "pūmanawa",
+     "mōhiotanga",
+     "reanga",
+     "koiora"
+    ]
+   },
+   {
+    "id": "parekareka",
+    "name": "Te pārekareka",
+    "english": "Enjoyment and delight",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0203,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "whakamīharo",
+      "cluster": "gaps-fine:6.13",
+      "size": 6
+     }
+    ],
+    "words": [
+     "whakamīharo",
+     "pārekareka",
+     "kaingākau",
+     "rawe",
+     "ngākaunui",
+     "tino_rawe"
+    ]
+   },
+   {
+    "id": "patai",
+    "name": "Te pātai me te whakautu",
+    "english": "Questions and answers",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0257,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "kī",
+      "cluster": "gaps-fine:6.3",
+      "size": 6
+     }
+    ],
+    "words": [
+     "kī",
+     "whakautu",
+     "pātai",
+     "whakautua",
+     "pērātia",
+     "uia"
+    ]
+   },
+   {
+    "id": "taone-iti",
+    "name": "Ngā tāone o Te Ika-a-Māui",
+    "english": "North Island towns",
+    "name_status": "draft",
+    "notes": "Name composed for this map.",
+    "extent": 0.0532,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "wairoa",
+      "cluster": "gaps-fine:23.9",
+      "size": 19
+     }
+    ],
+    "words": [
+     "wairoa",
+     "kūiti",
+     "nūhaka",
+     "whakaoriori",
+     "taumarunui",
+     "tūranganui",
+     "matatā",
+     "mōhaka",
+     "ōtorohanga",
+     "taumārere",
+     "whangaokeno",
+     "waitomo",
+     "mōtatau",
+     "okataina",
+     "pirinoa",
+     "horotiu",
+     "wharekahika",
+     "tākiwira",
+     "ahipara"
+    ]
+   },
+   {
+    "id": "urewera",
+    "name": "Te Urewera me Hauraki",
+    "english": "Urewera, Bay of Plenty and Hauraki places",
+    "name_status": "draft",
+    "notes": "Name composed for this map.",
+    "extent": 0.0516,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "hauraki",
+      "cluster": "gaps-fine:23.8",
+      "size": 16
+     }
+    ],
+    "words": [
+     "hauraki",
+     "moanaatoitehuatahi",
+     "taha_rāwhiti",
+     "rūātoki",
+     "ruatāhuna",
+     "moehau",
+     "riu",
+     "waikaremoana",
+     "rēinga",
+     "whārua",
+     "waimana",
+     "whangaparāoa",
+     "ōhiwa",
+     "paeroa",
+     "ahuahu",
+     "katikati"
+    ]
+   },
+   {
+    "id": "uru",
+    "name": "Whanganui, Manawatū me Taranaki",
+    "english": "Western North Island places",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0354,
+    "sources": [
+     {
+      "pass": "gaps-finer",
+      "seed": "whanganui",
+      "cluster": "gaps-finer:23.2",
+      "size": 4
+     },
+     {
+      "pass": "gaps-finer",
+      "seed": "taha_tonga",
+      "cluster": "gaps-finer:23.11",
+      "size": 4
+     },
+     {
+      "pass": "gaps-finer",
+      "seed": "manawatū",
+      "cluster": "gaps-finer:23.14",
+      "size": 5
+     }
+    ],
+    "words": [
+     "whanganui",
+     "taha_tonga",
+     "pātea",
+     "manawatū",
+     "rangitīkei",
+     "taha_raki",
+     "mōkau",
+     "horowhenua",
+     "ngāmotu",
+     "waitōtara",
+     "taha_whakarunga",
+     "taha_whakararo",
+     "ngaruroro"
+    ]
+   },
+   {
+    "id": "rakau-kohatu",
+    "name": "Te rākau me te kōhatu",
+    "english": "Wood, stone and pounamu",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0163,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "rākau",
+      "cluster": "gaps-fine:31.0",
+      "size": 5
+     }
+    ],
+    "words": [
+     "rākau",
+     "kōhatu",
+     "pounamu",
+     "toki",
+     "whao"
+    ]
+   },
+   {
+    "id": "kakahu-taonga",
+    "name": "Ngā kākahu me ngā whāriki",
+    "english": "Garments and mats",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0179,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "taonga",
+      "cluster": "gaps-fine:31.1",
+      "size": 5
+     }
+    ],
+    "words": [
+     "taonga",
+     "kākahu",
+     "whāriki",
+     "kaka",
+     "pūeru"
+    ]
+   },
+   {
+    "id": "tae",
+    "name": "Ngā tae",
+    "english": "Colours",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0133,
+    "sources": [
+     {
+      "pass": "gaps-finer",
+      "seed": "whero",
+      "cluster": "gaps-finer:31.5",
+      "size": 5
+     }
+    ],
+    "words": [
+     "whero",
+     "pango",
+     "ipu",
+     "kākāriki",
+     "pouaka"
+    ]
+   },
+   {
+    "id": "taonga-hoko",
+    "name": "Ngā taonga hokohoko",
+    "english": "Trade goods: iron and blankets",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0209,
+    "sources": [
+     {
+      "pass": "gaps-finer",
+      "seed": "tapahi",
+      "cluster": "gaps-finer:31.6",
+      "size": 6
+     }
+    ],
+    "words": [
+     "tapahi",
+     "poro",
+     "rino",
+     "maitai",
+     "paraikete",
+     "uwha"
+    ]
+   },
+   {
+    "id": "tinana",
+    "name": "Te tinana",
+    "english": "The body",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0167,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "ringa",
+      "cluster": "gaps-fine:31.3",
+      "size": 4
+     }
+    ],
+    "words": [
+     "ringa",
+     "waha",
+     "ringaringa",
+     "niho"
+    ]
+   },
+   {
+    "id": "tunu-kai",
+    "name": "Te tunu kai",
+    "english": "Cooking, eating and washing",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0211,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "kai",
+      "cluster": "gaps-fine:22.1",
+      "size": 9
+     }
+    ],
+    "words": [
+     "kai",
+     "inu",
+     "hāngī",
+     "horoi",
+     "tunu_kai",
+     "auahi",
+     "paipa",
+     "kikī",
+     "kaukau"
+    ]
+   },
+   {
+    "id": "hanga-waka",
+    "name": "Te hanga waka",
+    "english": "Canoe building",
+    "name_status": "draft",
+    "notes": "",
+    "extent": 0.0257,
+    "sources": [
+     {
+      "pass": "gaps-fine",
+      "seed": "takere",
+      "cluster": "gaps-fine:22.4",
+      "size": 7
+     }
+    ],
+    "words": [
+     "takere",
+     "poro_rākau",
+     "mōkihi",
+     "papatahi",
+     "ama",
+     "reti",
+     "tētē"
+    ]
+   }
+  ]
+ }
+}

@@ -119,3 +119,6 @@ reports/**/*.fdb_latexmk
 reports/**/*.fls
 reports/**/*.log
 reports/**/*.out
+reports/**/*.pytxcode
+reports/**/*.pytxlog
+reports/**/pythontex-files-*/

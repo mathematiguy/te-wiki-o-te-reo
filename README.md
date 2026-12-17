@@ -72,18 +72,24 @@ from, written as "the cluster containing *seed word* in clustering pass *pass*".
 themes are compact and don't overlap, and writes:
 
 - `web/public/data/te-ara-tsne.themes.json`, which the web app loads;
-- `reports/themes/te-ara-tsne.tex`, the review document: every theme's names, review status,
-  source clusters and words.
+- `outputs/themes/te-ara-tsne/numbers.json`, every theme's names, review status, source clusters,
+  words and extent, for the review document.
 
-`cluster_candidates` writes `reports/themes/te-ara-tsne-candidates.tex`, every cluster in every
-pass with the themes built from it, for finding new themes.
+`cluster_candidates` writes `outputs/themes/te-ara-tsne-candidates/numbers.json`, every cluster in
+every pass with the themes built from it, for finding new themes.
 
-**Reports.** The reports are LaTeX (style: `reports/pumotomoto.sty`), compiled to PDFs beside
-them in a TeX Live container (`containers/latex.Dockerfile`). PDFs are not committed.
+**Reports.** The documents in `reports/` are LaTeX (style: `reports/pumotomoto.sty`), as in
+controlled-generation-for-ocr. They type no numbers, names or words themselves: inline Python
+(PythonTeX, `\usepackage{pmnumbers}`) prints them from the stages' `outputs/**/numbers.json`
+through `reports/values.py`, and each document ends with a table of the DVC outputs it read and
+their hashes in `dvc.lock`. The review document is `reports/themes/te-ara-tsne.tex`; the
+candidates worksheet is `reports/themes/te-ara-tsne-candidates.tex`. They compile to PDFs beside
+them in a TeX Live container (`containers/latex.Dockerfile`); PDFs are not committed.
 
 ```sh
 make latex-docker   # build the LaTeX image (once; TeX Live full, ~6 GB)
-make reports        # compile every reports/**/*.tex that changed
+make repro          # write the numbers the reports read
+make reports        # compile every reports/**/*.tex whose source or numbers changed
 make reports-watch  # recompile on save
 ```
 

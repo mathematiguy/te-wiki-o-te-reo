@@ -109,15 +109,15 @@ stages:
   # ------------------------------------------------------------------ themes
   # The map's themes: every cluster named in themes/te-ara-tsne.yaml is re-derived from the
   # layout with the DBSCAN passes in params.yaml, checked (compact, no overlaps, no shared
-  # words), and written as the JSON the web app loads plus a LaTeX review document
-  # (reports/themes/, compiled by `make reports`).
+  # words), and written as the JSON the web app loads, plus numbers.json that the LaTeX
+  # review document reads (reports/themes/te-ara-tsne.tex, compiled by `make reports`).
   build_themes:
     cmd: >-
       python3 -m pumotomoto.stages.build_themes
       --layout ${stages.build_themes.layout}
       --spec ${stages.build_themes.spec}
       --output ${stages.build_themes.output}
-      --report ${stages.build_themes.report}
+      --numbers ${stages.build_themes.numbers}
     deps:
       - pumotomoto/themes.py
       - pumotomoto/stages/build_themes.py
@@ -129,16 +129,16 @@ stages:
     outs:
       - ${stages.build_themes.output}:
           cache: false
-      - ${stages.build_themes.report}:
+      - ${stages.build_themes.numbers}:
           cache: false
 
-  # Worksheet for curating themes: every cluster of every pass, used or not.
+  # Numbers for the worksheet for curating themes: every cluster of every pass, used or not.
   cluster_candidates:
     cmd: >-
       python3 -m pumotomoto.stages.cluster_candidates
       --layout ${stages.build_themes.layout}
       --spec ${stages.build_themes.spec}
-      --report ${stages.cluster_candidates.report}
+      --numbers ${stages.cluster_candidates.numbers}
     deps:
       - pumotomoto/themes.py
       - pumotomoto/stages/cluster_candidates.py
@@ -148,5 +148,5 @@ stages:
       - stages.build_themes.passes
       - stages.cluster_candidates
     outs:
-      - ${stages.cluster_candidates.report}:
+      - ${stages.cluster_candidates.numbers}:
           cache: false

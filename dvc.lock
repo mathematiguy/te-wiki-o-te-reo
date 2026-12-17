@@ -3,13 +3,13 @@ stages:
   build_themes:
     cmd: python3 -m pumotomoto.stages.build_themes --layout 
       web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --output 
-      web/public/data/te-ara-tsne.themes.json --report 
-      reports/themes/te-ara-tsne.tex
+      web/public/data/te-ara-tsne.themes.json --numbers 
+      outputs/themes/te-ara-tsne
     deps:
     - path: pumotomoto/stages/build_themes.py
       hash: md5
-      md5: 2db2ad0b10712db36fabd7fc47c6c6dd
-      size: 6719
+      md5: 5ce8c6e435bbcb6bac798f71481a8c76
+      size: 4098
     - path: pumotomoto/themes.py
       hash: md5
       md5: 0d16c295ea118f0594c2f686914376e0
@@ -47,23 +47,24 @@ stages:
             eps: 1.3
             min_samples: 3
     outs:
-    - path: reports/themes/te-ara-tsne.tex
+    - path: outputs/themes/te-ara-tsne
       hash: md5
-      md5: 5468ae1f8a53a2f5f21184bc33037ca6
-      size: 76144
+      md5: a0a1ca1a09440e20af932f54e4a9eedc.dir
+      size: 68913
+      nfiles: 1
     - path: web/public/data/te-ara-tsne.themes.json
       hash: md5
       md5: 976a6aa112776da921b09fb581c1622e
       size: 33082
   cluster_candidates:
     cmd: python3 -m pumotomoto.stages.cluster_candidates --layout 
-      web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --report 
-      reports/themes/te-ara-tsne-candidates.tex
+      web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --numbers 
+      outputs/themes/te-ara-tsne-candidates
     deps:
     - path: pumotomoto/stages/cluster_candidates.py
       hash: md5
-      md5: 1839331f490f9dc9a9f2eb0844564c99
-      size: 3876
+      md5: 26d915cd93e5fed6262012ffac3a886a
+      size: 3050
     - path: pumotomoto/themes.py
       hash: md5
       md5: 0d16c295ea118f0594c2f686914376e0
@@ -98,14 +99,15 @@ stages:
             eps: 1.3
             min_samples: 3
         stages.cluster_candidates:
-          report: reports/themes/te-ara-tsne-candidates.tex
+          numbers: outputs/themes/te-ara-tsne-candidates
           min_size: 5
           top_words: 15
     outs:
-    - path: reports/themes/te-ara-tsne-candidates.tex
+    - path: outputs/themes/te-ara-tsne-candidates
       hash: md5
-      md5: f9e34a440d48b7f965e287b92d4c02d2
-      size: 77468
+      md5: 59ff594797968592d0dbcb62bb59ac11.dir
+      size: 157819
+      nfiles: 1
   clean_te_ara:
     cmd: python3 -m pumotomoto.stages.clean_te_ara --source 
       sources/teara-mi-content.txt --output data/te-ara/sentences.txt --metrics 

@@ -58,7 +58,8 @@ analysis-shell:
 # --- Reports (reports/, LaTeX) --------------------------------------------
 # Render every LaTeX document under reports/ to a PDF beside it (only those whose .tex is newer than
 # the PDF; `make -B reports` rebuilds all), in the LaTeX container (containers/latex.Dockerfile).
-# Some are written by DVC stages (reports/themes/, from `make repro`). TEXINPUTS finds
+# Their numbers come from DVC outputs (outputs/**/numbers.json, from `make repro`) through inline
+# Python (PythonTeX, reports/values.py). TEXINPUTS finds
 # reports/pumotomoto.sty from each subdirectory. PDFs are not committed.
 LATEX_IMAGE ?= $(IMAGE)-latex
 LATEX_RUN ?= docker run -i $(WEB_TTY) --init --rm -v $$(pwd):/code -w /code \
@@ -72,7 +73,9 @@ latex-docker:
 
 reports: $(REPORT_PDF)
 
-reports/%.pdf: reports/%.tex reports/pumotomoto.sty
+REPORT_NUMBERS := $(shell find outputs -name numbers.json 2>/dev/null)
+
+reports/%.pdf: reports/%.tex reports/pumotomoto.sty reports/pmnumbers.sty reports/values.py $(REPORT_NUMBERS)
 	$(LATEX_RUN) bash reports/build.sh $<
 
 # Rebuild a report whenever its .tex changes (entr; Ctrl-C stops)
@@ -80,7 +83,7 @@ reports-watch:
 	$(LATEX_RUN) sh -c "find reports -name '*.tex' | entr -n bash reports/build.sh /_"
 
 # Delete what LaTeX leaves besides the PDFs (by extension, so failed builds are caught too)
-REPORT_BYPRODUCTS := aux fdb_latexmk fls log out toc xdv synctex.gz
+REPORT_BYPRODUCTS := aux fdb_latexmk fls log out toc xdv synctex.gz pytxcode pytxlog
 clean-reports:
 	find reports -type f \( $(foreach e,$(REPORT_BYPRODUCTS),-name '*.$(e)' -o) -false \) -print -delete
 

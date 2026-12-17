@@ -1,0 +1,22 @@
+% Traceable numbers for the reports (load after pumotomoto), after controlled-generation-for-ocr's ocrnumbers.sty.
+% Every number, name and word a report prints comes from inline Python (PythonTeX) reading the DVC stages' outputs,
+% outputs/<item>/numbers.json, through reports/values.py:
+%   \py{n(N["themes/te-ara-tsne"]["themes_count"])}
+% \provenance prints, at the end, which outputs the report read and the DVC stage behind each.
+% Build: make reports (LuaLaTeX, then PythonTeX, then LuaLaTeX).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pmnumbers}[2026/12/17 Traceable numbers for the reports]
+\RequirePackage{pythontex}
+\begin{pycode}
+import sys
+from pathlib import Path
+_here = Path.cwd()
+_root = next(p for p in [_here, *_here.parents] if (p / "dvc.yaml").is_file())
+sys.path.insert(0, str(_root / "reports"))
+from values import *
+\end{pycode}
+\newcommand{\provenance}{\Needspace{12\baselineskip}\section*{Where the numbers come from}
+  Every number, name and word in this document is printed by inline Python from these DVC outputs
+  (\file{reports/values.py}); the hash is the output's entry in \file{dvc.lock} when the document was built.
+  \py{provenance_table()}}
+\endinput

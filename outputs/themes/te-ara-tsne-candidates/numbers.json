@@ -1,0 +1,9051 @@
+{
+ "stage": "cluster_candidates",
+ "sources": [
+  "themes/te-ara-tsne.yaml",
+  "web/public/data/te-ara-tsne.csv",
+  "params.yaml"
+ ],
+ "numbers": {
+  "layout": "web/public/data/te-ara-tsne.csv",
+  "spec": "themes/te-ara-tsne.yaml",
+  "min_size": 5,
+  "top_words": 15,
+  "passes": [
+   {
+    "name": "base",
+    "description": "`base`: DBSCAN (eps 1.6, min_samples 5) over all words",
+    "clusters_total": 187,
+    "clusters": [
+     {
+      "id": "base:39",
+      "size": 44,
+      "extent": 0.0831,
+      "used_by": [
+       "iwi"
+      ],
+      "top_words": [
+       "ngāti",
+       "arawa",
+       "ngāti_porou",
+       "ngāi",
+       "tūhoe",
+       "ngāti_kahungunu",
+       "ngāti_awa",
+       "whakatōhea",
+       "ngāi_tūhoe",
+       "ngāti_maru",
+       "rongowhakaata",
+       "rarawa",
+       "ngāti_hine",
+       "whānauaapanui",
+       "whatuiāpiti"
+      ]
+     },
+     {
+      "id": "base:96",
+      "size": 43,
+      "extent": 0.0614,
+      "used_by": [
+       "kai"
+      ],
+      "top_words": [
+       "tuna",
+       "kōura",
+       "tītī",
+       "aruhe",
+       "kiko",
+       "kākano",
+       "keri",
+       "īnanga",
+       "pāua",
+       "mangō",
+       "whakatipuria",
+       "tunu",
+       "pipi",
+       "huahua",
+       "kānga"
+      ]
+     },
+     {
+      "id": "base:3",
+      "size": 41,
+      "extent": 0.0746,
+      "used_by": [
+       "tuhituhi"
+      ],
+      "top_words": [
+       "kōrero",
+       "kupu",
+       "pukapuka",
+       "tuhi",
+       "whakamārama",
+       "tuhinga",
+       "tuhituhi",
+       "tāia",
+       "tuhia",
+       "whakaputaina",
+       "kaituhi",
+       "puka",
+       "mete",
+       "whakahua",
+       "ētita"
+      ]
+     },
+     {
+      "id": "base:22",
+      "size": 35,
+      "extent": 0.0619,
+      "used_by": [
+       "whanau"
+      ],
+      "top_words": [
+       "tama",
+       "tamāhine",
+       "tuakana",
+       "tōna_whaea",
+       "whaea",
+       "tōna_pāpā",
+       "teina",
+       "mere",
+       "tana_pāpā",
+       "tuahine",
+       "mātāmua",
+       "pāpā",
+       "irāmutu",
+       "tungāne",
+       "pouaru"
+      ]
+     },
+     {
+      "id": "base:43",
+      "size": 31,
+      "extent": 0.0479,
+      "used_by": [
+       "hakinakina"
+      ],
+      "top_words": [
+       "tākaro",
+       "whakataetae",
+       "tīma",
+       "ahitereiria",
+       "kapa",
+       "karapu",
+       "kaitākaro",
+       "hākinakina",
+       "whutupaoro",
+       "kēmu",
+       "āwherika",
+       "tākaro_whutupaoro",
+       "tīma_whutupaoro",
+       "purei",
+       "nēpia"
+      ]
+     },
+     {
+      "id": "base:79",
+      "size": 30,
+      "extent": 0.0524,
+      "used_by": [
+       "taputapu"
+      ],
+      "top_words": [
+       "kiri",
+       "kupenga",
+       "taura",
+       "tao",
+       "aho",
+       "hīnaki",
+       "tāniko",
+       "kaihopu",
+       "whakairia",
+       "kaitaka",
+       "miro",
+       "whatua",
+       "whata",
+       "maka",
+       "kakau"
+      ]
+     },
+     {
+      "id": "base:0",
+      "size": 29,
+      "extent": 0.0562,
+      "used_by": [
+       "kupu-hono"
+      ],
+      "top_words": [
+       "te",
+       "i",
+       "o",
+       "ngā",
+       "ki",
+       "ka",
+       "e",
+       "me",
+       "ana",
+       "atu",
+       "mai",
+       "ai",
+       "ā",
+       "anō",
+       "hoki"
+      ]
+     },
+     {
+      "id": "base:33",
+      "size": 24,
+      "extent": 0.0645,
+      "used_by": [
+       "poari"
+      ],
+      "top_words": [
+       "mema",
+       "komiti",
+       "kaunihera",
+       "kaiwhakahaere",
+       "poari",
+       "ārohe",
+       "tumuaki",
+       "hēkeretari",
+       "tiamana",
+       "poari_kaitiaki",
+       "perehitini",
+       "pōtitia",
+       "wātene",
+       "heamana",
+       "komiti_whakahaere"
+      ]
+     },
+     {
+      "id": "base:28",
+      "size": 23,
+      "extent": 0.047,
+      "used_by": [
+       "moni"
+      ],
+      "top_words": [
+       "utu",
+       "moni",
+       "nama",
+       "pūtea",
+       "kaipupuri",
+       "$_miriona",
+       "wāriu",
+       "tāke",
+       "pāuna",
+       "uara",
+       "kaiwhiwhi",
+       "kāpeneheihana",
+       "pūtea_taurewa",
+       "utunga",
+       "tahua_moni"
+      ]
+     },
+     {
+      "id": "base:81",
+      "size": 21,
+      "extent": 0.043,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "whakaeke",
+       "whakaekea",
+       "horo",
+       "whakaekenga",
+       "panaia",
+       "waitaua",
+       "huakina",
+       "ārahina",
+       "ōrākau",
+       "marau",
+       "houhia",
+       "tukinga",
+       "pukehinahina",
+       "tomokia",
+       "kōkiritanga"
+      ]
+     },
+     {
+      "id": "base:50",
+      "size": 20,
+      "extent": 0.0457,
+      "used_by": [
+       "kereme"
+      ],
+      "top_words": [
+       "take",
+       "kerēme",
+       "whakataunga",
+       "taraipiunara",
+       "kēhi",
+       "kokoraho",
+       "nawe",
+       "tūtohu",
+       "hanganga_ture",
+       "whakataunga_tiriti",
+       "urupare",
+       "āta_titiro",
+       "whiriwhiringa",
+       "tāpaetanga",
+       "takahitanga"
+      ]
+     },
+     {
+      "id": "base:86",
+      "size": 19,
+      "extent": 0.0452,
+      "used_by": [
+       "waipounamu"
+      ],
+      "top_words": [
+       "takutai",
+       "kapiti",
+       "wairau",
+       "kaikōura",
+       "tai_poutini",
+       "whakatetonga",
+       "hakaroa",
+       "waitematā",
+       "whakateraki",
+       "whangaroa",
+       "arahura",
+       "moanaaraukawa",
+       "pito_tonga",
+       "tōtaranui",
+       "whakauta"
+      ]
+     },
+     {
+      "id": "base:99",
+      "size": 19,
+      "extent": 0.0425,
+      "used_by": [
+       "rangatira"
+      ],
+      "top_words": [
+       "pōmare",
+       "hongi",
+       "hongi_hika",
+       "pareihe",
+       "kawiti",
+       "patuone",
+       "nene",
+       "wharepōuri",
+       "tiakitai",
+       "moetara",
+       "pūoho",
+       "nukupewapewa",
+       "horetā",
+       "tāmati_wāka_nene",
+       "kawepō"
+      ]
+     },
+     {
+      "id": "base:100",
+      "size": 17,
+      "extent": 0.035,
+      "used_by": [
+       "torangapu"
+      ],
+      "top_words": [
+       "pōti",
+       "tūru",
+       "mema_pāremata",
+       "rōpū_reipa",
+       "reipa",
+       "rohe_pōti",
+       "pōtitanga",
+       "rōpū_tōrangapū",
+       "tāite",
+       "nāhinara",
+       "pāti",
+       "eruera_tirikātene",
+       "hei_kaiwhakauru",
+       "rōpū_nāhinara",
+       "kaiwhakauru"
+      ]
+     },
+     {
+      "id": "base:108",
+      "size": 17,
+      "extent": 0.0345,
+      "used_by": [
+       "waka"
+      ],
+      "top_words": [
+       "tainui",
+       "tākitimu",
+       "aotea",
+       "mataatua",
+       "tamatea",
+       "tamatekapua",
+       "mātaatua",
+       "kurahaupō",
+       "horouta",
+       "pāoa",
+       "ngātokimatawhaorua",
+       "āraiteuru",
+       "kiwa",
+       "māmari",
+       "toitehuatahi"
+      ]
+     },
+     {
+      "id": "base:30",
+      "size": 16,
+      "extent": 0.0306,
+      "used_by": [
+       "hoia"
+      ],
+      "top_words": [
+       "hōia",
+       "hokowhitu",
+       "ope_hōia",
+       "tūao",
+       "īhipa",
+       "aotearoa_th_māori",
+       "parani",
+       "karipori",
+       "puni_hōia",
+       "rangatū",
+       "haihana",
+       "pirihimana_mau_pū",
+       "rōpū_paionia",
+       "itari",
+       "hapanihi"
+      ]
+     },
+     {
+      "id": "base:47",
+      "size": 16,
+      "extent": 0.0408,
+      "used_by": [
+       "ture"
+      ],
+      "top_words": [
+       "ture",
+       "kōti_whenua_māori",
+       "kōti",
+       "kōmihana",
+       "pire",
+       "whakawā",
+       "kaitono",
+       "act",
+       "uiui",
+       "kōti_whenua",
+       "kōti_pīra",
+       "whakariterite",
+       "whakawākanga",
+       "kōmihana_uiui",
+       "kāwanatanga_rīpera"
+      ]
+     },
+     {
+      "id": "base:13",
+      "size": 15,
+      "extent": 0.0244,
+      "used_by": [
+       "tau"
+      ],
+      "top_words": [
+       "rua",
+       "kotahi",
+       "toru",
+       "whā",
+       "ono",
+       "hia",
+       "rima",
+       "waru",
+       "whitu",
+       "hia_kē_nei",
+       "iwa",
+       "ruarua_nei",
+       "tekau_mā_waru",
+       "mā_rima",
+       "rima_tekau"
+      ]
+     },
+     {
+      "id": "base:21",
+      "size": 15,
+      "extent": 0.0248,
+      "used_by": [
+       "marama"
+      ],
+      "top_words": [
+       "marama",
+       "mei",
+       "hune",
+       "āperira",
+       "maehe",
+       "pēpuere",
+       "hānuere",
+       "hūrae",
+       "noema",
+       "oketopa",
+       "tīhema",
+       "hepetema",
+       "ākuhata",
+       "āperire",
+       "māehe"
+      ]
+     },
+     {
+      "id": "base:107",
+      "size": 15,
+      "extent": 0.0353,
+      "used_by": [
+       "kakahu"
+      ],
+      "top_words": [
+       "korowai",
+       "taiaha",
+       "makawe",
+       "māhunga",
+       "pōtae",
+       "kakī",
+       "raukura",
+       "mere_pounamu",
+       "tokotoko",
+       "pakihiwi",
+       "heru",
+       "hoari",
+       "ōna_makawe",
+       "pāhau",
+       "haehae"
+      ]
+     },
+     {
+      "id": "base:51",
+      "size": 14,
+      "extent": 0.0407,
+      "used_by": [
+       "iwi-tonga"
+      ],
+      "top_words": [
+       "waikato",
+       "taranaki",
+       "ngāti_toa",
+       "āti_awa",
+       "ngāti_raukawa",
+       "ngāti_maniapoto",
+       "rangitāne",
+       "ngāti_apa",
+       "ngāti_tama",
+       "ngāti_ruanui",
+       "rauru",
+       "ngāti_mutunga",
+       "muaūpoko",
+       "whatanui"
+      ]
+     },
+     {
+      "id": "base:64",
+      "size": 14,
+      "extent": 0.0346,
+      "used_by": [
+       "whenua"
+      ],
+      "top_words": [
+       "awa",
+       "whanga",
+       "pae_maunga",
+       "pūaha",
+       "kōawa",
+       "ākau",
+       "kūrae",
+       "tomokanga",
+       "tūhua",
+       "maunganui",
+       "rangitoto",
+       "tahatika",
+       "tīkapa",
+       "tararua"
+      ]
+     },
+     {
+      "id": "base:72",
+      "size": 14,
+      "extent": 0.0326,
+      "used_by": [
+       "papaho"
+      ],
+      "top_words": [
+       "whakaaturanga",
+       "hōtaka",
+       "whakaata",
+       "reo_irirangi",
+       "pouaka_whakaata",
+       "pāho",
+       "irirangi",
+       "ipurangi",
+       "kauwhata",
+       "pārongo",
+       "pāhotanga",
+       "moheni",
+       "hōngere",
+       "reorua"
+      ]
+     },
+     {
+      "id": "base:89",
+      "size": 14,
+      "extent": 0.0489,
+      "used_by": [
+       "ohanga"
+      ],
+      "top_words": [
+       "ahuwhenua",
+       "ōhanga",
+       "ahumahi",
+       "whanaketanga",
+       "umanga",
+       "whakawhanake",
+       "pakihi",
+       "tāpoi",
+       "hao_ika",
+       "paheketanga",
+       "mahi_tāpoi",
+       "ohanga",
+       "arumoni",
+       "ahumoni"
+      ]
+     },
+     {
+      "id": "base:127",
+      "size": 14,
+      "extent": 0.0287,
+      "used_by": [
+       "whare"
+      ],
+      "top_words": [
+       "whare",
+       "wharenui",
+       "pātaka",
+       "tuanui",
+       "poupou",
+       "tekoteko",
+       "whakapakoko",
+       "mahau",
+       "wharepuni",
+       "matapihi",
+       "paepae",
+       "kūaha",
+       "porowhita",
+       "haukitūranga"
+      ]
+     },
+     {
+      "id": "base:151",
+      "size": 13,
+      "extent": 0.0304,
+      "used_by": [
+       "pamu"
+      ],
+      "top_words": [
+       "pāmu",
+       "ihu_oneone",
+       "ohu",
+       "miraka_kau",
+       "wheketere",
+       "pāmu_hipi",
+       "kāmura",
+       "kuti_hipi",
+       "whare_patu_mīti",
+       "hōtera",
+       "kutikuti_hipi",
+       "wāpu",
+       "pāmu_miraka_kau"
+      ]
+     },
+     {
+      "id": "base:12",
+      "size": 12,
+      "extent": 0.0343,
+      "used_by": [
+       "mate"
+      ],
+      "top_words": [
+       "mate",
+       "hinga",
+       "pāngia",
+       "taotū",
+       "māuiui",
+       "hemo",
+       "whara",
+       "mate_kohi",
+       "mate_pukupuku",
+       "rewharewha",
+       "mate_manawa",
+       "tinitini"
+      ]
+     },
+     {
+      "id": "base:63",
+      "size": 12,
+      "extent": 0.0312,
+      "used_by": [
+       "kawana"
+      ],
+      "top_words": [
+       "kāwana",
+       "kerei",
+       "rewi",
+       "kāwana_hōri_kerei",
+       "wheoro",
+       "hōri_kerei",
+       "rewi_maniapoto",
+       "pūhipi",
+       "wahanui",
+       "kāwana_kerei",
+       "awaitaia",
+       "ngāpora"
+      ]
+     },
+     {
+      "id": "base:23",
+      "size": 11,
+      "extent": 0.0309,
+      "used_by": [
+       "tiriti"
+      ],
+      "top_words": [
+       "tiriti",
+       "waitangi",
+       "haina",
+       "aroaro",
+       "rōpū_whakamana",
+       "hainatanga",
+       "hainatia",
+       "tukunga",
+       "wāhanga_tuarua",
+       "whakapāha",
+       "hainahia"
+      ]
+     },
+     {
+      "id": "base:35",
+      "size": 11,
+      "extent": 0.0284,
+      "used_by": [
+       "matauranga"
+      ],
+      "top_words": [
+       "mātauranga",
+       "ako",
+       "whakaako",
+       "akoranga",
+       "whakaakoranga",
+       "whakangungu",
+       "kōhanga_reo",
+       "ngaio",
+       "āringa",
+       "akoako",
+       "mātai"
+      ]
+     },
+     {
+      "id": "base:55",
+      "size": 11,
+      "extent": 0.0333,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "patua",
+       "mau_hereheretia",
+       "herehere",
+       "mau_herehere",
+       "mauhere",
+       "mauheretia",
+       "whakamatea",
+       "parekuratia",
+       "kōhurutia",
+       "torutoru",
+       "ngakia"
+      ]
+     },
+     {
+      "id": "base:69",
+      "size": 11,
+      "extent": 0.0262,
+      "used_by": [
+       "tangihanga"
+      ],
+      "top_words": [
+       "urupā",
+       "tūpāpaku",
+       "tanumia",
+       "nehua",
+       "nehu",
+       "tāpuke",
+       "tanu",
+       "tāpuketia",
+       "nehunga",
+       "whānau_pani",
+       "tāpukena"
+      ]
+     },
+     {
+      "id": "base:9",
+      "size": 10,
+      "extent": 0.0222,
+      "used_by": [
+       "moana-nui"
+      ],
+      "top_words": [
+       "aotearoa",
+       "moananuiakiwa",
+       "tāwāhi",
+       "amerika",
+       "poronihia",
+       "āhia",
+       "ūropi",
+       "kuki_airani",
+       "whakawhitinga",
+       "poronīhia"
+      ]
+     },
+     {
+      "id": "base:40",
+      "size": 10,
+      "extent": 0.019,
+      "used_by": [
+       "toko"
+      ],
+      "top_words": [
+       "tāne",
+       "wāhine",
+       "tokorua",
+       "tokotoru",
+       "tokowhā",
+       "tokorima",
+       "tokowhitu",
+       "tokoono",
+       "tokowaru",
+       "tokoiwa"
+      ]
+     },
+     {
+      "id": "base:61",
+      "size": 10,
+      "extent": 0.033,
+      "used_by": [
+       "niupepa"
+      ],
+      "top_words": [
+       "pānui",
+       "reta",
+       "nūpepa",
+       "niupepa",
+       "pepa",
+       "karere",
+       "pānuitanga",
+       "perehi",
+       "taura_whiri",
+       "niupepa_reo_māori"
+      ]
+     },
+     {
+      "id": "base:75",
+      "size": 10,
+      "extent": 0.0237,
+      "used_by": [
+       "kararehe"
+      ],
+      "top_words": [
+       "kararehe",
+       "taputapu",
+       "rīwai",
+       "poaka",
+       "hipi",
+       "witi",
+       "tupeka",
+       "mīti",
+       "utanga",
+       "heihei"
+      ]
+     },
+     {
+      "id": "base:82",
+      "size": 10,
+      "extent": 0.0334,
+      "used_by": [
+       "hahi"
+      ],
+      "top_words": [
+       "mihinare",
+       "pīhopa",
+       "mihingare",
+       "hāhi_mihinare",
+       "pirihi",
+       "hāhi_wēteriana",
+       "hāhi_mihingare",
+       "hāhi_katorika",
+       "reimana",
+       "kaikauwhau"
+      ]
+     },
+     {
+      "id": "base:87",
+      "size": 10,
+      "extent": 0.026,
+      "used_by": [
+       "rehia"
+      ],
+      "top_words": [
+       "kapa_haka",
+       "whakangahau",
+       "pēne",
+       "kanikani",
+       "whare_tapere",
+       "taiopenga",
+       "pūoru",
+       "ngahau",
+       "kōnohete",
+       "pūoro"
+      ]
+     },
+     {
+      "id": "base:36",
+      "size": 9,
+      "extent": 0.0207,
+      "used_by": [
+       "korero-tuku-iho"
+      ],
+      "top_words": [
+       "whakapapa",
+       "kōrero_tuku_iho",
+       "pūrākau",
+       "takea_mai",
+       "onamata",
+       "nehe",
+       "whakaemi",
+       "pakiwaitara",
+       "tāhuhu_kōrero"
+      ]
+     },
+     {
+      "id": "base:42",
+      "size": 9,
+      "extent": 0.0286,
+      "used_by": [
+       "kingitanga"
+      ],
+      "top_words": [
+       "kīngi",
+       "rata",
+       "wherowhero",
+       "mahuta",
+       "pōtatau",
+       "korokī",
+       "taingākawa",
+       "kāhui_ariki",
+       "tūmate"
+      ]
+     },
+     {
+      "id": "base:66",
+      "size": 9,
+      "extent": 0.0255,
+      "used_by": [
+       "poropiti"
+      ],
+      "top_words": [
+       "kooti",
+       "hauhau",
+       "tītokowaru",
+       "parihaka",
+       "pai_mārire",
+       "pononga",
+       "apataki",
+       "kūpapa",
+       "maihāroa"
+      ]
+     },
+     {
+      "id": "base:68",
+      "size": 9,
+      "extent": 0.0273,
+      "used_by": [
+       "raupatu"
+      ],
+      "top_words": [
+       "raupatu",
+       "muru",
+       "murua",
+       "raupatutia",
+       "murunga",
+       "whakahokinga",
+       "whakaea",
+       "raupatuhia",
+       "rohenga"
+      ]
+     },
+     {
+      "id": "base:105",
+      "size": 9,
+      "extent": 0.0412,
+      "used_by": [
+       "kare-a-roto"
+      ],
+      "top_words": [
+       "kino",
+       "wehi",
+       "pōuri",
+       "mataku",
+       "mamae",
+       "ea",
+       "whakatakariri",
+       "taumahatanga",
+       "pukuriri"
+      ]
+     },
+     {
+      "id": "base:38",
+      "size": 8,
+      "extent": 0.0233,
+      "used_by": [
+       "hahi"
+      ],
+      "top_words": [
+       "hāhi",
+       "rātana",
+       "whakapono",
+       "karaitiana",
+       "hāhi_rātana",
+       "hāhi_mōmona",
+       "whakapono_karaitiana",
+       "hāhi_karaitiana"
+      ]
+     },
+     {
+      "id": "base:93",
+      "size": 8,
+      "extent": 0.0185,
+      "used_by": [
+       "kaupeka"
+      ],
+      "top_words": [
+       "ngahuru",
+       "raumati",
+       "takurua",
+       "hōtoke",
+       "tōmuatanga",
+       "roanga",
+       "kōanga",
+       "pipiri"
+      ]
+     },
+     {
+      "id": "base:24",
+      "size": 7,
+      "extent": 0.0205,
+      "used_by": [
+       "whakairo"
+      ],
+      "top_words": [
+       "whakairo",
+       "tukutuku",
+       "kaiwhakairo",
+       "whakapaipai",
+       "tārai",
+       "whakarākai",
+       "kōwhaiwhai"
+      ]
+     },
+     {
+      "id": "base:26",
+      "size": 7,
+      "extent": 0.0246,
+      "used_by": [
+       "raranga"
+      ],
+      "top_words": [
+       "tauira",
+       "toi",
+       "tawhito",
+       "raranga",
+       "tā_moko",
+       "tauiratia",
+       "kairaranga"
+      ]
+     },
+     {
+      "id": "base:53",
+      "size": 7,
+      "extent": 0.0147,
+      "used_by": [
+       "waipounamu"
+      ],
+      "top_words": [
+       "ikaamāui",
+       "waipounamu",
+       "wai_pounamu",
+       "ōtākou",
+       "waitaha",
+       "murihiku",
+       "rakiura"
+      ]
+     },
+     {
+      "id": "base:154",
+      "size": 7,
+      "extent": 0.0183,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "whakarērea",
+       "whakatahi",
+       "whakatata",
+       "aukatia",
+       "peia",
+       "karawhiua",
+       "haukotia"
+      ]
+     },
+     {
+      "id": "base:161",
+      "size": 7,
+      "extent": 0.0191,
+      "used_by": [
+       "whakawhanau"
+      ],
+      "top_words": [
+       "whakawhānau",
+       "pā_harakeke",
+       "pihi",
+       "pēpi",
+       "nohinohi",
+       "wana",
+       "pākeke"
+      ]
+     },
+     {
+      "id": "base:166",
+      "size": 7,
+      "extent": 0.0186,
+      "used_by": [
+       "waka"
+      ],
+      "top_words": [
+       "whātonga",
+       "hoturoa",
+       "tūāhu",
+       "ruanui",
+       "nukutawhiti",
+       "ruawharo",
+       "rakataura"
+      ]
+     },
+     {
+      "id": "base:14",
+      "size": 6,
+      "extent": 0.0206,
+      "used_by": [
+       "tamariki"
+      ],
+      "top_words": [
+       "tamariki",
+       "pakeke",
+       "whāngai",
+       "mātua",
+       "kōtiro",
+       "kōhungahunga"
+      ]
+     },
+     {
+      "id": "base:15",
+      "size": 6,
+      "extent": 0.0153,
+      "used_by": [
+       "kura"
+      ],
+      "top_words": [
+       "kura",
+       "kāreti",
+       "aute",
+       "kura_tuarua",
+       "hukarere",
+       "school"
+      ]
+     },
+     {
+      "id": "base:44",
+      "size": 6,
+      "extent": 0.0246,
+      "used_by": [
+       "maunga"
+      ],
+      "top_words": [
+       "maunga",
+       "pae",
+       "toka",
+       "tihi",
+       "pari",
+       "tapuwae"
+      ]
+     },
+     {
+      "id": "base:104",
+      "size": 6,
+      "extent": 0.0196,
+      "used_by": [
+       "kura"
+      ],
+      "top_words": [
+       "kaiako",
+       "kaiwhakaako",
+       "ākonga",
+       "māhita",
+       "kura_māhita",
+       "maharaia"
+      ]
+     },
+     {
+      "id": "base:157",
+      "size": 6,
+      "extent": 0.019,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "pū",
+       "hoariri",
+       "matā",
+       "whakapaetia",
+       "pakū",
+       "karawhiu"
+      ]
+     },
+     {
+      "id": "base:159",
+      "size": 6,
+      "extent": 0.02,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "whakahaua",
+       "ākina",
+       "rokohanga",
+       "whakahaungia",
+       "hoki_whakamuri",
+       "aoake"
+      ]
+     },
+     {
+      "id": "base:71",
+      "size": 5,
+      "extent": 0.0138,
+      "used_by": [
+       "matakite"
+      ],
+      "top_words": [
+       "poropiti",
+       "matakite",
+       "hāhi_ringatū",
+       "rua_kēnana",
+       "poropititanga"
+      ]
+     },
+     {
+      "id": "base:118",
+      "size": 5,
+      "extent": 0.0088,
+      "used_by": [
+       "moana-nui"
+      ],
+      "top_words": [
+       "rarotonga",
+       "tahiti",
+       "hawaii",
+       "hāmoa",
+       "whītī"
+      ]
+     },
+     {
+      "id": "base:121",
+      "size": 5,
+      "extent": 0.0178,
+      "used_by": [
+       "rehia"
+      ],
+      "top_words": [
+       "puoro",
+       "kaiwaiata",
+       "whakatangitangi",
+       "piana",
+       "rekoata"
+      ]
+     },
+     {
+      "id": "base:132",
+      "size": 5,
+      "extent": 0.0118,
+      "used_by": [
+       "manu"
+      ],
+      "top_words": [
+       "kiwi",
+       "kererū",
+       "kākā",
+       "tūī",
+       "weka"
+      ]
+     },
+     {
+      "id": "base:184",
+      "size": 5,
+      "extent": 0.0144,
+      "used_by": [
+       "whanau"
+      ],
+      "top_words": [
+       "ōna_tuākana",
+       "tuākana",
+       "tuāhine",
+       "tāina",
+       "tēina"
+      ]
+     },
+     {
+      "id": "base:56",
+      "size": 21,
+      "extent": 0.0501,
+      "used_by": [],
+      "top_words": [
+       "wiremu",
+       "hēnare",
+       "hoani",
+       "pāora",
+       "hēmi",
+       "hōri",
+       "mohi",
+       "parata",
+       "paratene",
+       "pita",
+       "taare",
+       "pānapa",
+       "īhaka",
+       "arapeta",
+       "keita"
+      ]
+     },
+     {
+      "id": "base:10",
+      "size": 19,
+      "extent": 0.0491,
+      "used_by": [],
+      "top_words": [
+       "tae",
+       "tekau",
+       "rau",
+       "tōmua",
+       "taka",
+       "tīmatanga",
+       "mutunga",
+       "whakamutunga",
+       "rautau",
+       "tae_noa",
+       "taka_rawa",
+       "paunga",
+       "tōmuri",
+       "huringa",
+       "tatū_rawa"
+      ]
+     },
+     {
+      "id": "base:7",
+      "size": 17,
+      "extent": 0.0428,
+      "used_by": [],
+      "top_words": [
+       "tangata",
+       "mōhio",
+       "mārama",
+       "hāngai",
+       "hinengaro",
+       "māia",
+       "mātau",
+       "matatau",
+       "pukumahi",
+       "kakama",
+       "manawanui",
+       "hihiri",
+       "hihiko",
+       "whakahīhī",
+       "māhaki"
+      ]
+     },
+     {
+      "id": "base:122",
+      "size": 17,
+      "extent": 0.0467,
+      "used_by": [],
+      "top_words": [
+       "kūiti",
+       "whakaoriori",
+       "taumarunui",
+       "tūranganui",
+       "matatā",
+       "mōhaka",
+       "ōtorohanga",
+       "taumārere",
+       "whangaokeno",
+       "waitomo",
+       "mōtatau",
+       "okataina",
+       "pirinoa",
+       "horotiu",
+       "wharekahika"
+      ]
+     },
+     {
+      "id": "base:19",
+      "size": 16,
+      "extent": 0.0378,
+      "used_by": [],
+      "top_words": [
+       "pai",
+       "taea",
+       "tika",
+       "aha",
+       "āhei",
+       "uaua",
+       "mēnā",
+       "wātea",
+       "tōtika",
+       "pūtake",
+       "pēhea",
+       "takitahi",
+       "hiahiatia",
+       "tareka",
+       "taea_noatia"
+      ]
+     },
+     {
+      "id": "base:70",
+      "size": 16,
+      "extent": 0.035,
+      "used_by": [],
+      "top_words": [
+       "au",
+       "koe",
+       "taku",
+       "mātou",
+       "kaua",
+       "ahau",
+       "tē",
+       "koutou",
+       "tātou",
+       "tōku",
+       "haramai",
+       "ra",
+       "ē",
+       "ano",
+       "ma"
+      ]
+     },
+     {
+      "id": "base:41",
+      "size": 15,
+      "extent": 0.0448,
+      "used_by": [],
+      "top_words": [
+       "whanganui",
+       "taha_tonga",
+       "pātea",
+       "manawatū",
+       "rangitīkei",
+       "taha_raki",
+       "hauāuru",
+       "mōkau",
+       "horowhenua",
+       "ngāmotu",
+       "waitōtara",
+       "taha_whakarunga",
+       "taha_whakararo",
+       "ngaruroro",
+       "waitākere"
+      ]
+     },
+     {
+      "id": "base:59",
+      "size": 11,
+      "extent": 0.0278,
+      "used_by": [],
+      "top_words": [
+       "tatauranga",
+       "neke_atu",
+       "ōrau",
+       "taupori",
+       "haurua",
+       "paheke",
+       "miriona",
+       "hāwhe",
+       "toharite",
+       "ōrau_noa_iho",
+       "hauwhā"
+      ]
+     },
+     {
+      "id": "base:112",
+      "size": 11,
+      "extent": 0.0262,
+      "used_by": [],
+      "top_words": [
+       "whakakorea",
+       "whakahaeretia",
+       "whakataua",
+       "tohea",
+       "whakahēngia",
+       "whakakāhoretia",
+       "tautohetia",
+       "whiriwhiria",
+       "āta_tirohia",
+       "whakahētia",
+       "tautohea"
+      ]
+     },
+     {
+      "id": "base:155",
+      "size": 11,
+      "extent": 0.0292,
+      "used_by": [],
+      "top_words": [
+       "ārikarika",
+       "mātanga",
+       "taikaha",
+       "whakakata",
+       "aronui",
+       "raweke",
+       "maumaharatia",
+       "atamai",
+       "harakoa",
+       "ngāwari_noa",
+       "kaingākautia"
+      ]
+     },
+     {
+      "id": "base:77",
+      "size": 10,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "maori",
+       "to",
+       "of",
+       "the",
+       "and",
+       "whakapuakanga",
+       "are",
+       "in",
+       "were",
+       "we"
+      ]
+     },
+     {
+      "id": "base:102",
+      "size": 10,
+      "extent": 0.0252,
+      "used_by": [],
+      "top_words": [
+       "maata",
+       "hēni",
+       "maria",
+       "rina",
+       "arihia",
+       "materoa",
+       "īhakara",
+       "reremoana",
+       "rangitaamo",
+       "pātiti"
+      ]
+     },
+     {
+      "id": "base:110",
+      "size": 10,
+      "extent": 0.0308,
+      "used_by": [],
+      "top_words": [
+       "moananui",
+       "wī_pere",
+       "tāreha",
+       "tomoana",
+       "kurupō",
+       "hēnare_matua",
+       "hineipaketia",
+       "karaitiana_takamoana",
+       "takamoana",
+       "rēnata_kawepō"
+      ]
+     },
+     {
+      "id": "base:2",
+      "size": 9,
+      "extent": 0.0283,
+      "used_by": [],
+      "top_words": [
+       "noho",
+       "wehe",
+       "nuku",
+       "tupu",
+       "toro",
+       "neke",
+       "hūnuku",
+       "hokihoki",
+       "nohonoho"
+      ]
+     },
+     {
+      "id": "base:5",
+      "size": 9,
+      "extent": 0.0243,
+      "used_by": [],
+      "top_words": [
+       "tēnei",
+       "nui",
+       "maha",
+       "whānui",
+       "whakahirahira",
+       "huhua",
+       "nui_whakaharahara",
+       "ahurei",
+       "huhua_noa"
+      ]
+     },
+     {
+      "id": "base:8",
+      "size": 9,
+      "extent": 0.0326,
+      "used_by": [],
+      "top_words": [
+       "pākehā",
+       "hunga",
+       "tāngata",
+       "tini",
+       "tokomaha",
+       "tauiwi",
+       "mano",
+       "waipiro",
+       "tokoiti"
+      ]
+     },
+     {
+      "id": "base:11",
+      "size": 9,
+      "extent": 0.0212,
+      "used_by": [],
+      "top_words": [
+       "kāore",
+       "kore",
+       "ahakoa",
+       "kīhai",
+       "kāre",
+       "ehara",
+       "kore_rawa",
+       "kāhore",
+       "iti_noa_iho"
+      ]
+     },
+     {
+      "id": "base:31",
+      "size": 9,
+      "extent": 0.0199,
+      "used_by": [],
+      "top_words": [
+       "whakaatu",
+       "whakaahua",
+       "tānga",
+       "pikitia",
+       "tēnei_whakaahua",
+       "anei",
+       "whakaaturia",
+       "tāngia",
+       "whakaatuhia"
+      ]
+     },
+     {
+      "id": "base:90",
+      "size": 9,
+      "extent": 0.0236,
+      "used_by": [],
+      "top_words": [
+       "aukati",
+       "ātete",
+       "wawao",
+       "whakamutu",
+       "pokanoa",
+       "āki",
+       "whakararuraru",
+       "whakakeke",
+       "whakapōrearea"
+      ]
+     },
+     {
+      "id": "base:114",
+      "size": 9,
+      "extent": 0.0252,
+      "used_by": [],
+      "top_words": [
+       "hauraki",
+       "moanaatoitehuatahi",
+       "rūātoki",
+       "ruatāhuna",
+       "moehau",
+       "riu",
+       "waikaremoana",
+       "rēinga",
+       "waimana"
+      ]
+     },
+     {
+      "id": "base:119",
+      "size": 9,
+      "extent": 0.0291,
+      "used_by": [],
+      "top_words": [
+       "parekura",
+       "rotoatara",
+       "namu",
+       "ranga",
+       "horonga",
+       "motunui",
+       "pukerangiora",
+       "haowhenua",
+       "kihikihi"
+      ]
+     },
+     {
+      "id": "base:120",
+      "size": 9,
+      "extent": 0.0211,
+      "used_by": [],
+      "top_words": [
+       "kai",
+       "inu",
+       "hāngī",
+       "horoi",
+       "tunu_kai",
+       "auahi",
+       "paipa",
+       "kikī",
+       "kaukau"
+      ]
+     },
+     {
+      "id": "base:134",
+      "size": 9,
+      "extent": 0.0272,
+      "used_by": [],
+      "top_words": [
+       "tahataha",
+       "tūtata",
+       "awaawa",
+       "ōkahu",
+       "pukepuke",
+       "raorao",
+       "ōnoke",
+       "whakaroto",
+       "karapoti"
+      ]
+     },
+     {
+      "id": "base:37",
+      "size": 8,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "taenga",
+       "haerenga",
+       "hokinga",
+       "ū",
+       "wehenga",
+       "taunga",
+       "tuatahitanga",
+       "tūtakitanga"
+      ]
+     },
+     {
+      "id": "base:46",
+      "size": 8,
+      "extent": 0.0223,
+      "used_by": [],
+      "top_words": [
+       "hokona",
+       "poraka",
+       "eka",
+       "ōrākei",
+       "toenga",
+       "heketea",
+       "rīhitia",
+       "miriona_heketea"
+      ]
+     },
+     {
+      "id": "base:60",
+      "size": 8,
+      "extent": 0.0223,
+      "used_by": [],
+      "top_words": [
+       "tōrangapū",
+       "hauora",
+       "hapori",
+       "whakahaerenga",
+       "kaipakihi",
+       "pāpori",
+       "whakapai_ake",
+       "angitu"
+      ]
+     },
+     {
+      "id": "base:67",
+      "size": 8,
+      "extent": 0.0275,
+      "used_by": [],
+      "top_words": [
+       "whakawhiwhia",
+       "ūhia",
+       "mētara",
+       "hōnore",
+       "tiwhikete",
+       "hiriwa",
+       "hīra",
+       "tohu_whakahōnore"
+      ]
+     },
+     {
+      "id": "base:78",
+      "size": 8,
+      "extent": 0.028,
+      "used_by": [],
+      "top_words": [
+       "eruera",
+       "rēweti",
+       "rōpiha",
+       "tāpihana",
+       "erueti",
+       "wētere",
+       "pārete",
+       "wira"
+      ]
+     },
+     {
+      "id": "base:115",
+      "size": 8,
+      "extent": 0.0228,
+      "used_by": [],
+      "top_words": [
+       "parāone",
+       "mānihera",
+       "īhāia",
+       "teira",
+       "koreneho",
+       "ngātuere",
+       "karu_whā",
+       "tiramōrehu"
+      ]
+     },
+     {
+      "id": "base:150",
+      "size": 8,
+      "extent": 0.0216,
+      "used_by": [],
+      "top_words": [
+       "uenuku",
+       "toroa",
+       "ruatapu",
+       "hinenuitepō",
+       "whakamoe",
+       "ure",
+       "kahutiaterangi",
+       "mahuika"
+      ]
+     },
+     {
+      "id": "base:156",
+      "size": 8,
+      "extent": 0.0248,
+      "used_by": [],
+      "top_words": [
+       "eru",
+       "katerina",
+       "hāmiora",
+       "hārata",
+       "maaka",
+       "maioha",
+       "reihana",
+       "atirau"
+      ]
+     },
+     {
+      "id": "base:179",
+      "size": 8,
+      "extent": 0.027,
+      "used_by": [],
+      "top_words": [
+       "tūtāmure",
+       "rohu",
+       "puhiwahine",
+       "ihi",
+       "kaniātakirau",
+       "aokapurangi",
+       "rangiipāia",
+       "hinematioro"
+      ]
+     },
+     {
+      "id": "base:1",
+      "size": 7,
+      "extent": 0.0226,
+      "used_by": [],
+      "top_words": [
+       "he",
+       "nā",
+       "mea",
+       "tā",
+       "āna",
+       "nāna",
+       "tāna"
+      ]
+     },
+     {
+      "id": "base:6",
+      "size": 7,
+      "extent": 0.0257,
+      "used_by": [],
+      "top_words": [
+       "kua",
+       "rawa",
+       "ōna",
+       "iho",
+       "ina",
+       "whakatipuranga",
+       "nō_konā"
+      ]
+     },
+     {
+      "id": "base:17",
+      "size": 7,
+      "extent": 0.0223,
+      "used_by": [],
+      "top_words": [
+       "whakaaro",
+       "hiahia",
+       "aro",
+       "ngana",
+       "tūmanako",
+       "wawata",
+       "pīrangi"
+      ]
+     },
+     {
+      "id": "base:27",
+      "size": 7,
+      "extent": 0.0209,
+      "used_by": [],
+      "top_words": [
+       "waiata",
+       "tito",
+       "titoa",
+       "waiatatia",
+       "titonga",
+       "waiata_rongonui",
+       "tuini"
+      ]
+     },
+     {
+      "id": "base:52",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kaipuke",
+       "pahi",
+       "poti",
+       "tima",
+       "tereina",
+       "manuao",
+       "kāta"
+      ]
+     },
+     {
+      "id": "base:73",
+      "size": 7,
+      "extent": 0.0233,
+      "used_by": [],
+      "top_words": [
+       "whakatūria",
+       "whakaritea",
+       "tohua",
+       "whakanōhia",
+       "meinga",
+       "whakaīngoatia",
+       "tohungia"
+      ]
+     },
+     {
+      "id": "base:74",
+      "size": 7,
+      "extent": 0.0189,
+      "used_by": [],
+      "top_words": [
+       "kawea",
+       "mauria",
+       "whiua",
+       "hopukina",
+       "heria",
+       "tīkina",
+       "utaina"
+      ]
+     },
+     {
+      "id": "base:101",
+      "size": 7,
+      "extent": 0.0243,
+      "used_by": [],
+      "top_words": [
+       "taiao",
+       "ahurea",
+       "tuakiri",
+       "marea",
+       "hāngai_pū",
+       "kikokiko",
+       "āria"
+      ]
+     },
+     {
+      "id": "base:123",
+      "size": 7,
+      "extent": 0.0145,
+      "used_by": [],
+      "top_words": [
+       "taonga_puoro",
+       "tūāhua",
+       "ao_hurihuri",
+       "ēnei_tūmomo",
+       "ao_hōu",
+       "horopaki",
+       "wairua_auaha"
+      ]
+     },
+     {
+      "id": "base:137",
+      "size": 7,
+      "extent": 0.0222,
+      "used_by": [],
+      "top_words": [
+       "hōhepa",
+       "rāhera",
+       "taipari",
+       "mākere",
+       "takarangi",
+       "miha",
+       "heremia"
+      ]
+     },
+     {
+      "id": "base:140",
+      "size": 7,
+      "extent": 0.0217,
+      "used_by": [],
+      "top_words": [
+       "ōpōtiki",
+       "pārāwai",
+       "waerengaahika",
+       "pipiriki",
+       "hiruhārama",
+       "teko",
+       "rangitukia"
+      ]
+     },
+     {
+      "id": "base:145",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kāpene",
+       "tiuka",
+       "roera",
+       "wēra",
+       "ngārimu",
+       "piriniha",
+       "pirinihi"
+      ]
+     },
+     {
+      "id": "base:163",
+      "size": 7,
+      "extent": 0.0255,
+      "used_by": [],
+      "top_words": [
+       "taha_rāwhiti",
+       "whārua",
+       "whangaparāoa",
+       "ōhiwa",
+       "paeroa",
+       "ahuahu",
+       "katikati"
+      ]
+     },
+     {
+      "id": "base:164",
+      "size": 7,
+      "extent": 0.0198,
+      "used_by": [],
+      "top_words": [
+       "wāwāhi",
+       "whakataungia",
+       "wāhia",
+       "unuhia",
+       "whakamātauria",
+       "wāwāhia",
+       "porotēhi"
+      ]
+     },
+     {
+      "id": "base:167",
+      "size": 7,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "rōpū",
+       "kotahitanga",
+       "whakatūranga",
+       "tamatoa",
+       "hui_ātau",
+       "tōpūtanga",
+       "hōia_mōrehu"
+      ]
+     },
+     {
+      "id": "base:174",
+      "size": 7,
+      "extent": 0.0256,
+      "used_by": [],
+      "top_words": [
+       "manako",
+       "takahuri",
+       "whakaparahako",
+       "whakahāwea",
+       "whakarauora",
+       "takaroa",
+       "meatanga"
+      ]
+     },
+     {
+      "id": "base:4",
+      "size": 6,
+      "extent": 0.0211,
+      "used_by": [],
+      "top_words": [
+       "ētahi",
+       "katoa",
+       "ērā",
+       "nuinga",
+       "aua",
+       "anake"
+      ]
+     },
+     {
+      "id": "base:45",
+      "size": 6,
+      "extent": 0.0183,
+      "used_by": [],
+      "top_words": [
+       "rotorua",
+       "ōhinemutu",
+       "whakarewarewa",
+       "rotoiti",
+       "hōtēra",
+       "hōro"
+      ]
+     },
+     {
+      "id": "base:58",
+      "size": 6,
+      "extent": 0.0176,
+      "used_by": [],
+      "top_words": [
+       "kawe",
+       "whakahoki",
+       "tango",
+       "hari",
+       "whakanoho",
+       "heri"
+      ]
+     },
+     {
+      "id": "base:62",
+      "size": 6,
+      "extent": 0.0197,
+      "used_by": [],
+      "top_words": [
+       "wairua",
+       "pūmanawa",
+       "whakaora_tūroro",
+       "ōna_mōhiotanga",
+       "whakawhānau_tamariki",
+       "ōna_pūmanawa"
+      ]
+     },
+     {
+      "id": "base:76",
+      "size": 6,
+      "extent": 0.0174,
+      "used_by": [],
+      "top_words": [
+       "pirimia",
+       "hētana",
+       "kaiwhakawā_matua",
+       "paranihi",
+       "pita_pereiha",
+       "hōrana"
+      ]
+     },
+     {
+      "id": "base:85",
+      "size": 6,
+      "extent": 0.0184,
+      "used_by": [],
+      "top_words": [
+       "matua",
+       "tuarua",
+       "tuatoru",
+       "tuawhā",
+       "tuarima",
+       "tuawhitu"
+      ]
+     },
+     {
+      "id": "base:92",
+      "size": 6,
+      "extent": 0.0201,
+      "used_by": [],
+      "top_words": [
+       "taiaroa",
+       "tūhawaiki",
+       "karetai",
+       "pātuki",
+       "tenetahi",
+       "whakataupuka"
+      ]
+     },
+     {
+      "id": "base:97",
+      "size": 6,
+      "extent": 0.019,
+      "used_by": [],
+      "top_words": [
+       "haumi",
+       "tuarā",
+       "uku",
+       "huaki",
+       "mē",
+       "kimihia"
+      ]
+     },
+     {
+      "id": "base:113",
+      "size": 6,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "huruhuru",
+       "whero",
+       "pango",
+       "ipu",
+       "kākāriki",
+       "pouaka"
+      ]
+     },
+     {
+      "id": "base:116",
+      "size": 6,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "kaiapoi",
+       "waikanae",
+       "poutama",
+       "akaroa",
+       "whāngāpē",
+       "taumutu"
+      ]
+     },
+     {
+      "id": "base:117",
+      "size": 6,
+      "extent": 0.0257,
+      "used_by": [],
+      "top_words": [
+       "kī",
+       "whakautu",
+       "pātai",
+       "whakautua",
+       "pērātia",
+       "uia"
+      ]
+     },
+     {
+      "id": "base:129",
+      "size": 6,
+      "extent": 0.0178,
+      "used_by": [],
+      "top_words": [
+       "whanaungatanga",
+       "orokohanga",
+       "takenga_mai",
+       "takenga",
+       "ao_tūroa",
+       "ira_tangata"
+      ]
+     },
+     {
+      "id": "base:131",
+      "size": 6,
+      "extent": 0.0206,
+      "used_by": [],
+      "top_words": [
+       "rāpata",
+       "meiha",
+       "kānara",
+       "rūtene",
+       "rūtene_kānara",
+       "reiwhati"
+      ]
+     },
+     {
+      "id": "base:135",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "takere",
+       "poro_rākau",
+       "mōkihi",
+       "papatahi",
+       "ama",
+       "tētē"
+      ]
+     },
+     {
+      "id": "base:148",
+      "size": 6,
+      "extent": 0.0137,
+      "used_by": [],
+      "top_words": [
+       "whakamātautau",
+       "ātau",
+       "karahipi",
+       "kaute",
+       "whiwhinga",
+       "tohu_paetahi"
+      ]
+     },
+     {
+      "id": "base:152",
+      "size": 6,
+      "extent": 0.0165,
+      "used_by": [],
+      "top_words": [
+       "pūtaiao",
+       "hangarau",
+       "akomanga",
+       "rorohiko",
+       "tuwheratanga",
+       "hoahoanga"
+      ]
+     },
+     {
+      "id": "base:153",
+      "size": 6,
+      "extent": 0.0186,
+      "used_by": [],
+      "top_words": [
+       "karaka",
+       "kawakawa",
+       "rāpaki",
+       "pūriri",
+       "koti",
+       "tahitia"
+      ]
+     },
+     {
+      "id": "base:170",
+      "size": 6,
+      "extent": 0.0213,
+      "used_by": [],
+      "top_words": [
+       "māori",
+       "ōkawa",
+       "kōwhiri",
+       "pāpāho",
+       "uepū",
+       "rangapū"
+      ]
+     },
+     {
+      "id": "base:173",
+      "size": 6,
+      "extent": 0.0201,
+      "used_by": [],
+      "top_words": [
+       "tuku",
+       "whakarite",
+       "hōmai",
+       "homai",
+       "toha",
+       "whakapā_atu"
+      ]
+     },
+     {
+      "id": "base:178",
+      "size": 6,
+      "extent": 0.0162,
+      "used_by": [],
+      "top_words": [
+       "kirihimete",
+       "haratua",
+       "mahuru",
+       "poutūterangi",
+       "whakarewaina",
+       "kohitātea"
+      ]
+     },
+     {
+      "id": "base:16",
+      "size": 5,
+      "extent": 0.0153,
+      "used_by": [],
+      "top_words": [
+       "ēngari",
+       "kāti",
+       "heoti",
+       "waimarie",
+       "piipi"
+      ]
+     },
+     {
+      "id": "base:18",
+      "size": 5,
+      "extent": 0.013,
+      "used_by": [],
+      "top_words": [
+       "āhua",
+       "rite",
+       "rerekē",
+       "ōrite",
+       "ritenga"
+      ]
+     },
+     {
+      "id": "base:20",
+      "size": 5,
+      "extent": 0.0163,
+      "used_by": [],
+      "top_words": [
+       "rākau",
+       "kōhatu",
+       "pounamu",
+       "toki",
+       "whao"
+      ]
+     },
+     {
+      "id": "base:25",
+      "size": 5,
+      "extent": 0.0179,
+      "used_by": [],
+      "top_words": [
+       "taonga",
+       "kākahu",
+       "whāriki",
+       "kaka",
+       "pūeru"
+      ]
+     },
+     {
+      "id": "base:29",
+      "size": 5,
+      "extent": 0.0148,
+      "used_by": [],
+      "top_words": [
+       "tono",
+       "whakaae",
+       "whakahau",
+       "inoi",
+       "oati"
+      ]
+     },
+     {
+      "id": "base:32",
+      "size": 5,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "tonga",
+       "raki",
+       "rāwhiti",
+       "moanaatoi",
+       "tokerau"
+      ]
+     },
+     {
+      "id": "base:34",
+      "size": 5,
+      "extent": 0.0143,
+      "used_by": [],
+      "top_words": [
+       "uri",
+       "uri_whakaheke",
+       "kāwai_rangatira",
+       "taumau",
+       "marutūāhu"
+      ]
+     },
+     {
+      "id": "base:48",
+      "size": 5,
+      "extent": 0.0213,
+      "used_by": [],
+      "top_words": [
+       "ara",
+       "huarahi",
+       "hīkoi",
+       "ihu",
+       "mangatāwhiri"
+      ]
+     },
+     {
+      "id": "base:49",
+      "size": 5,
+      "extent": 0.0122,
+      "used_by": [],
+      "top_words": [
+       "pō",
+       "ata",
+       "ahiahi",
+       "awatea",
+       "rātapu"
+      ]
+     },
+     {
+      "id": "base:54",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "whakamahi",
+       "rauemi",
+       "whakamahinga",
+       "takahi_manatārua",
+       "kōnae_nei"
+      ]
+     },
+     {
+      "id": "base:65",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "nga",
+       "mo",
+       "no",
+       "ratou",
+       "tenei"
+      ]
+     },
+     {
+      "id": "base:80",
+      "size": 5,
+      "extent": 0.0136,
+      "used_by": [],
+      "top_words": [
+       "tēnā",
+       "tua_atu",
+       "hea",
+       "tāpiri",
+       "tāpae"
+      ]
+     },
+     {
+      "id": "base:83",
+      "size": 5,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "ua",
+       "papahurihia",
+       "atua_wera",
+       "nākahi",
+       "rukupō"
+      ]
+     },
+     {
+      "id": "base:84",
+      "size": 5,
+      "extent": 0.0152,
+      "used_by": [],
+      "top_words": [
+       "tahi",
+       "hoa",
+       "piri",
+       "ngātahi",
+       "ōna_hoa"
+      ]
+     },
+     {
+      "id": "base:88",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "ngata",
+       "āpirana_ngata",
+       "timi_kara",
+       "rangi_hīroa",
+       "māui_pōmare"
+      ]
+     },
+     {
+      "id": "base:91",
+      "size": 5,
+      "extent": 0.0207,
+      "used_by": [],
+      "top_words": [
+       "ātaahua",
+       "poto",
+       "tāroaroa",
+       "purotu",
+       "mohoao"
+      ]
+     },
+     {
+      "id": "base:94",
+      "size": 5,
+      "extent": 0.0143,
+      "used_by": [],
+      "top_words": [
+       "hōne_heke",
+       "hīroki",
+       "hōne_tōia",
+       "pou_haki",
+       "pou_kara"
+      ]
+     },
+     {
+      "id": "base:95",
+      "size": 5,
+      "extent": 0.0154,
+      "used_by": [],
+      "top_words": [
+       "marae",
+       "ngāruawāhia",
+       "tūrangawaewae",
+       "pūkawa",
+       "waahi"
+      ]
+     },
+     {
+      "id": "base:98",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "tuku_iho",
+       "paihere",
+       "puri",
+       "taonga_tuku_iho",
+       "herenga"
+      ]
+     },
+     {
+      "id": "base:103",
+      "size": 5,
+      "extent": 0.011,
+      "used_by": [],
+      "top_words": [
+       "whakahē",
+       "raruraru",
+       "tautohe",
+       "tautohetohe",
+       "taupatupatu"
+      ]
+     },
+     {
+      "id": "base:109",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "ariki",
+       "heuheu",
+       "iwikau",
+       "horonuku",
+       "heuheu_tūkino"
+      ]
+     },
+     {
+      "id": "base:111",
+      "size": 5,
+      "extent": 0.0177,
+      "used_by": [],
+      "top_words": [
+       "rārangi",
+       "taha_mauī",
+       "taha_matau",
+       "kahurangi",
+       "mauī"
+      ]
+     },
+     {
+      "id": "base:124",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "tarawera",
+       "rū",
+       "tarata",
+       "rotomahana",
+       "hūnga"
+      ]
+     },
+     {
+      "id": "base:125",
+      "size": 5,
+      "extent": 0.0116,
+      "used_by": [],
+      "top_words": [
+       "kuini",
+       "kuini_wikitōria",
+       "kāwana_tianara",
+       "rōre",
+       "kīngi_hōri"
+      ]
+     },
+     {
+      "id": "base:126",
+      "size": 5,
+      "extent": 0.0114,
+      "used_by": [],
+      "top_words": [
+       "one",
+       "oneone",
+       "kirikiri",
+       "keria",
+       "pungarehu"
+      ]
+     },
+     {
+      "id": "base:128",
+      "size": 5,
+      "extent": 0.0149,
+      "used_by": [],
+      "top_words": [
+       "ao",
+       "pūkenga",
+       "māramatanga",
+       "mōhiotanga",
+       "reanga"
+      ]
+     },
+     {
+      "id": "base:130",
+      "size": 5,
+      "extent": 0.0173,
+      "used_by": [],
+      "top_words": [
+       "mana",
+       "motuhake",
+       "mana_motuhake",
+       "rangatiratanga",
+       "tino_rangatiratanga"
+      ]
+     },
+     {
+      "id": "base:133",
+      "size": 5,
+      "extent": 0.01,
+      "used_by": [],
+      "top_words": [
+       "wiki",
+       "hāora",
+       "haora",
+       "meneti",
+       "hia_kē"
+      ]
+     },
+     {
+      "id": "base:136",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "pārekareka",
+       "kaingākau",
+       "rawe",
+       "ngākaunui",
+       "tino_rawe"
+      ]
+     },
+     {
+      "id": "base:138",
+      "size": 5,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "koha",
+       "takoha",
+       "whakamahara",
+       "maumaharatanga",
+       "maharatanga"
+      ]
+     },
+     {
+      "id": "base:141",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "whakaritenga",
+       "āture",
+       "whakamanatanga",
+       "kaikōmihana",
+       "whakakorenga"
+      ]
+     },
+     {
+      "id": "base:142",
+      "size": 5,
+      "extent": 0.0128,
+      "used_by": [],
+      "top_words": [
+       "kereopa",
+       "wākana",
+       "haerehuka",
+       "wākana_völkner",
+       "mautaranui"
+      ]
+     },
+     {
+      "id": "base:143",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "iriiri",
+       "iriiria",
+       "iriirihia",
+       "hāpimana",
+       "mārenatia"
+      ]
+     },
+     {
+      "id": "base:144",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "para",
+       "kohi",
+       "kohikohi",
+       "whakataka",
+       "whakakao"
+      ]
+     },
+     {
+      "id": "base:146",
+      "size": 5,
+      "extent": 0.0162,
+      "used_by": [],
+      "top_words": [
+       "maroke",
+       "paru",
+       "pāpaku",
+       "ururua",
+       "kōaro"
+      ]
+     },
+     {
+      "id": "base:147",
+      "size": 5,
+      "extent": 0.0179,
+      "used_by": [],
+      "top_words": [
+       "tūkino",
+       "whakawhiu",
+       "wehewehe",
+       "tāmia",
+       "whakawhiua"
+      ]
+     },
+     {
+      "id": "base:149",
+      "size": 5,
+      "extent": 0.0146,
+      "used_by": [],
+      "top_words": [
+       "rahi",
+       "kau",
+       "kapi",
+       "toe",
+       "paku_iho"
+      ]
+     },
+     {
+      "id": "base:158",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "whakatuwheratanga",
+       "koroneihana",
+       "hui_whakanui",
+       "poukai",
+       "huritau"
+      ]
+     },
+     {
+      "id": "base:160",
+      "size": 5,
+      "extent": 0.0156,
+      "used_by": [],
+      "top_words": [
+       "tautokona",
+       "whakaurua",
+       "pānuitia",
+       "whakamāramatia",
+       "whakamāoritia"
+      ]
+     },
+     {
+      "id": "base:162",
+      "size": 5,
+      "extent": 0.0172,
+      "used_by": [],
+      "top_words": [
+       "tohungatā",
+       "kōnae",
+       "korimako",
+       "tui",
+       "mahinga_toi"
+      ]
+     },
+     {
+      "id": "base:165",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "raukawa",
+       "ii",
+       "pūkākī",
+       "hotunui",
+       "tānenuiarangi"
+      ]
+     },
+     {
+      "id": "base:169",
+      "size": 5,
+      "extent": 0.0154,
+      "used_by": [],
+      "top_words": [
+       "whakatinana",
+       "whakaara_ake",
+       "whakarerekē",
+       "tāmi",
+       "whakahāngai"
+      ]
+     },
+     {
+      "id": "base:172",
+      "size": 5,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "manahi",
+       "poananga",
+       "paewai",
+       "mōnita",
+       "pirimi"
+      ]
+     },
+     {
+      "id": "base:175",
+      "size": 5,
+      "extent": 0.019,
+      "used_by": [],
+      "top_words": [
+       "anōtia",
+       "huraina",
+       "kitea_nuitia",
+       "kaupeka",
+       "tūhuratia"
+      ]
+     },
+     {
+      "id": "base:177",
+      "size": 5,
+      "extent": 0.0146,
+      "used_by": [],
+      "top_words": [
+       "airini",
+       "erihana",
+       "hare",
+       "henare",
+       "hopere"
+      ]
+     },
+     {
+      "id": "base:180",
+      "size": 5,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "toi_whakaari",
+       "waihīrere",
+       "home",
+       "ōpera",
+       "koaea"
+      ]
+     },
+     {
+      "id": "base:181",
+      "size": 5,
+      "extent": 0.0155,
+      "used_by": [],
+      "top_words": [
+       "kari",
+       "taiapa",
+       "manga",
+       "tope",
+       "puihi"
+      ]
+     },
+     {
+      "id": "base:182",
+      "size": 5,
+      "extent": 0.0149,
+      "used_by": [],
+      "top_words": [
+       "pōtiki",
+       "taurima",
+       "peti",
+       "tamariki_tokorima",
+       "tamariki_tokowhā"
+      ]
+     },
+     {
+      "id": "base:183",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "maihi",
+       "waaka",
+       "wēpiha",
+       "raharuhi_rukupō",
+       "perohuka"
+      ]
+     },
+     {
+      "id": "base:185",
+      "size": 5,
+      "extent": 0.0177,
+      "used_by": [],
+      "top_words": [
+       "poro",
+       "rino",
+       "maitai",
+       "paraikete",
+       "uwha"
+      ]
+     },
+     {
+      "id": "base:186",
+      "size": 5,
+      "extent": 0.0169,
+      "used_by": [],
+      "top_words": [
+       "purewa",
+       "ngāti_rangiwewehi",
+       "rangihouhiri",
+       "tamarau",
+       "mihikitekapua"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gaps",
+    "description": "`gaps`: DBSCAN (eps 2.2, min_samples 4) over words not in themes drawn from `base`",
+    "clusters_total": 169,
+    "clusters": [
+     {
+      "id": "gaps:1",
+      "size": 87,
+      "extent": 0.1267,
+      "used_by": [
+       "ingoa"
+      ],
+      "top_words": [
+       "ko",
+       "rāua",
+       "īngoa",
+       "wiremu",
+       "hēnare",
+       "hoani",
+       "hōne",
+       "pāora",
+       "hēmi",
+       "hōri",
+       "hirini",
+       "maata",
+       "wī",
+       "rīpeka",
+       "mohi"
+      ]
+     },
+     {
+      "id": "gaps:3",
+      "size": 76,
+      "extent": 0.144,
+      "used_by": [
+       "wa"
+      ],
+      "top_words": [
+       "tau",
+       "nō",
+       "noho",
+       "wā",
+       "haere",
+       "muri",
+       "tae",
+       "tērā",
+       "tekau",
+       "mua",
+       "tohu",
+       "rau",
+       "tīmata",
+       "heke",
+       "pea"
+      ]
+     },
+     {
+      "id": "gaps:11",
+      "size": 70,
+      "extent": 0.1521,
+      "used_by": [
+       "hoatu-tango"
+      ],
+      "top_words": [
+       "tū",
+       "riro",
+       "whakatūria",
+       "tukuna",
+       "tukua",
+       "hangaia",
+       "whiwhi",
+       "kawe",
+       "whakahokia",
+       "whakaritea",
+       "tonoa",
+       "tangohia",
+       "waiho",
+       "hoatu",
+       "tohua"
+      ]
+     },
+     {
+      "id": "gaps:9",
+      "size": 64,
+      "extent": 0.1236,
+      "used_by": [
+       "maha"
+      ],
+      "top_words": [
+       "tēnei",
+       "ētahi",
+       "nui",
+       "kua",
+       "pākehā",
+       "rawa",
+       "ōna",
+       "ēnei",
+       "rānei",
+       "katoa",
+       "kātahi",
+       "hunga",
+       "tāngata",
+       "pērā",
+       "maha"
+      ]
+     },
+     {
+      "id": "gaps:12",
+      "size": 57,
+      "extent": 0.1162,
+      "used_by": [
+       "whakakahore"
+      ],
+      "top_words": [
+       "kāore",
+       "kore",
+       "ahakoa",
+       "kaha",
+       "noa",
+       "heoi",
+       "āhua",
+       "pai",
+       "taea",
+       "rite",
+       "tika",
+       "aha",
+       "kīhai",
+       "engari",
+       "ngaro"
+      ]
+     },
+     {
+      "id": "gaps:19",
+      "size": 52,
+      "extent": 0.1222,
+      "used_by": [
+       "pakiwaitara"
+      ],
+      "top_words": [
+       "wahine",
+       "tamaiti",
+       "mokopuna",
+       "koroua",
+       "moenga",
+       "kuia",
+       "uenuku",
+       "mananui",
+       "toroa",
+       "tūrongo",
+       "kae",
+       "purewa",
+       "tinirau",
+       "ruatapu",
+       "tūtānekai"
+      ]
+     },
+     {
+      "id": "gaps:16",
+      "size": 38,
+      "extent": 0.0934,
+      "used_by": [
+       "ao-hurihuri"
+      ],
+      "top_words": [
+       "tikanga",
+       "āhuatanga",
+       "taiao",
+       "ahurea",
+       "whanake",
+       "tuakiri",
+       "rerekētanga",
+       "taonga_puoro",
+       "whanonga",
+       "aronga",
+       "tūāhua",
+       "whai_hiranga",
+       "panoni",
+       "pūtaiao",
+       "marea"
+      ]
+     },
+     {
+      "id": "gaps:38",
+      "size": 38,
+      "extent": 0.1046,
+      "used_by": [
+       "moana"
+      ],
+      "top_words": [
+       "moana",
+       "moutere",
+       "tai",
+       "uta",
+       "paenga",
+       "tuawhenua",
+       "takutai_moana",
+       "tua",
+       "mahinga_kai",
+       "wahapū",
+       "hiwi",
+       "tahataha",
+       "tūtata",
+       "maioro",
+       "marangai"
+      ]
+     },
+     {
+      "id": "gaps:0",
+      "size": 30,
+      "extent": 0.0883,
+      "used_by": [
+       "kahungunu"
+      ],
+      "top_words": [
+       "a",
+       "hāpuku",
+       "moananui",
+       "parāone",
+       "mānihera",
+       "īhāia",
+       "piripi",
+       "teira",
+       "wī_pere",
+       "tāreha",
+       "tomoana",
+       "koreneho",
+       "whaanga",
+       "āperahama",
+       "rāniera"
+      ]
+     },
+     {
+      "id": "gaps:5",
+      "size": 30,
+      "extent": 0.0798,
+      "used_by": [
+       "whanaketanga"
+      ],
+      "top_words": [
+       "mahi",
+       "kaupapa",
+       "tōrangapū",
+       "hauora",
+       "hapori",
+       "rangahau",
+       "whāinga",
+       "whakahaerenga",
+       "whakatairanga",
+       "whakapau_kaha",
+       "whakahou",
+       "kaipakihi",
+       "pāpori",
+       "whakawhānui",
+       "whakatinana"
+      ]
+     },
+     {
+      "id": "gaps:42",
+      "size": 28,
+      "extent": 0.0867,
+      "used_by": [
+       "taiao"
+      ],
+      "top_words": [
+       "manu",
+       "kūmara",
+       "kurī",
+       "kiore",
+       "moa",
+       "ngārara",
+       "whakatō",
+       "hue",
+       "mahana",
+       "taro",
+       "uwhi",
+       "makariri",
+       "mātao",
+       "pāmamao",
+       "āhuarangi"
+      ]
+     },
+     {
+      "id": "gaps:102",
+      "size": 28,
+      "extent": 0.068,
+      "used_by": [
+       "whakataunga"
+      ],
+      "top_words": [
+       "tautokona",
+       "whakakorea",
+       "whakaurua",
+       "whakamanahia",
+       "pānuitia",
+       "whakahaeretia",
+       "whakataua",
+       "tohea",
+       "whakamanatia",
+       "whakakorehia",
+       "whakamanaia",
+       "whakahēngia",
+       "whakakāhoretia",
+       "whakamāramatia",
+       "kōti_matua"
+      ]
+     },
+     {
+      "id": "gaps:50",
+      "size": 27,
+      "extent": 0.0707,
+      "used_by": [
+       "atua"
+      ],
+      "top_words": [
+       "tapu",
+       "atua",
+       "karakia",
+       "mauri",
+       "kawa",
+       "wera",
+       "haumi",
+       "tangaroa",
+       "tuarā",
+       "uku",
+       "rewa",
+       "tūmatauenga",
+       "huaki",
+       "whiria",
+       "tāwhirimātea"
+      ]
+     },
+     {
+      "id": "gaps:36",
+      "size": 25,
+      "extent": 0.0814,
+      "used_by": [
+       "waiata"
+      ],
+      "top_words": [
+       "waiata",
+       "haka",
+       "whakaari",
+       "kiriata",
+       "tito",
+       "poi",
+       "titoa",
+       "waiatatia",
+       "takatāpui",
+       "waka_huia",
+       "kōpae",
+       "titonga",
+       "tohungatā",
+       "waiata_rongonui",
+       "pakiwaituhi"
+      ]
+     },
+     {
+      "id": "gaps:25",
+      "size": 22,
+      "extent": 0.0691,
+      "used_by": [
+       "whakahaere"
+      ],
+      "top_words": [
+       "whakahaere",
+       "whakatau",
+       "whakatakoto",
+       "whakamana",
+       "pūrongo",
+       "whakaritenga",
+       "whakatikatika",
+       "whiriwhiri",
+       "tirotiro",
+       "whakakore",
+       "rīpoata",
+       "āture",
+       "kaikiri",
+       "whakatōpū",
+       "arotake"
+      ]
+     },
+     {
+      "id": "gaps:83",
+      "size": 20,
+      "extent": 0.0446,
+      "used_by": [
+       "tupou"
+      ],
+      "top_words": [
+       "au",
+       "koe",
+       "taku",
+       "mātou",
+       "kaua",
+       "ahau",
+       "tē",
+       "koutou",
+       "mokomoko",
+       "tātou",
+       "tōku",
+       "haramai",
+       "ra",
+       "ē",
+       "ano"
+      ]
+     },
+     {
+      "id": "gaps:122",
+      "size": 20,
+      "extent": 0.0688,
+      "used_by": [
+       "pa-whawhai"
+      ],
+      "top_words": [
+       "parekura",
+       "mokoia",
+       "nū_pāremata",
+       "maungatautari",
+       "moutoa",
+       "rotoatara",
+       "pakake",
+       "namu",
+       "ranga",
+       "rangitāhau",
+       "horonga",
+       "motunui",
+       "pukerangiora",
+       "ngātapa",
+       "mōtītī"
+      ]
+     },
+     {
+      "id": "gaps:2",
+      "size": 19,
+      "extent": 0.0511,
+      "used_by": [
+       "kupu-iti"
+      ],
+      "top_words": [
+       "he",
+       "mō",
+       "hei",
+       "nā",
+       "mea",
+       "mā",
+       "tā",
+       "āna",
+       "nāna",
+       "tētehi",
+       "tāna",
+       "hai",
+       "mōna",
+       "ētehi",
+       "māna"
+      ]
+     },
+     {
+      "id": "gaps:48",
+      "size": 17,
+      "extent": 0.0612,
+      "used_by": [
+       "mangai"
+      ],
+      "top_words": [
+       "minita",
+       "kanohi",
+       "māngai",
+       "kaikōrero",
+       "kaitohutohu",
+       "takawaenga",
+       "kaitōrangapū",
+       "paraihe",
+       "mema_paremata",
+       "makitānara",
+       "rongokako",
+       "hei_waha_kōrero",
+       "waha_kōrero",
+       "kaiwhakarite",
+       "matiu_rata"
+      ]
+     },
+     {
+      "id": "gaps:51",
+      "size": 17,
+      "extent": 0.0709,
+      "used_by": [
+       "rahi"
+      ],
+      "top_words": [
+       "hua",
+       "tipu",
+       "rahi",
+       "iti",
+       "kau",
+       "taumaha",
+       "paku",
+       "mātotoru",
+       "pakupaku",
+       "korekore",
+       "kapi",
+       "iti_iho",
+       "pahure",
+       "toe",
+       "itiiti"
+      ]
+     },
+     {
+      "id": "gaps:18",
+      "size": 16,
+      "extent": 0.0523,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "pā",
+       "pakanga",
+       "riri",
+       "whawhai",
+       "mau_pū",
+       "puehu",
+       "tutū",
+       "whakatauria",
+       "takatū",
+       "kōkiritia",
+       "rīriri",
+       "nohoia",
+       "kaiwawao",
+       "aratakina",
+       "pakangatia"
+      ]
+     },
+     {
+      "id": "gaps:24",
+      "size": 16,
+      "extent": 0.0407,
+      "used_by": [
+       "hui"
+      ],
+      "top_words": [
+       "hui",
+       "whakanui",
+       "whakanuia",
+       "whakatuwheratanga",
+       "huihuinga",
+       "huinga",
+       "koroneihana",
+       "kirihimete",
+       "hui_whakanui",
+       "haratua",
+       "poukai",
+       "mahuru",
+       "poutūterangi",
+       "whakarewaina",
+       "huritau"
+      ]
+     },
+     {
+      "id": "gaps:35",
+      "size": 16,
+      "extent": 0.0427,
+      "used_by": [
+       "whakapapa"
+      ],
+      "top_words": [
+       "hapū",
+       "uri",
+       "tipuna",
+       "tupuna",
+       "tātai",
+       "kāwai",
+       "uri_whakaheke",
+       "kāwai_rangatira",
+       "ōna_tūpuna",
+       "taumau",
+       "awanuiarangi",
+       "tipuna_taketake",
+       "tātai_whakapapa",
+       "marutūāhu",
+       "ngāti_koura"
+      ]
+     },
+     {
+      "id": "gaps:7",
+      "size": 15,
+      "extent": 0.0427,
+      "used_by": [
+       "hoko-whenua"
+      ],
+      "top_words": [
+       "whenua",
+       "hokona",
+       "pānga",
+       "poraka",
+       "eka",
+       "taitara",
+       "rāhui",
+       "ōrākei",
+       "whenua_rāhui",
+       "toenga",
+       "heketea",
+       "rārangi_īngoa",
+       "rīhitia",
+       "miriona_heketea",
+       "whakatekau"
+      ]
+     },
+     {
+      "id": "gaps:49",
+      "size": 15,
+      "extent": 0.0393,
+      "used_by": [
+       "tauhokohoko"
+      ],
+      "top_words": [
+       "ahu",
+       "hokohoko",
+       "tauhokohoko",
+       "kaumoana",
+       "kuki",
+       "taunaha",
+       "kāpene_kuki",
+       "kaihōpara",
+       "hōpara",
+       "patu_tohorā",
+       "parau",
+       "kaipatu_tohorā",
+       "whakawhitiwhiti",
+       "tūhura",
+       "whaiwhai_tohorā"
+      ]
+     },
+     {
+      "id": "gaps:81",
+      "size": 15,
+      "extent": 0.052,
+      "used_by": [
+       "tuwharetoa"
+      ],
+      "top_words": [
+       "ariki",
+       "heuheu",
+       "kawau",
+       "pare",
+       "tohi",
+       "tomo",
+       "iwikau",
+       "pairi",
+       "whenuanui",
+       "tūhaere",
+       "waitohi",
+       "horonuku",
+       "heuheu_tūkino",
+       "āpihai",
+       "tohia"
+      ]
+     },
+     {
+      "id": "gaps:64",
+      "size": 14,
+      "extent": 0.0397,
+      "used_by": [
+       "tatauranga"
+      ],
+      "top_words": [
+       "tatauranga",
+       "neke_atu",
+       "ōrau",
+       "taupori",
+       "haurua",
+       "paheke",
+       "miriona",
+       "hāwhe",
+       "toharite",
+       "hia_mano",
+       "hia_rau",
+       "ōrau_noa_iho",
+       "kotahi_mano",
+       "hauwhā"
+      ]
+     },
+     {
+      "id": "gaps:20",
+      "size": 13,
+      "extent": 0.0626,
+      "used_by": [
+       "ropu"
+      ],
+      "top_words": [
+       "rōpū",
+       "kotahitanga",
+       "āmotu",
+       "rōpū_wāhine_toko",
+       "whakatūranga",
+       "tamatoa",
+       "hui_ātau",
+       "tōpūtanga",
+       "kaiwhakaū",
+       "rōpū_rangatahi",
+       "aranga_ake",
+       "huataki",
+       "hōia_mōrehu"
+      ]
+     },
+     {
+      "id": "gaps:71",
+      "size": 13,
+      "extent": 0.0448,
+      "used_by": [
+       "ngata"
+      ],
+      "top_words": [
+       "ngata",
+       "āpirana_ngata",
+       "timi_kara",
+       "rangi_hīroa",
+       "pei",
+       "māui_pōmare",
+       "āpirana",
+       "hurinui",
+       "ahorangi",
+       "rotohiko",
+       "tā_āpirana_ngata",
+       "rangihau",
+       "raumoa"
+      ]
+     },
+     {
+      "id": "gaps:58",
+      "size": 12,
+      "extent": 0.0349,
+      "used_by": [
+       "taone"
+      ],
+      "top_words": [
+       "ākarana",
+       "ingarangi",
+       "pōneke",
+       "hōhipera",
+       "rānana",
+       "poihākena",
+       "teihana",
+       "ōtautahi",
+       "wīwī",
+       "ōtepoti",
+       "poutāpeta",
+       "katinga"
+      ]
+     },
+     {
+      "id": "gaps:73",
+      "size": 12,
+      "extent": 0.0416,
+      "used_by": [
+       "whanga"
+      ],
+      "top_words": [
+       "tauranga",
+       "hokianga",
+       "pēwhairangi",
+       "tāmaki",
+       "whakatāne",
+       "maketū",
+       "kaipara",
+       "whāngārei",
+       "tokomaru",
+       "manukau",
+       "ūnga",
+       "ūawa"
+      ]
+     },
+     {
+      "id": "gaps:80",
+      "size": 12,
+      "extent": 0.039,
+      "used_by": [
+       "tohu"
+      ],
+      "top_words": [
+       "toa",
+       "whakawhiwhia",
+       "ūhia",
+       "kapu",
+       "mētara",
+       "hōnore",
+       "toanga",
+       "tiwhikete",
+       "hiriwa",
+       "hīra",
+       "kāti_koa",
+       "tohu_whakahōnore"
+      ]
+     },
+     {
+      "id": "gaps:46",
+      "size": 5,
+      "extent": 0.0208,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "rere",
+       "whati",
+       "pūhia",
+       "oma",
+       "makere"
+      ]
+     },
+     {
+      "id": "gaps:155",
+      "size": 5,
+      "extent": 0.0242,
+      "used_by": [
+       "pakanga"
+      ],
+      "top_words": [
+       "pakaru",
+       "whana",
+       "eke_hōiho",
+       "tauā",
+       "rāwaho"
+      ]
+     },
+     {
+      "id": "gaps:6",
+      "size": 210,
+      "extent": 0.2833,
+      "used_by": [],
+      "top_words": [
+       "kia",
+       "tangata",
+       "whai",
+       "tino",
+       "mau",
+       "ao",
+       "whakaaro",
+       "kī",
+       "tono",
+       "tuku",
+       "āwhina",
+       "whakaae",
+       "hiahia",
+       "tautoko",
+       "mōhio"
+      ]
+     },
+     {
+      "id": "gaps:23",
+      "size": 167,
+      "extent": 0.265,
+      "used_by": [],
+      "top_words": [
+       "rohe",
+       "takiwā",
+       "tonga",
+       "whanganui",
+       "rotorua",
+       "wairarapa",
+       "raki",
+       "whare_karakia",
+       "matauamāui",
+       "heretaunga",
+       "rāwhiti",
+       "taupō",
+       "wairoa",
+       "kāwhia",
+       "hauraki"
+      ]
+     },
+     {
+      "id": "gaps:22",
+      "size": 65,
+      "extent": 0.183,
+      "used_by": [],
+      "top_words": [
+       "kai",
+       "ngahere",
+       "māra",
+       "hī_ika",
+       "one",
+       "oneone",
+       "mātaitai",
+       "inu",
+       "hauhake",
+       "kirikiri",
+       "repo",
+       "tātahi",
+       "takere",
+       "kōwhai",
+       "kaimoana"
+      ]
+     },
+     {
+      "id": "gaps:31",
+      "size": 42,
+      "extent": 0.1333,
+      "used_by": [],
+      "top_words": [
+       "rākau",
+       "taonga",
+       "kōhatu",
+       "kākahu",
+       "pounamu",
+       "tinana",
+       "ringa",
+       "harakeke",
+       "puku",
+       "kete",
+       "waha",
+       "huruhuru",
+       "waewae",
+       "toki",
+       "mata"
+      ]
+     },
+     {
+      "id": "gaps:139",
+      "size": 26,
+      "extent": 0.0789,
+      "used_by": [],
+      "top_words": [
+       "hōhepa",
+       "tana_taina",
+       "rīria",
+       "mātene",
+       "ngāti_mahuta",
+       "uamairangi",
+       "rangiotū",
+       "aitū",
+       "tama_mātāmua",
+       "rāhera",
+       "taipari",
+       "hineitūrama",
+       "mākere",
+       "kakapi",
+       "wharetutu"
+      ]
+     },
+     {
+      "id": "gaps:131",
+      "size": 20,
+      "extent": 0.0736,
+      "used_by": [],
+      "top_words": [
+       "iriiri",
+       "iriiria",
+       "iriirihia",
+       "ua_haumēne",
+       "ngātai",
+       "herewini",
+       "tohu_kākahi",
+       "kooti_arikirangi",
+       "hāpimana",
+       "papakura",
+       "tūroa",
+       "houkāmau",
+       "minarapa",
+       "taratoa",
+       "whitiorongomai"
+      ]
+     },
+     {
+      "id": "gaps:91",
+      "size": 19,
+      "extent": 0.0596,
+      "used_by": [],
+      "top_words": [
+       "eruera",
+       "rēweti",
+       "rōpiha",
+       "meihana",
+       "ruka",
+       "tāpihana",
+       "erueti",
+       "mākereti",
+       "wētere",
+       "kerēhi",
+       "wī_repa",
+       "pārete",
+       "waitoa",
+       "meha",
+       "tumutara"
+      ]
+     },
+     {
+      "id": "gaps:121",
+      "size": 16,
+      "extent": 0.0475,
+      "used_by": [],
+      "top_words": [
+       "kaingārahu",
+       "kairūri",
+       "rāpata",
+       "meiha",
+       "kānara",
+       "mōkena",
+       "kaihokohoko",
+       "rāpata_wahawaha",
+       "rūtene",
+       "pīhama",
+       "rūtene_kānara",
+       "aowera",
+       "taupua",
+       "tūranganuiarua",
+       "reiwhati"
+      ]
+     },
+     {
+      "id": "gaps:133",
+      "size": 14,
+      "extent": 0.0563,
+      "used_by": [],
+      "top_words": [
+       "keepa",
+       "mamaku",
+       "mete_kīngi",
+       "taurua",
+       "rangihiwinui",
+       "nuka",
+       "ānaua",
+       "hanataua",
+       "matakātea",
+       "pīhopa_herewini",
+       "hīpango",
+       "rongonga",
+       "ōraukawa",
+       "mahuki"
+      ]
+     },
+     {
+      "id": "gaps:30",
+      "size": 13,
+      "extent": 0.043,
+      "used_by": [],
+      "top_words": [
+       "matua",
+       "tuarua",
+       "tuatoru",
+       "whakakapi",
+       "tuawhā",
+       "whakawahia",
+       "tuarima",
+       "ātairangikaahu",
+       "piki_tūranga",
+       "arikinui",
+       "whakawahinga",
+       "tuawhitu",
+       "kīngi_korokī"
+      ]
+     },
+     {
+      "id": "gaps:142",
+      "size": 13,
+      "extent": 0.057,
+      "used_by": [],
+      "top_words": [
+       "pia",
+       "wheke",
+       "kuru",
+       "korokoro",
+       "pōtaka",
+       "maro",
+       "houmaitawhiti",
+       "kākahi",
+       "karu",
+       "tapuae",
+       "piu",
+       "whio",
+       "ate"
+      ]
+     },
+     {
+      "id": "gaps:62",
+      "size": 12,
+      "extent": 0.0514,
+      "used_by": [],
+      "top_words": [
+       "uru",
+       "ara",
+       "huarahi",
+       "whakawhiti",
+       "pokapū",
+       "kuhu",
+       "hīkoi",
+       "ihu",
+       "kati",
+       "turakina",
+       "katia",
+       "mangatāwhiri"
+      ]
+     },
+     {
+      "id": "gaps:161",
+      "size": 12,
+      "extent": 0.0352,
+      "used_by": [],
+      "top_words": [
+       "ruatepupuke",
+       "hāre_hongi",
+       "hineahuone",
+       "maire",
+       "moko_kauae",
+       "hineteiwaiwa",
+       "topeora",
+       "porou",
+       "mataora",
+       "puna_wai",
+       "tāhū",
+       "hīanga"
+      ]
+     },
+     {
+      "id": "gaps:8",
+      "size": 11,
+      "extent": 0.039,
+      "used_by": [],
+      "top_words": [
+       "kei",
+       "roto",
+       "takoto",
+       "rārangi",
+       "ūpoko",
+       "taha_mauī",
+       "taha_matau",
+       "raro_iho",
+       "kahurangi",
+       "mauī",
+       "upoko"
+      ]
+     },
+     {
+      "id": "gaps:59",
+      "size": 11,
+      "extent": 0.0375,
+      "used_by": [],
+      "top_words": [
+       "wāhanga",
+       "whare_wānanga",
+       "whare_taonga",
+       "wānanga",
+       "taiwhanga",
+       "whakakitenga",
+       "pūtahi",
+       "papa_tongarewa",
+       "whare_pupuri_taonga",
+       "taiwhanga_toi",
+       "tāmaki_paenga_hira"
+      ]
+     },
+     {
+      "id": "gaps:63",
+      "size": 11,
+      "extent": 0.0457,
+      "used_by": [],
+      "top_words": [
+       "patu",
+       "whiu",
+       "huna",
+       "kōhuru",
+       "nanakia",
+       "taurekareka",
+       "kariri",
+       "whakamate",
+       "haurangi",
+       "paura",
+       "tūtūā"
+      ]
+     },
+     {
+      "id": "gaps:90",
+      "size": 11,
+      "extent": 0.0334,
+      "used_by": [],
+      "top_words": [
+       "maori",
+       "to",
+       "of",
+       "the",
+       "and",
+       "whakapuakanga",
+       "are",
+       "in",
+       "were",
+       "make",
+       "we"
+      ]
+     },
+     {
+      "id": "gaps:45",
+      "size": 10,
+      "extent": 0.0485,
+      "used_by": [],
+      "top_words": [
+       "kīia",
+       "mōhiotia",
+       "nga",
+       "huaina",
+       "mo",
+       "hurihia",
+       "no",
+       "ratou",
+       "kīa",
+       "tenei"
+      ]
+     },
+     {
+      "id": "gaps:101",
+      "size": 10,
+      "extent": 0.0359,
+      "used_by": [],
+      "top_words": [
+       "wiki",
+       "whakatā",
+       "hāora",
+       "iti_noa",
+       "ruarua",
+       "paku_noa",
+       "ruarua_noa",
+       "haora",
+       "meneti",
+       "hia_kē"
+      ]
+     },
+     {
+      "id": "gaps:117",
+      "size": 10,
+      "extent": 0.0438,
+      "used_by": [],
+      "top_words": [
+       "toto",
+       "patupaiarehe",
+       "hao",
+       "rēhia",
+       "werohia",
+       "whakamataku",
+       "hā",
+       "maringi",
+       "huarere",
+       "aitanga"
+      ]
+     },
+     {
+      "id": "gaps:123",
+      "size": 10,
+      "extent": 0.062,
+      "used_by": [],
+      "top_words": [
+       "mira",
+       "rerewē",
+       "kauri",
+       "rori",
+       "papa_rākau",
+       "paina",
+       "whakatipu_kai",
+       "miraka",
+       "taiepa",
+       "ahuone"
+      ]
+     },
+     {
+      "id": "gaps:14",
+      "size": 9,
+      "extent": 0.0371,
+      "used_by": [],
+      "top_words": [
+       "whānau",
+       "ōna_mātua",
+       "mārena",
+       "whānautanga",
+       "hira",
+       "mārenatanga",
+       "whakatipua",
+       "hāriata",
+       "kiti"
+      ]
+     },
+     {
+      "id": "gaps:34",
+      "size": 9,
+      "extent": 0.0257,
+      "used_by": [],
+      "top_words": [
+       "ingoa",
+       "māui",
+       "taniwha",
+       "kupe",
+       "tipua",
+       "tapa",
+       "tia",
+       "rākaihautū",
+       "hī_ake"
+      ]
+     },
+     {
+      "id": "gaps:41",
+      "size": 9,
+      "extent": 0.0199,
+      "used_by": [],
+      "top_words": [
+       "whakaatu",
+       "whakaahua",
+       "tānga",
+       "pikitia",
+       "tēnei_whakaahua",
+       "anei",
+       "whakaaturia",
+       "tāngia",
+       "whakaatuhia"
+      ]
+     },
+     {
+      "id": "gaps:85",
+      "size": 9,
+      "extent": 0.0402,
+      "used_by": [],
+      "top_words": [
+       "wai",
+       "ika",
+       "hopu",
+       "nanao",
+       "hī",
+       "ruku",
+       "whakatere",
+       "whakatere_waka",
+       "urungi"
+      ]
+     },
+     {
+      "id": "gaps:100",
+      "size": 9,
+      "extent": 0.0334,
+      "used_by": [],
+      "top_words": [
+       "koha",
+       "takoha",
+       "whakamaharatanga",
+       "whakamaumaharatanga",
+       "whakamahara",
+       "whakamaumahara",
+       "whakahōnore",
+       "maumaharatanga",
+       "maharatanga"
+      ]
+     },
+     {
+      "id": "gaps:115",
+      "size": 9,
+      "extent": 0.0333,
+      "used_by": [],
+      "top_words": [
+       "maihi",
+       "waaka",
+       "hikawera",
+       "wēpiha",
+       "mīria",
+       "raharuhi_rukupō",
+       "tāwai",
+       "perohuka",
+       "eruini"
+      ]
+     },
+     {
+      "id": "gaps:132",
+      "size": 9,
+      "extent": 0.0497,
+      "used_by": [],
+      "top_words": [
+       "whakamahia",
+       "mahia",
+       "kohia",
+       "rō",
+       "rūma",
+       "wharekai",
+       "tāpirihia",
+       "tāpaea",
+       "kāuta"
+      ]
+     },
+     {
+      "id": "gaps:32",
+      "size": 8,
+      "extent": 0.0215,
+      "used_by": [],
+      "top_words": [
+       "tēnā",
+       "tō",
+       "tua_atu",
+       "ō",
+       "hea",
+       "tāpiri",
+       "kō",
+       "tāpae"
+      ]
+     },
+     {
+      "id": "gaps:60",
+      "size": 8,
+      "extent": 0.0242,
+      "used_by": [],
+      "top_words": [
+       "puhi",
+       "whanaunga",
+       "ngāpuhi",
+       "ngāti_whātua",
+       "ōna_whanaunga",
+       "roroa",
+       "huānga",
+       "ngare"
+      ]
+     },
+     {
+      "id": "gaps:84",
+      "size": 8,
+      "extent": 0.0435,
+      "used_by": [],
+      "top_words": [
+       "ngāti_tūwharetoa",
+       "tūhourangi",
+       "tūwharetoa",
+       "ngāti_whakaue",
+       "kere",
+       "ngāti_pikiao",
+       "ngāti_tarāwhai",
+       "ngati"
+      ]
+     },
+     {
+      "id": "gaps:86",
+      "size": 8,
+      "extent": 0.0284,
+      "used_by": [],
+      "top_words": [
+       "kāpene",
+       "tiuka",
+       "roera",
+       "wēra",
+       "ngārimu",
+       "poata",
+       "piriniha",
+       "pirinihi"
+      ]
+     },
+     {
+      "id": "gaps:94",
+      "size": 8,
+      "extent": 0.0314,
+      "used_by": [],
+      "top_words": [
+       "kainga",
+       "tahuna",
+       "tūkinotia",
+       "tapahia",
+       "hangaa",
+       "auahatia",
+       "patupatua",
+       "hīkina"
+      ]
+     },
+     {
+      "id": "gaps:128",
+      "size": 8,
+      "extent": 0.0326,
+      "used_by": [],
+      "top_words": [
+       "tōia",
+       "toremi",
+       "tapaa",
+       "whitinga",
+       "whakarerea",
+       "kāhakina",
+       "hoea",
+       "aurere"
+      ]
+     },
+     {
+      "id": "gaps:165",
+      "size": 8,
+      "extent": 0.0413,
+      "used_by": [],
+      "top_words": [
+       "anōtia",
+       "huraina",
+       "kitea_nuitia",
+       "kaupeka",
+       "whakangaro",
+       "tūhuratia",
+       "korikori",
+       "mimiti"
+      ]
+     },
+     {
+      "id": "gaps:4",
+      "size": 7,
+      "extent": 0.0232,
+      "used_by": [],
+      "top_words": [
+       "māori",
+       "ōkawa",
+       "kōwhiri",
+       "pāpāho",
+       "uepū",
+       "rangapū",
+       "puni_kōkiri"
+      ]
+     },
+     {
+      "id": "gaps:17",
+      "size": 7,
+      "extent": 0.0258,
+      "used_by": [],
+      "top_words": [
+       "waka",
+       "hawaiki",
+       "tīpuna",
+       "tohorā",
+       "tūpuna",
+       "hoe",
+       "kauhoe"
+      ]
+     },
+     {
+      "id": "gaps:27",
+      "size": 7,
+      "extent": 0.0261,
+      "used_by": [],
+      "top_words": [
+       "rātou",
+       "rātau",
+       "ō_rātou",
+       "tō_rātou",
+       "ō_rātau",
+       "tō_rātau",
+       "wētahi"
+      ]
+     },
+     {
+      "id": "gaps:43",
+      "size": 7,
+      "extent": 0.0362,
+      "used_by": [],
+      "top_words": [
+       "hou",
+       "hōu",
+       "waihanga",
+       "hoahoa",
+       "hanganga",
+       "tūāpapa",
+       "temepara"
+      ]
+     },
+     {
+      "id": "gaps:44",
+      "size": 7,
+      "extent": 0.0371,
+      "used_by": [],
+      "top_words": [
+       "tahi",
+       "hoa",
+       "piri",
+       "ngātahi",
+       "ōna_hoa",
+       "auau_tonu",
+       "hāmi"
+      ]
+     },
+     {
+      "id": "gaps:66",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kaipuke",
+       "pahi",
+       "poti",
+       "tima",
+       "tereina",
+       "manuao",
+       "kāta"
+      ]
+     },
+     {
+      "id": "gaps:68",
+      "size": 7,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "tapaina",
+       "karangatia",
+       "karangahia",
+       "huihui",
+       "whakatapua",
+       "poua",
+       "whakaingoatia"
+      ]
+     },
+     {
+      "id": "gaps:70",
+      "size": 7,
+      "extent": 0.0313,
+      "used_by": [],
+      "top_words": [
+       "kite",
+       "whakapae",
+       "hē",
+       "kitenga",
+       "hara",
+       "pōhēhē",
+       "hapa"
+      ]
+     },
+     {
+      "id": "gaps:75",
+      "size": 7,
+      "extent": 0.029,
+      "used_by": [],
+      "top_words": [
+       "kuini",
+       "kuini_wikitōria",
+       "kāwana_tianara",
+       "kīngi_tāwhiao",
+       "rōre",
+       "kīngi_hōri",
+       "tā_hōri_kerei"
+      ]
+     },
+     {
+      "id": "gaps:76",
+      "size": 7,
+      "extent": 0.0379,
+      "used_by": [],
+      "top_words": [
+       "oranga",
+       "whakaora",
+       "painga",
+       "rapu",
+       "kimi",
+       "rongoā",
+       "whakakaha"
+      ]
+     },
+     {
+      "id": "gaps:78",
+      "size": 7,
+      "extent": 0.0277,
+      "used_by": [],
+      "top_words": [
+       "na",
+       "mākarini",
+       "tāmihana",
+       "wī_tako",
+       "taonui",
+       "tōpia",
+       "tipa"
+      ]
+     },
+     {
+      "id": "gaps:92",
+      "size": 7,
+      "extent": 0.0326,
+      "used_by": [],
+      "top_words": [
+       "kōiwi",
+       "kahu",
+       "matau",
+       "kauae",
+       "piko",
+       "puare",
+       "titi"
+      ]
+     },
+     {
+      "id": "gaps:95",
+      "size": 7,
+      "extent": 0.0275,
+      "used_by": [],
+      "top_words": [
+       "kaiwhakawā",
+       "rōia",
+       "kaiwhakamārama_reo",
+       "kaiwhakamāori",
+       "hei_āteha",
+       "āteha",
+       "kaiwhakawā_takiwā"
+      ]
+     },
+     {
+      "id": "gaps:103",
+      "size": 7,
+      "extent": 0.0245,
+      "used_by": [],
+      "top_words": [
+       "ātaahua",
+       "poto",
+       "koi",
+       "autaia",
+       "tāroaroa",
+       "purotu",
+       "mohoao"
+      ]
+     },
+     {
+      "id": "gaps:106",
+      "size": 7,
+      "extent": 0.0216,
+      "used_by": [],
+      "top_words": [
+       "hōne_heke",
+       "hīroki",
+       "hōne_tōia",
+       "pene_taka",
+       "pou_haki",
+       "pou_kara",
+       "rangiuia"
+      ]
+     },
+     {
+      "id": "gaps:116",
+      "size": 7,
+      "extent": 0.0355,
+      "used_by": [],
+      "top_words": [
+       "tūmatanui",
+       "pūnaha",
+       "ratonga",
+       "kaitiakitanga",
+       "manatū",
+       "whakarato",
+       "rāngai"
+      ]
+     },
+     {
+      "id": "gaps:126",
+      "size": 7,
+      "extent": 0.0194,
+      "used_by": [],
+      "top_words": [
+       "hononga",
+       "whanaungatanga",
+       "orokohanga",
+       "takenga_mai",
+       "takenga",
+       "ao_tūroa",
+       "ira_tangata"
+      ]
+     },
+     {
+      "id": "gaps:135",
+      "size": 7,
+      "extent": 0.0459,
+      "used_by": [],
+      "top_words": [
+       "tiki",
+       "mōkai",
+       "whakairi",
+       "kanga",
+       "hunaia",
+       "tutunui",
+       "whakahemohemo"
+      ]
+     },
+     {
+      "id": "gaps:136",
+      "size": 7,
+      "extent": 0.0338,
+      "used_by": [],
+      "top_words": [
+       "māhanga",
+       "pani",
+       "hīria",
+       "ira",
+       "tāua",
+       "rarohenga",
+       "pāpara"
+      ]
+     },
+     {
+      "id": "gaps:138",
+      "size": 7,
+      "extent": 0.0387,
+      "used_by": [],
+      "top_words": [
+       "tere",
+       "tauhou",
+       "mōrearea",
+       "whāwhā",
+       "waia",
+       "haumaru",
+       "hurihuri"
+      ]
+     },
+     {
+      "id": "gaps:150",
+      "size": 7,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "pane",
+       "manahi",
+       "poananga",
+       "tāhiwi",
+       "paewai",
+       "mōnita",
+       "pirimi"
+      ]
+     },
+     {
+      "id": "gaps:15",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "mana",
+       "motuhake",
+       "mana_motuhake",
+       "rangatiratanga",
+       "tino_rangatiratanga",
+       "whakakotahitanga"
+      ]
+     },
+     {
+      "id": "gaps:26",
+      "size": 6,
+      "extent": 0.0282,
+      "used_by": [],
+      "top_words": [
+       "ia",
+       "ēngari",
+       "kāti",
+       "heoti",
+       "waimarie",
+       "piipi"
+      ]
+     },
+     {
+      "id": "gaps:29",
+      "size": 6,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "marae",
+       "ngāruawāhia",
+       "tūrangawaewae",
+       "taihoa",
+       "pūkawa",
+       "waahi"
+      ]
+     },
+     {
+      "id": "gaps:47",
+      "size": 6,
+      "extent": 0.0276,
+      "used_by": [],
+      "top_words": [
+       "kāwanatanga",
+       "karauna",
+       "hokonga",
+       "rironga",
+       "whakaaetanga_āpukapuka",
+       "tāke_kurī"
+      ]
+     },
+     {
+      "id": "gaps:53",
+      "size": 6,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "tai_rāwhiti",
+       "tai_tokerau",
+       "tai_hauāuru",
+       "tūranganuiakiwa",
+       "waiapu",
+       "tai_tonga"
+      ]
+     },
+     {
+      "id": "gaps:55",
+      "size": 6,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "whanganuiatara",
+       "tāmakimakaurau",
+       "kirikiriroa",
+       "porirua",
+       "piriti",
+       "awamutu"
+      ]
+     },
+     {
+      "id": "gaps:56",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "tiaki",
+       "kaitiaki",
+       "whakaū",
+       "whakapūmau",
+       "tautiaki",
+       "whakawhiwhi"
+      ]
+     },
+     {
+      "id": "gaps:67",
+      "size": 6,
+      "extent": 0.0248,
+      "used_by": [],
+      "top_words": [
+       "kamupene",
+       "niu_tīreni",
+       "peretānia",
+       "emepaea",
+       "niu",
+       "niu_tireni"
+      ]
+     },
+     {
+      "id": "gaps:74",
+      "size": 6,
+      "extent": 0.0378,
+      "used_by": [],
+      "top_words": [
+       "kīngitanga",
+       "kaiārahi",
+       "kaihautū",
+       "puea",
+       "kaitautoko",
+       "piupiu"
+      ]
+     },
+     {
+      "id": "gaps:77",
+      "size": 6,
+      "extent": 0.0242,
+      "used_by": [],
+      "top_words": [
+       "motu",
+       "puta_noa",
+       "huri_noa",
+       "haerea",
+       "whakahaerehia",
+       "muia"
+      ]
+     },
+     {
+      "id": "gaps:87",
+      "size": 6,
+      "extent": 0.0251,
+      "used_by": [],
+      "top_words": [
+       "mīhana",
+       "katorika",
+       "rōpū_hāhi_mihinare",
+       "wēteriana",
+       "paihia",
+       "nēra"
+      ]
+     },
+     {
+      "id": "gaps:88",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "whaikōrero",
+       "whakarongo",
+       "kauwhau",
+       "kauhau",
+       "poroporoaki",
+       "minenga"
+      ]
+     },
+     {
+      "id": "gaps:89",
+      "size": 6,
+      "extent": 0.0174,
+      "used_by": [],
+      "top_words": [
+       "pirimia",
+       "hētana",
+       "kaiwhakawā_matua",
+       "paranihi",
+       "pita_pereiha",
+       "hōrana"
+      ]
+     },
+     {
+      "id": "gaps:97",
+      "size": 6,
+      "extent": 0.0187,
+      "used_by": [],
+      "top_words": [
+       "haria",
+       "tangihia",
+       "ono_marama",
+       "hahua",
+       "pahemo",
+       "hemonga"
+      ]
+     },
+     {
+      "id": "gaps:105",
+      "size": 6,
+      "extent": 0.0201,
+      "used_by": [],
+      "top_words": [
+       "taiaroa",
+       "tūhawaiki",
+       "karetai",
+       "pātuki",
+       "tenetahi",
+       "whakataupuka"
+      ]
+     },
+     {
+      "id": "gaps:112",
+      "size": 6,
+      "extent": 0.0137,
+      "used_by": [],
+      "top_words": [
+       "whakamātautau",
+       "ātau",
+       "karahipi",
+       "kaute",
+       "whiwhinga",
+       "tohu_paetahi"
+      ]
+     },
+     {
+      "id": "gaps:114",
+      "size": 6,
+      "extent": 0.0227,
+      "used_by": [],
+      "top_words": [
+       "mahinga",
+       "para",
+       "kohi",
+       "kohikohi",
+       "whakataka",
+       "whakakao"
+      ]
+     },
+     {
+      "id": "gaps:119",
+      "size": 6,
+      "extent": 0.0259,
+      "used_by": [],
+      "top_words": [
+       "tākuta",
+       "nēhi",
+       "kaiāwhina",
+       "pāriha",
+       "kātipa",
+       "āpiha_toko"
+      ]
+     },
+     {
+      "id": "gaps:129",
+      "size": 6,
+      "extent": 0.0246,
+      "used_by": [],
+      "top_words": [
+       "moe",
+       "pōtiki",
+       "taurima",
+       "peti",
+       "tamariki_tokorima",
+       "tamariki_tokowhā"
+      ]
+     },
+     {
+      "id": "gaps:130",
+      "size": 6,
+      "extent": 0.0297,
+      "used_by": [],
+      "top_words": [
+       "mīhini",
+       "pēke",
+       "waea",
+       "kāri",
+       "petipeti",
+       "karaihe"
+      ]
+     },
+     {
+      "id": "gaps:153",
+      "size": 6,
+      "extent": 0.0259,
+      "used_by": [],
+      "top_words": [
+       "whakatangi",
+       "pūtōrino",
+       "kōauau",
+       "kata",
+       "whāngaia",
+       "whāngaihia"
+      ]
+     },
+     {
+      "id": "gaps:21",
+      "size": 5,
+      "extent": 0.0323,
+      "used_by": [],
+      "top_words": [
+       "reo",
+       "whakaputa",
+       "ao_hou",
+       "ingarihi",
+       "reo_ingarihi"
+      ]
+     },
+     {
+      "id": "gaps:54",
+      "size": 5,
+      "extent": 0.0164,
+      "used_by": [],
+      "top_words": [
+       "tūturu",
+       "āiwi",
+       "taketake",
+       "tirohanga",
+       "hītori"
+      ]
+     },
+     {
+      "id": "gaps:57",
+      "size": 5,
+      "extent": 0.0153,
+      "used_by": [],
+      "top_words": [
+       "pāremata",
+       "whare_pāremata",
+       "kaunihera_ture",
+       "whare_paremata",
+       "kaunihera_whiriwhiri"
+      ]
+     },
+     {
+      "id": "gaps:65",
+      "size": 5,
+      "extent": 0.0122,
+      "used_by": [],
+      "top_words": [
+       "pō",
+       "ata",
+       "ahiahi",
+       "awatea",
+       "rātapu"
+      ]
+     },
+     {
+      "id": "gaps:69",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "whakamahi",
+       "rauemi",
+       "whakamahinga",
+       "takahi_manatārua",
+       "kōnae_nei"
+      ]
+     },
+     {
+      "id": "gaps:82",
+      "size": 5,
+      "extent": 0.0221,
+      "used_by": [],
+      "top_words": [
+       "manuhiri",
+       "tangihanga",
+       "pōwhiri",
+       "hākari",
+       "pōhiri"
+      ]
+     },
+     {
+      "id": "gaps:98",
+      "size": 5,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "ua",
+       "papahurihia",
+       "atua_wera",
+       "nākahi",
+       "rukupō"
+      ]
+     },
+     {
+      "id": "gaps:108",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "tuku_iho",
+       "paihere",
+       "puri",
+       "taonga_tuku_iho",
+       "herenga"
+      ]
+     },
+     {
+      "id": "gaps:120",
+      "size": 5,
+      "extent": 0.0128,
+      "used_by": [],
+      "top_words": [
+       "kereopa",
+       "wākana",
+       "haerehuka",
+       "wākana_völkner",
+       "mautaranui"
+      ]
+     },
+     {
+      "id": "gaps:124",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "tarawera",
+       "rū",
+       "tarata",
+       "rotomahana",
+       "hūnga"
+      ]
+     },
+     {
+      "id": "gaps:146",
+      "size": 5,
+      "extent": 0.0159,
+      "used_by": [],
+      "top_words": [
+       "pīhopatanga",
+       "kaikauhau",
+       "minitatanga",
+       "hīnota",
+       "waihangatanga"
+      ]
+     },
+     {
+      "id": "gaps:157",
+      "size": 5,
+      "extent": 0.0194,
+      "used_by": [],
+      "top_words": [
+       "kawenata",
+       "wairua_tapu",
+       "āpotoro",
+       "ihowā",
+       "tekaumārua"
+      ]
+     },
+     {
+      "id": "gaps:158",
+      "size": 5,
+      "extent": 0.0392,
+      "used_by": [],
+      "top_words": [
+       "whakangao",
+       "whakanohonoho",
+       "tūmataiti",
+       "uauatanga",
+       "kaupapa_ahuwhenua"
+      ]
+     },
+     {
+      "id": "gaps:166",
+      "size": 5,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "toi_whakaari",
+       "waihīrere",
+       "home",
+       "ōpera",
+       "koaea"
+      ]
+     },
+     {
+      "id": "gaps:167",
+      "size": 5,
+      "extent": 0.0249,
+      "used_by": [],
+      "top_words": [
+       "moemoeā",
+       "tamarikitanga",
+       "pakeketanga",
+       "kaumātuatanga",
+       "roanga_ake"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gaps-fine",
+    "description": "`gaps-fine`: DBSCAN (eps 1.5, min_samples 4) run separately inside each cluster of pass `gaps`",
+    "clusters_total": 231,
+    "clusters": [
+     {
+      "id": "gaps-fine:6.0",
+      "size": 21,
+      "extent": 0.0541,
+      "used_by": [
+       "ahuatanga"
+      ],
+      "top_words": [
+       "tangata",
+       "mōhio",
+       "mārama",
+       "titiro",
+       "hāngai",
+       "hinengaro",
+       "tiro",
+       "māia",
+       "mātau",
+       "matatau",
+       "whakahoahoa",
+       "pukumahi",
+       "kakama",
+       "manawanui",
+       "hihiri"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.9",
+      "size": 19,
+      "extent": 0.0532,
+      "used_by": [
+       "taone-iti"
+      ],
+      "top_words": [
+       "wairoa",
+       "kūiti",
+       "nūhaka",
+       "whakaoriori",
+       "taumarunui",
+       "tūranganui",
+       "matatā",
+       "mōhaka",
+       "ōtorohanga",
+       "taumārere",
+       "whangaokeno",
+       "waitomo",
+       "mōtatau",
+       "okataina",
+       "pirinoa"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.8",
+      "size": 16,
+      "extent": 0.0516,
+      "used_by": [
+       "urewera"
+      ],
+      "top_words": [
+       "hauraki",
+       "moanaatoitehuatahi",
+       "taha_rāwhiti",
+       "rūātoki",
+       "ruatāhuna",
+       "moehau",
+       "riu",
+       "waikaremoana",
+       "rēinga",
+       "whārua",
+       "waimana",
+       "whangaparāoa",
+       "ōhiwa",
+       "paeroa",
+       "ahuahu"
+      ]
+     },
+     {
+      "id": "gaps-fine:22.1",
+      "size": 9,
+      "extent": 0.0211,
+      "used_by": [
+       "tunu-kai"
+      ],
+      "top_words": [
+       "kai",
+       "inu",
+       "hāngī",
+       "horoi",
+       "tunu_kai",
+       "auahi",
+       "paipa",
+       "kikī",
+       "kaukau"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.2",
+      "size": 7,
+      "extent": 0.0223,
+      "used_by": [
+       "whakaaro"
+      ],
+      "top_words": [
+       "whakaaro",
+       "hiahia",
+       "aro",
+       "ngana",
+       "tūmanako",
+       "wawata",
+       "pīrangi"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.4",
+      "size": 7,
+      "extent": 0.0245,
+      "used_by": [
+       "tono"
+      ],
+      "top_words": [
+       "tono",
+       "whakaae",
+       "whakahau",
+       "inoi",
+       "oati",
+       "whakatūpato",
+       "whakapā_atu"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.7",
+      "size": 7,
+      "extent": 0.0287,
+      "used_by": [
+       "mohiotanga"
+      ],
+      "top_words": [
+       "ao",
+       "pūkenga",
+       "māramatanga",
+       "pūmanawa",
+       "mōhiotanga",
+       "reanga",
+       "koiora"
+      ]
+     },
+     {
+      "id": "gaps-fine:22.4",
+      "size": 7,
+      "extent": 0.0257,
+      "used_by": [
+       "hanga-waka"
+      ],
+      "top_words": [
+       "takere",
+       "poro_rākau",
+       "mōkihi",
+       "papatahi",
+       "ama",
+       "reti",
+       "tētē"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.3",
+      "size": 6,
+      "extent": 0.0257,
+      "used_by": [
+       "patai"
+      ],
+      "top_words": [
+       "kī",
+       "whakautu",
+       "pātai",
+       "whakautua",
+       "pērātia",
+       "uia"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.13",
+      "size": 6,
+      "extent": 0.0203,
+      "used_by": [
+       "parekareka"
+      ],
+      "top_words": [
+       "whakamīharo",
+       "pārekareka",
+       "kaingākau",
+       "rawe",
+       "ngākaunui",
+       "tino_rawe"
+      ]
+     },
+     {
+      "id": "gaps-fine:31.0",
+      "size": 5,
+      "extent": 0.0163,
+      "used_by": [
+       "rakau-kohatu"
+      ],
+      "top_words": [
+       "rākau",
+       "kōhatu",
+       "pounamu",
+       "toki",
+       "whao"
+      ]
+     },
+     {
+      "id": "gaps-fine:31.1",
+      "size": 5,
+      "extent": 0.0179,
+      "used_by": [
+       "kakahu-taonga"
+      ],
+      "top_words": [
+       "taonga",
+       "kākahu",
+       "whāriki",
+       "kaka",
+       "pūeru"
+      ]
+     },
+     {
+      "id": "gaps-fine:1.0",
+      "size": 33,
+      "extent": 0.0786,
+      "used_by": [],
+      "top_words": [
+       "wiremu",
+       "hēnare",
+       "hoani",
+       "hōne",
+       "pāora",
+       "hēmi",
+       "hōri",
+       "wī",
+       "mohi",
+       "parata",
+       "tāmati",
+       "paratene",
+       "pita",
+       "taare",
+       "pānapa"
+      ]
+     },
+     {
+      "id": "gaps-fine:3.1",
+      "size": 19,
+      "extent": 0.0491,
+      "used_by": [],
+      "top_words": [
+       "tae",
+       "tekau",
+       "rau",
+       "tōmua",
+       "taka",
+       "tīmatanga",
+       "mutunga",
+       "whakamutunga",
+       "rautau",
+       "tae_noa",
+       "taka_rawa",
+       "paunga",
+       "tōmuri",
+       "huringa",
+       "tatū_rawa"
+      ]
+     },
+     {
+      "id": "gaps-fine:83.0",
+      "size": 16,
+      "extent": 0.0446,
+      "used_by": [],
+      "top_words": [
+       "au",
+       "koe",
+       "taku",
+       "mātou",
+       "kaua",
+       "ahau",
+       "koutou",
+       "tātou",
+       "tōku",
+       "haramai",
+       "ra",
+       "ē",
+       "ano",
+       "ma",
+       "mokemoke"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.2",
+      "size": 14,
+      "extent": 0.0448,
+      "used_by": [],
+      "top_words": [
+       "whanganui",
+       "taha_tonga",
+       "pātea",
+       "manawatū",
+       "rangitīkei",
+       "taha_raki",
+       "mōkau",
+       "horowhenua",
+       "ngāmotu",
+       "waitōtara",
+       "taha_whakarunga",
+       "taha_whakararo",
+       "ngaruroro",
+       "waitākere"
+      ]
+     },
+     {
+      "id": "gaps-fine:102.0",
+      "size": 13,
+      "extent": 0.0315,
+      "used_by": [],
+      "top_words": [
+       "whakakorea",
+       "whakahaeretia",
+       "whakataua",
+       "tohea",
+       "whakahēngia",
+       "whakakāhoretia",
+       "whakatauhia",
+       "tautohetia",
+       "whakakāhore",
+       "whiriwhiria",
+       "āta_tirohia",
+       "whakahētia",
+       "tautohea"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.17",
+      "size": 12,
+      "extent": 0.0292,
+      "used_by": [],
+      "top_words": [
+       "ārikarika",
+       "mātanga",
+       "taikaha",
+       "whakakata",
+       "tumeke",
+       "aronui",
+       "raweke",
+       "maumaharatia",
+       "atamai",
+       "harakoa",
+       "ngāwari_noa",
+       "kaingākautia"
+      ]
+     },
+     {
+      "id": "gaps-fine:1.1",
+      "size": 11,
+      "extent": 0.0252,
+      "used_by": [],
+      "top_words": [
+       "maata",
+       "hēni",
+       "maria",
+       "rina",
+       "arihia",
+       "materoa",
+       "īhakara",
+       "reremoana",
+       "hānara",
+       "rangitaamo",
+       "pātiti"
+      ]
+     },
+     {
+      "id": "gaps-fine:3.0",
+      "size": 11,
+      "extent": 0.0325,
+      "used_by": [],
+      "top_words": [
+       "noho",
+       "wehe",
+       "nuku",
+       "tupu",
+       "toro",
+       "neke",
+       "hiki",
+       "tūpono",
+       "hūnuku",
+       "hokihoki",
+       "nohonoho"
+      ]
+     },
+     {
+      "id": "gaps-fine:64.0",
+      "size": 11,
+      "extent": 0.0278,
+      "used_by": [],
+      "top_words": [
+       "tatauranga",
+       "neke_atu",
+       "ōrau",
+       "taupori",
+       "haurua",
+       "paheke",
+       "miriona",
+       "hāwhe",
+       "toharite",
+       "ōrau_noa_iho",
+       "hauwhā"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.4",
+      "size": 10,
+      "extent": 0.0378,
+      "used_by": [],
+      "top_words": [
+       "pai",
+       "tika",
+       "aha",
+       "uaua",
+       "mēnā",
+       "tōtika",
+       "pūtake",
+       "pēhea",
+       "hiahiatia",
+       "tēhea"
+      ]
+     },
+     {
+      "id": "gaps-fine:19.2",
+      "size": 10,
+      "extent": 0.0311,
+      "used_by": [],
+      "top_words": [
+       "tūtāmure",
+       "rohu",
+       "puhiwahine",
+       "ihi",
+       "kaniātakirau",
+       "aokapurangi",
+       "rangiipāia",
+       "tamahore",
+       "hihi",
+       "hinematioro"
+      ]
+     },
+     {
+      "id": "gaps-fine:90.0",
+      "size": 10,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "maori",
+       "to",
+       "of",
+       "the",
+       "and",
+       "whakapuakanga",
+       "are",
+       "in",
+       "were",
+       "we"
+      ]
+     },
+     {
+      "id": "gaps-fine:0.0",
+      "size": 9,
+      "extent": 0.0198,
+      "used_by": [],
+      "top_words": [
+       "moananui",
+       "wī_pere",
+       "tāreha",
+       "tomoana",
+       "kurupō",
+       "hineipaketia",
+       "karaitiana_takamoana",
+       "takamoana",
+       "rēnata_kawepō"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.6",
+      "size": 9,
+      "extent": 0.0307,
+      "used_by": [],
+      "top_words": [
+       "wairua",
+       "tikanga_tuku_iho",
+       "whakaora_tūroro",
+       "ōna_mōhiotanga",
+       "whakawhānau_tamariki",
+       "ōna_pūmanawa",
+       "neherā",
+       "hōhonutanga",
+       "taipakeke"
+      ]
+     },
+     {
+      "id": "gaps-fine:7.1",
+      "size": 9,
+      "extent": 0.0266,
+      "used_by": [],
+      "top_words": [
+       "hokona",
+       "poraka",
+       "eka",
+       "rāhui",
+       "ōrākei",
+       "toenga",
+       "heketea",
+       "rīhitia",
+       "miriona_heketea"
+      ]
+     },
+     {
+      "id": "gaps-fine:9.1",
+      "size": 9,
+      "extent": 0.0243,
+      "used_by": [],
+      "top_words": [
+       "tēnei",
+       "nui",
+       "maha",
+       "whānui",
+       "whakahirahira",
+       "huhua",
+       "nui_whakaharahara",
+       "ahurei",
+       "huhua_noa"
+      ]
+     },
+     {
+      "id": "gaps-fine:9.3",
+      "size": 9,
+      "extent": 0.0326,
+      "used_by": [],
+      "top_words": [
+       "pākehā",
+       "hunga",
+       "tāngata",
+       "tini",
+       "tokomaha",
+       "tauiwi",
+       "mano",
+       "waipiro",
+       "tokoiti"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.0",
+      "size": 9,
+      "extent": 0.0212,
+      "used_by": [],
+      "top_words": [
+       "kāore",
+       "kore",
+       "ahakoa",
+       "kīhai",
+       "kāre",
+       "ehara",
+       "kore_rawa",
+       "kāhore",
+       "iti_noa_iho"
+      ]
+     },
+     {
+      "id": "gaps-fine:19.0",
+      "size": 9,
+      "extent": 0.0281,
+      "used_by": [],
+      "top_words": [
+       "uenuku",
+       "toroa",
+       "ruatapu",
+       "hinenuitepō",
+       "kahukura",
+       "whakamoe",
+       "ure",
+       "kahutiaterangi",
+       "mahuika"
+      ]
+     },
+     {
+      "id": "gaps-fine:41.0",
+      "size": 9,
+      "extent": 0.0199,
+      "used_by": [],
+      "top_words": [
+       "whakaatu",
+       "whakaahua",
+       "tānga",
+       "pikitia",
+       "tēnei_whakaahua",
+       "anei",
+       "whakaaturia",
+       "tāngia",
+       "whakaatuhia"
+      ]
+     },
+     {
+      "id": "gaps-fine:122.0",
+      "size": 9,
+      "extent": 0.0291,
+      "used_by": [],
+      "top_words": [
+       "parekura",
+       "rotoatara",
+       "namu",
+       "ranga",
+       "horonga",
+       "motunui",
+       "pukerangiora",
+       "haowhenua",
+       "kihikihi"
+      ]
+     },
+     {
+      "id": "gaps-fine:5.1",
+      "size": 8,
+      "extent": 0.0312,
+      "used_by": [],
+      "top_words": [
+       "rangahau",
+       "whakatinana",
+       "whakaara_ake",
+       "kairangahau",
+       "whakarerekē",
+       "tāmi",
+       "whakarerekētanga",
+       "whakahāngai"
+      ]
+     },
+     {
+      "id": "gaps-fine:11.2",
+      "size": 8,
+      "extent": 0.0241,
+      "used_by": [],
+      "top_words": [
+       "whakatūria",
+       "whakaritea",
+       "tohua",
+       "whakanōhia",
+       "meinga",
+       "whakaīngoatia",
+       "tohungia",
+       "meatia"
+      ]
+     },
+     {
+      "id": "gaps-fine:20.0",
+      "size": 8,
+      "extent": 0.0274,
+      "used_by": [],
+      "top_words": [
+       "rōpū",
+       "kotahitanga",
+       "rōpū_wāhine_toko",
+       "whakatūranga",
+       "tamatoa",
+       "hui_ātau",
+       "tōpūtanga",
+       "hōia_mōrehu"
+      ]
+     },
+     {
+      "id": "gaps-fine:35.0",
+      "size": 8,
+      "extent": 0.0259,
+      "used_by": [],
+      "top_words": [
+       "uri",
+       "tātai",
+       "kāwai",
+       "uri_whakaheke",
+       "kāwai_rangatira",
+       "taumau",
+       "tātai_whakapapa",
+       "marutūāhu"
+      ]
+     },
+     {
+      "id": "gaps-fine:36.1",
+      "size": 8,
+      "extent": 0.031,
+      "used_by": [],
+      "top_words": [
+       "waka_huia",
+       "tohungatā",
+       "pakiwaituhi",
+       "atamira",
+       "kaiwhakataki",
+       "kōnae",
+       "tui",
+       "mahinga_toi"
+      ]
+     },
+     {
+      "id": "gaps-fine:38.2",
+      "size": 8,
+      "extent": 0.03,
+      "used_by": [],
+      "top_words": [
+       "tahataha",
+       "tūtata",
+       "awaawa",
+       "ōkahu",
+       "whakararo",
+       "pukepuke",
+       "ōnoke",
+       "whakaroto"
+      ]
+     },
+     {
+      "id": "gaps-fine:100.0",
+      "size": 8,
+      "extent": 0.031,
+      "used_by": [],
+      "top_words": [
+       "koha",
+       "whakamaharatanga",
+       "whakamaumaharatanga",
+       "whakamahara",
+       "whakamaumahara",
+       "whakahōnore",
+       "maumaharatanga",
+       "maharatanga"
+      ]
+     },
+     {
+      "id": "gaps-fine:0.1",
+      "size": 7,
+      "extent": 0.0228,
+      "used_by": [],
+      "top_words": [
+       "parāone",
+       "īhāia",
+       "teira",
+       "koreneho",
+       "ngātuere",
+       "karu_whā",
+       "tiramōrehu"
+      ]
+     },
+     {
+      "id": "gaps-fine:2.0",
+      "size": 7,
+      "extent": 0.0226,
+      "used_by": [],
+      "top_words": [
+       "he",
+       "nā",
+       "mea",
+       "tā",
+       "āna",
+       "nāna",
+       "tāna"
+      ]
+     },
+     {
+      "id": "gaps-fine:3.2",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "taenga",
+       "haerenga",
+       "hokinga",
+       "wehenga",
+       "taunga",
+       "tuatahitanga",
+       "tūtakitanga"
+      ]
+     },
+     {
+      "id": "gaps-fine:4.0",
+      "size": 7,
+      "extent": 0.0232,
+      "used_by": [],
+      "top_words": [
+       "māori",
+       "ōkawa",
+       "kōwhiri",
+       "pāpāho",
+       "uepū",
+       "rangapū",
+       "puni_kōkiri"
+      ]
+     },
+     {
+      "id": "gaps-fine:9.4",
+      "size": 7,
+      "extent": 0.0252,
+      "used_by": [],
+      "top_words": [
+       "roa",
+       "pau",
+       "mita",
+       "teitei",
+       "putu",
+       "hipa",
+       "pau_noa"
+      ]
+     },
+     {
+      "id": "gaps-fine:11.3",
+      "size": 7,
+      "extent": 0.0189,
+      "used_by": [],
+      "top_words": [
+       "kawea",
+       "mauria",
+       "whiua",
+       "hopukina",
+       "heria",
+       "tīkina",
+       "utaina"
+      ]
+     },
+     {
+      "id": "gaps-fine:16.2",
+      "size": 7,
+      "extent": 0.0145,
+      "used_by": [],
+      "top_words": [
+       "taonga_puoro",
+       "tūāhua",
+       "ao_hurihuri",
+       "ēnei_tūmomo",
+       "ao_hōu",
+       "horopaki",
+       "wairua_auaha"
+      ]
+     },
+     {
+      "id": "gaps-fine:66.0",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kaipuke",
+       "pahi",
+       "poti",
+       "tima",
+       "tereina",
+       "manuao",
+       "kāta"
+      ]
+     },
+     {
+      "id": "gaps-fine:80.0",
+      "size": 7,
+      "extent": 0.0275,
+      "used_by": [],
+      "top_words": [
+       "whakawhiwhia",
+       "ūhia",
+       "mētara",
+       "hōnore",
+       "hiriwa",
+       "hīra",
+       "tohu_whakahōnore"
+      ]
+     },
+     {
+      "id": "gaps-fine:86.0",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kāpene",
+       "tiuka",
+       "roera",
+       "wēra",
+       "ngārimu",
+       "piriniha",
+       "pirinihi"
+      ]
+     },
+     {
+      "id": "gaps-fine:95.0",
+      "size": 7,
+      "extent": 0.0275,
+      "used_by": [],
+      "top_words": [
+       "kaiwhakawā",
+       "rōia",
+       "kaiwhakamārama_reo",
+       "kaiwhakamāori",
+       "hei_āteha",
+       "āteha",
+       "kaiwhakawā_takiwā"
+      ]
+     },
+     {
+      "id": "gaps-fine:150.0",
+      "size": 7,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "pane",
+       "manahi",
+       "poananga",
+       "tāhiwi",
+       "paewai",
+       "mōnita",
+       "pirimi"
+      ]
+     },
+     {
+      "id": "gaps-fine:9.0",
+      "size": 6,
+      "extent": 0.0211,
+      "used_by": [],
+      "top_words": [
+       "ētahi",
+       "katoa",
+       "ērā",
+       "nuinga",
+       "aua",
+       "anake"
+      ]
+     },
+     {
+      "id": "gaps-fine:11.1",
+      "size": 6,
+      "extent": 0.0176,
+      "used_by": [],
+      "top_words": [
+       "kawe",
+       "whakahoki",
+       "tango",
+       "hari",
+       "whakanoho",
+       "heri"
+      ]
+     },
+     {
+      "id": "gaps-fine:11.6",
+      "size": 6,
+      "extent": 0.0135,
+      "used_by": [],
+      "top_words": [
+       "wāwāhi",
+       "whakataungia",
+       "wāhia",
+       "unuhia",
+       "whakamātauria",
+       "wāwāhia"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.5",
+      "size": 6,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "taea",
+       "āhei",
+       "wātea",
+       "takitahi",
+       "tareka",
+       "taea_noatia"
+      ]
+     },
+     {
+      "id": "gaps-fine:15.0",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "mana",
+       "motuhake",
+       "mana_motuhake",
+       "rangatiratanga",
+       "tino_rangatiratanga",
+       "whakakotahitanga"
+      ]
+     },
+     {
+      "id": "gaps-fine:18.0",
+      "size": 6,
+      "extent": 0.0248,
+      "used_by": [],
+      "top_words": [
+       "pakanga",
+       "riri",
+       "whawhai",
+       "mau_pū",
+       "takatū",
+       "rīriri"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.11",
+      "size": 6,
+      "extent": 0.0186,
+      "used_by": [],
+      "top_words": [
+       "karaka",
+       "kawakawa",
+       "rāpaki",
+       "pūriri",
+       "koti",
+       "tahitia"
+      ]
+     },
+     {
+      "id": "gaps-fine:24.1",
+      "size": 6,
+      "extent": 0.0162,
+      "used_by": [],
+      "top_words": [
+       "kirihimete",
+       "haratua",
+       "mahuru",
+       "poutūterangi",
+       "whakarewaina",
+       "kohitātea"
+      ]
+     },
+     {
+      "id": "gaps-fine:25.1",
+      "size": 6,
+      "extent": 0.0163,
+      "used_by": [],
+      "top_words": [
+       "whakaritenga",
+       "āture",
+       "whakamanatanga",
+       "hauwarea",
+       "kaikōmihana",
+       "whakakorenga"
+      ]
+     },
+     {
+      "id": "gaps-fine:29.0",
+      "size": 6,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "marae",
+       "ngāruawāhia",
+       "tūrangawaewae",
+       "taihoa",
+       "pūkawa",
+       "waahi"
+      ]
+     },
+     {
+      "id": "gaps-fine:30.0",
+      "size": 6,
+      "extent": 0.0184,
+      "used_by": [],
+      "top_words": [
+       "matua",
+       "tuarua",
+       "tuatoru",
+       "tuawhā",
+       "tuarima",
+       "tuawhitu"
+      ]
+     },
+     {
+      "id": "gaps-fine:31.4",
+      "size": 6,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "huruhuru",
+       "whero",
+       "pango",
+       "ipu",
+       "kākāriki",
+       "pouaka"
+      ]
+     },
+     {
+      "id": "gaps-fine:36.0",
+      "size": 6,
+      "extent": 0.0133,
+      "used_by": [],
+      "top_words": [
+       "waiata",
+       "tito",
+       "titoa",
+       "waiatatia",
+       "waiata_rongonui",
+       "tuini"
+      ]
+     },
+     {
+      "id": "gaps-fine:50.1",
+      "size": 6,
+      "extent": 0.019,
+      "used_by": [],
+      "top_words": [
+       "haumi",
+       "tuarā",
+       "uku",
+       "huaki",
+       "mē",
+       "kimihia"
+      ]
+     },
+     {
+      "id": "gaps-fine:53.0",
+      "size": 6,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "tai_rāwhiti",
+       "tai_tokerau",
+       "tai_hauāuru",
+       "tūranganuiakiwa",
+       "waiapu",
+       "tai_tonga"
+      ]
+     },
+     {
+      "id": "gaps-fine:89.0",
+      "size": 6,
+      "extent": 0.0174,
+      "used_by": [],
+      "top_words": [
+       "pirimia",
+       "hētana",
+       "kaiwhakawā_matua",
+       "paranihi",
+       "pita_pereiha",
+       "hōrana"
+      ]
+     },
+     {
+      "id": "gaps-fine:91.0",
+      "size": 6,
+      "extent": 0.0262,
+      "used_by": [],
+      "top_words": [
+       "eruera",
+       "rēweti",
+       "rōpiha",
+       "tāpihana",
+       "wētere",
+       "pārete"
+      ]
+     },
+     {
+      "id": "gaps-fine:97.0",
+      "size": 6,
+      "extent": 0.0187,
+      "used_by": [],
+      "top_words": [
+       "haria",
+       "tangihia",
+       "ono_marama",
+       "hahua",
+       "pahemo",
+       "hemonga"
+      ]
+     },
+     {
+      "id": "gaps-fine:105.0",
+      "size": 6,
+      "extent": 0.0201,
+      "used_by": [],
+      "top_words": [
+       "taiaroa",
+       "tūhawaiki",
+       "karetai",
+       "pātuki",
+       "tenetahi",
+       "whakataupuka"
+      ]
+     },
+     {
+      "id": "gaps-fine:126.0",
+      "size": 6,
+      "extent": 0.0178,
+      "used_by": [],
+      "top_words": [
+       "whanaungatanga",
+       "orokohanga",
+       "takenga_mai",
+       "takenga",
+       "ao_tūroa",
+       "ira_tangata"
+      ]
+     },
+     {
+      "id": "gaps-fine:5.0",
+      "size": 5,
+      "extent": 0.0165,
+      "used_by": [],
+      "top_words": [
+       "tōrangapū",
+       "hauora",
+       "hapori",
+       "whakahaerenga",
+       "pāpori"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.5",
+      "size": 5,
+      "extent": 0.011,
+      "used_by": [],
+      "top_words": [
+       "whakahē",
+       "raruraru",
+       "tautohe",
+       "tautohetohe",
+       "taupatupatu"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.8",
+      "size": 5,
+      "extent": 0.0145,
+      "used_by": [],
+      "top_words": [
+       "aukati",
+       "ātete",
+       "wawao",
+       "whakamutu",
+       "pokanoa"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.12",
+      "size": 5,
+      "extent": 0.0205,
+      "used_by": [],
+      "top_words": [
+       "amuamu",
+       "tinihanga",
+       "wareware",
+       "whakapā",
+       "ahatia"
+      ]
+     },
+     {
+      "id": "gaps-fine:6.20",
+      "size": 5,
+      "extent": 0.014,
+      "used_by": [],
+      "top_words": [
+       "manako",
+       "whakaparahako",
+       "whakahāwea",
+       "whakarauora",
+       "takaroa"
+      ]
+     },
+     {
+      "id": "gaps-fine:7.0",
+      "size": 5,
+      "extent": 0.0245,
+      "used_by": [],
+      "top_words": [
+       "whenua",
+       "pānga",
+       "taitara",
+       "whenua_rāhui",
+       "whakatekau"
+      ]
+     },
+     {
+      "id": "gaps-fine:9.2",
+      "size": 5,
+      "extent": 0.0172,
+      "used_by": [],
+      "top_words": [
+       "kua",
+       "iho",
+       "ina",
+       "waihoki",
+       "nō_konā"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.1",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "noa",
+       "ngaro",
+       "noa_iho",
+       "tūroro",
+       "kotahi_anake"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.3",
+      "size": 5,
+      "extent": 0.013,
+      "used_by": [],
+      "top_words": [
+       "āhua",
+       "rite",
+       "rerekē",
+       "ōrite",
+       "ritenga"
+      ]
+     },
+     {
+      "id": "gaps-fine:12.6",
+      "size": 5,
+      "extent": 0.017,
+      "used_by": [],
+      "top_words": [
+       "kaha",
+       "pakari",
+       "mārō",
+       "ngāwari",
+       "hōhonu"
+      ]
+     },
+     {
+      "id": "gaps-fine:16.0",
+      "size": 5,
+      "extent": 0.0227,
+      "used_by": [],
+      "top_words": [
+       "tikanga",
+       "āhuatanga",
+       "rerekētanga",
+       "whanonga",
+       "māoritanga"
+      ]
+     },
+     {
+      "id": "gaps-fine:16.1",
+      "size": 5,
+      "extent": 0.013,
+      "used_by": [],
+      "top_words": [
+       "taiao",
+       "ahurea",
+       "tuakiri",
+       "kikokiko",
+       "āria"
+      ]
+     },
+     {
+      "id": "gaps-fine:16.3",
+      "size": 5,
+      "extent": 0.0111,
+      "used_by": [],
+      "top_words": [
+       "pūtaiao",
+       "hangarau",
+       "akomanga",
+       "rorohiko",
+       "hoahoanga"
+      ]
+     },
+     {
+      "id": "gaps-fine:19.1",
+      "size": 5,
+      "extent": 0.0205,
+      "used_by": [],
+      "top_words": [
+       "tūtānekai",
+       "hinemoa",
+       "ipo",
+       "ruia",
+       "whaiāipo"
+      ]
+     },
+     {
+      "id": "gaps-fine:22.2",
+      "size": 5,
+      "extent": 0.0114,
+      "used_by": [],
+      "top_words": [
+       "one",
+       "oneone",
+       "kirikiri",
+       "keria",
+       "pungarehu"
+      ]
+     },
+     {
+      "id": "gaps-fine:22.5",
+      "size": 5,
+      "extent": 0.0184,
+      "used_by": [],
+      "top_words": [
+       "repo",
+       "maroke",
+       "paru",
+       "pāpaku",
+       "ururua"
+      ]
+     },
+     {
+      "id": "gaps-fine:22.7",
+      "size": 5,
+      "extent": 0.0155,
+      "used_by": [],
+      "top_words": [
+       "kari",
+       "taiapa",
+       "manga",
+       "tope",
+       "puihi"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.0",
+      "size": 5,
+      "extent": 0.0219,
+      "used_by": [],
+      "top_words": [
+       "rohe",
+       "takiwā",
+       "moanaatoi",
+       "waiariki",
+       "whaitua"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.1",
+      "size": 5,
+      "extent": 0.0224,
+      "used_by": [],
+      "top_words": [
+       "tonga",
+       "raki",
+       "rāwhiti",
+       "tokerau",
+       "moka"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.3",
+      "size": 5,
+      "extent": 0.0115,
+      "used_by": [],
+      "top_words": [
+       "rotorua",
+       "ōhinemutu",
+       "whakarewarewa",
+       "rotoiti",
+       "hōtēra"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.6",
+      "size": 5,
+      "extent": 0.0207,
+      "used_by": [],
+      "top_words": [
+       "ōpōtiki",
+       "pārāwai",
+       "waerengaahika",
+       "teko",
+       "matamata"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.7",
+      "size": 5,
+      "extent": 0.0116,
+      "used_by": [],
+      "top_words": [
+       "kaiapoi",
+       "waikanae",
+       "poutama",
+       "akaroa",
+       "taumutu"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.10",
+      "size": 5,
+      "extent": 0.0178,
+      "used_by": [],
+      "top_words": [
+       "hūpēnui",
+       "hāwera",
+       "ōmāhu",
+       "waipukurau",
+       "pākōwhai"
+      ]
+     },
+     {
+      "id": "gaps-fine:23.12",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "raukawa",
+       "ii",
+       "pūkākī",
+       "hotunui",
+       "tānenuiarangi"
+      ]
+     },
+     {
+      "id": "gaps-fine:24.0",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "whakatuwheratanga",
+       "koroneihana",
+       "hui_whakanui",
+       "poukai",
+       "huritau"
+      ]
+     },
+     {
+      "id": "gaps-fine:26.0",
+      "size": 5,
+      "extent": 0.0153,
+      "used_by": [],
+      "top_words": [
+       "ēngari",
+       "kāti",
+       "heoti",
+       "waimarie",
+       "piipi"
+      ]
+     },
+     {
+      "id": "gaps-fine:31.5",
+      "size": 5,
+      "extent": 0.0177,
+      "used_by": [],
+      "top_words": [
+       "poro",
+       "rino",
+       "maitai",
+       "paraikete",
+       "uwha"
+      ]
+     },
+     {
+      "id": "gaps-fine:32.0",
+      "size": 5,
+      "extent": 0.0136,
+      "used_by": [],
+      "top_words": [
+       "tēnā",
+       "tua_atu",
+       "hea",
+       "tāpiri",
+       "tāpae"
+      ]
+     },
+     {
+      "id": "gaps-fine:38.0",
+      "size": 5,
+      "extent": 0.0219,
+      "used_by": [],
+      "top_words": [
+       "uta",
+       "tua",
+       "marangai",
+       "whakarunga",
+       "whakaterāwhiti"
+      ]
+     },
+     {
+      "id": "gaps-fine:44.0",
+      "size": 5,
+      "extent": 0.0152,
+      "used_by": [],
+      "top_words": [
+       "tahi",
+       "hoa",
+       "piri",
+       "ngātahi",
+       "ōna_hoa"
+      ]
+     },
+     {
+      "id": "gaps-fine:45.0",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "nga",
+       "mo",
+       "no",
+       "ratou",
+       "tenei"
+      ]
+     },
+     {
+      "id": "gaps-fine:48.0",
+      "size": 5,
+      "extent": 0.0127,
+      "used_by": [],
+      "top_words": [
+       "māngai",
+       "kaikōrero",
+       "takawaenga",
+       "hei_waha_kōrero",
+       "waha_kōrero"
+      ]
+     },
+     {
+      "id": "gaps-fine:51.0",
+      "size": 5,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "rahi",
+       "mātotoru",
+       "kapi",
+       "toe",
+       "paku_iho"
+      ]
+     },
+     {
+      "id": "gaps-fine:59.0",
+      "size": 5,
+      "extent": 0.0171,
+      "used_by": [],
+      "top_words": [
+       "pūtahi",
+       "papa_tongarewa",
+       "whare_pupuri_taonga",
+       "taiwhanga_toi",
+       "tāmaki_paenga_hira"
+      ]
+     },
+     {
+      "id": "gaps-fine:65.0",
+      "size": 5,
+      "extent": 0.0122,
+      "used_by": [],
+      "top_words": [
+       "pō",
+       "ata",
+       "ahiahi",
+       "awatea",
+       "rātapu"
+      ]
+     },
+     {
+      "id": "gaps-fine:69.0",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "whakamahi",
+       "rauemi",
+       "whakamahinga",
+       "takahi_manatārua",
+       "kōnae_nei"
+      ]
+     },
+     {
+      "id": "gaps-fine:71.0",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "ngata",
+       "āpirana_ngata",
+       "timi_kara",
+       "rangi_hīroa",
+       "māui_pōmare"
+      ]
+     },
+     {
+      "id": "gaps-fine:71.1",
+      "size": 5,
+      "extent": 0.0231,
+      "used_by": [],
+      "top_words": [
+       "āpirana",
+       "ahorangi",
+       "rotohiko",
+       "rangihau",
+       "raumoa"
+      ]
+     },
+     {
+      "id": "gaps-fine:75.0",
+      "size": 5,
+      "extent": 0.0116,
+      "used_by": [],
+      "top_words": [
+       "kuini",
+       "kuini_wikitōria",
+       "kāwana_tianara",
+       "rōre",
+       "kīngi_hōri"
+      ]
+     },
+     {
+      "id": "gaps-fine:81.0",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "ariki",
+       "heuheu",
+       "iwikau",
+       "horonuku",
+       "heuheu_tūkino"
+      ]
+     },
+     {
+      "id": "gaps-fine:98.0",
+      "size": 5,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "ua",
+       "papahurihia",
+       "atua_wera",
+       "nākahi",
+       "rukupō"
+      ]
+     },
+     {
+      "id": "gaps-fine:101.0",
+      "size": 5,
+      "extent": 0.01,
+      "used_by": [],
+      "top_words": [
+       "wiki",
+       "hāora",
+       "haora",
+       "meneti",
+       "hia_kē"
+      ]
+     },
+     {
+      "id": "gaps-fine:102.1",
+      "size": 5,
+      "extent": 0.0156,
+      "used_by": [],
+      "top_words": [
+       "tautokona",
+       "whakaurua",
+       "pānuitia",
+       "whakamāramatia",
+       "whakamāoritia"
+      ]
+     },
+     {
+      "id": "gaps-fine:108.0",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "tuku_iho",
+       "paihere",
+       "puri",
+       "taonga_tuku_iho",
+       "herenga"
+      ]
+     },
+     {
+      "id": "gaps-fine:112.0",
+      "size": 5,
+      "extent": 0.0128,
+      "used_by": [],
+      "top_words": [
+       "ātau",
+       "karahipi",
+       "kaute",
+       "whiwhinga",
+       "tohu_paetahi"
+      ]
+     },
+     {
+      "id": "gaps-fine:114.0",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "para",
+       "kohi",
+       "kohikohi",
+       "whakataka",
+       "whakakao"
+      ]
+     },
+     {
+      "id": "gaps-fine:115.0",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "maihi",
+       "waaka",
+       "wēpiha",
+       "raharuhi_rukupō",
+       "perohuka"
+      ]
+     },
+     {
+      "id": "gaps-fine:120.0",
+      "size": 5,
+      "extent": 0.0128,
+      "used_by": [],
+      "top_words": [
+       "kereopa",
+       "wākana",
+       "haerehuka",
+       "wākana_völkner",
+       "mautaranui"
+      ]
+     },
+     {
+      "id": "gaps-fine:121.0",
+      "size": 5,
+      "extent": 0.0206,
+      "used_by": [],
+      "top_words": [
+       "rāpata",
+       "meiha",
+       "kānara",
+       "rūtene",
+       "rūtene_kānara"
+      ]
+     },
+     {
+      "id": "gaps-fine:124.0",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "tarawera",
+       "rū",
+       "tarata",
+       "rotomahana",
+       "hūnga"
+      ]
+     },
+     {
+      "id": "gaps-fine:129.0",
+      "size": 5,
+      "extent": 0.0149,
+      "used_by": [],
+      "top_words": [
+       "pōtiki",
+       "taurima",
+       "peti",
+       "tamariki_tokorima",
+       "tamariki_tokowhā"
+      ]
+     },
+     {
+      "id": "gaps-fine:136.0",
+      "size": 5,
+      "extent": 0.0169,
+      "used_by": [],
+      "top_words": [
+       "māhanga",
+       "pani",
+       "hīria",
+       "ira",
+       "pāpara"
+      ]
+     },
+     {
+      "id": "gaps-fine:138.0",
+      "size": 5,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "tauhou",
+       "mōrearea",
+       "waia",
+       "haumaru",
+       "hurihuri"
+      ]
+     },
+     {
+      "id": "gaps-fine:139.0",
+      "size": 5,
+      "extent": 0.0141,
+      "used_by": [],
+      "top_words": [
+       "rāhera",
+       "taipari",
+       "mākere",
+       "takarangi",
+       "miha"
+      ]
+     },
+     {
+      "id": "gaps-fine:142.0",
+      "size": 5,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "wheke",
+       "kuru",
+       "pōtaka",
+       "kākahi",
+       "karu"
+      ]
+     },
+     {
+      "id": "gaps-fine:161.0",
+      "size": 5,
+      "extent": 0.0148,
+      "used_by": [],
+      "top_words": [
+       "maire",
+       "porou",
+       "mataora",
+       "puna_wai",
+       "tāhū"
+      ]
+     },
+     {
+      "id": "gaps-fine:166.0",
+      "size": 5,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "toi_whakaari",
+       "waihīrere",
+       "home",
+       "ōpera",
+       "koaea"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gaps-finer",
+    "description": "`gaps-finer`: DBSCAN (eps 1.3, min_samples 3) run separately inside each cluster of pass `gaps`",
+    "clusters_total": 358,
+    "clusters": [
+     {
+      "id": "gaps-finer:31.6",
+      "size": 6,
+      "extent": 0.0209,
+      "used_by": [
+       "taonga-hoko"
+      ],
+      "top_words": [
+       "tapahi",
+       "poro",
+       "rino",
+       "maitai",
+       "paraikete",
+       "uwha"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.14",
+      "size": 5,
+      "extent": 0.0126,
+      "used_by": [
+       "uru"
+      ],
+      "top_words": [
+       "manawatū",
+       "rangitīkei",
+       "mōkau",
+       "horowhenua",
+       "ngaruroro"
+      ]
+     },
+     {
+      "id": "gaps-finer:31.5",
+      "size": 5,
+      "extent": 0.0133,
+      "used_by": [
+       "tae"
+      ],
+      "top_words": [
+       "whero",
+       "pango",
+       "ipu",
+       "kākāriki",
+       "pouaka"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.6",
+      "size": 19,
+      "extent": 0.0532,
+      "used_by": [],
+      "top_words": [
+       "wairoa",
+       "kūiti",
+       "nūhaka",
+       "whakaoriori",
+       "taumarunui",
+       "tūranganui",
+       "matatā",
+       "mōhaka",
+       "ōtorohanga",
+       "taumārere",
+       "whangaokeno",
+       "waitomo",
+       "mōtatau",
+       "okataina",
+       "pirinoa"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.0",
+      "size": 16,
+      "extent": 0.0458,
+      "used_by": [],
+      "top_words": [
+       "tangata",
+       "mōhio",
+       "mārama",
+       "titiro",
+       "hāngai",
+       "hinengaro",
+       "tiro",
+       "māia",
+       "mātau",
+       "matatau",
+       "pukumahi",
+       "manawanui",
+       "hihiri",
+       "hihiko",
+       "pūkeke"
+      ]
+     },
+     {
+      "id": "gaps-finer:1.1",
+      "size": 13,
+      "extent": 0.0378,
+      "used_by": [],
+      "top_words": [
+       "wiremu",
+       "hēnare",
+       "hoani",
+       "pāora",
+       "hēmi",
+       "hōri",
+       "paratene",
+       "pita",
+       "arapeta",
+       "keita",
+       "hone",
+       "hēni_materoa",
+       "hūtana"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.21",
+      "size": 12,
+      "extent": 0.0292,
+      "used_by": [],
+      "top_words": [
+       "ārikarika",
+       "mātanga",
+       "taikaha",
+       "whakakata",
+       "tumeke",
+       "aronui",
+       "raweke",
+       "maumaharatia",
+       "atamai",
+       "harakoa",
+       "ngāwari_noa",
+       "kaingākautia"
+      ]
+     },
+     {
+      "id": "gaps-finer:19.1",
+      "size": 12,
+      "extent": 0.0403,
+      "used_by": [],
+      "top_words": [
+       "uenuku",
+       "toroa",
+       "ruatapu",
+       "hinenuitepō",
+       "kahukura",
+       "waiata_tangi",
+       "whakamoe",
+       "ure",
+       "kahutiaterangi",
+       "mahuika",
+       "tamahore",
+       "hihi"
+      ]
+     },
+     {
+      "id": "gaps-finer:102.0",
+      "size": 12,
+      "extent": 0.0262,
+      "used_by": [],
+      "top_words": [
+       "whakakorea",
+       "whakahaeretia",
+       "whakataua",
+       "tohea",
+       "whakahēngia",
+       "whakakāhoretia",
+       "tautohetia",
+       "whakakāhore",
+       "whiriwhiria",
+       "āta_tirohia",
+       "whakahētia",
+       "tautohea"
+      ]
+     },
+     {
+      "id": "gaps-finer:3.1",
+      "size": 11,
+      "extent": 0.0325,
+      "used_by": [],
+      "top_words": [
+       "noho",
+       "wehe",
+       "nuku",
+       "tupu",
+       "toro",
+       "neke",
+       "hiki",
+       "tūpono",
+       "hūnuku",
+       "hokihoki",
+       "nohonoho"
+      ]
+     },
+     {
+      "id": "gaps-finer:83.0",
+      "size": 11,
+      "extent": 0.0261,
+      "used_by": [],
+      "top_words": [
+       "au",
+       "koe",
+       "taku",
+       "ahau",
+       "koutou",
+       "tōku",
+       "ra",
+       "ē",
+       "ano",
+       "ma",
+       "aku"
+      ]
+     },
+     {
+      "id": "gaps-finer:36.1",
+      "size": 10,
+      "extent": 0.0308,
+      "used_by": [],
+      "top_words": [
+       "waka_huia",
+       "kōpae",
+       "tohungatā",
+       "atamira",
+       "kaiwhakataki",
+       "kōnae",
+       "korimako",
+       "tui",
+       "rīpene",
+       "mahinga_toi"
+      ]
+     },
+     {
+      "id": "gaps-finer:90.0",
+      "size": 10,
+      "extent": 0.0202,
+      "used_by": [],
+      "top_words": [
+       "maori",
+       "to",
+       "of",
+       "the",
+       "and",
+       "whakapuakanga",
+       "are",
+       "in",
+       "were",
+       "we"
+      ]
+     },
+     {
+      "id": "gaps-finer:0.0",
+      "size": 9,
+      "extent": 0.0198,
+      "used_by": [],
+      "top_words": [
+       "moananui",
+       "wī_pere",
+       "tāreha",
+       "tomoana",
+       "kurupō",
+       "hineipaketia",
+       "karaitiana_takamoana",
+       "takamoana",
+       "rēnata_kawepō"
+      ]
+     },
+     {
+      "id": "gaps-finer:1.3",
+      "size": 9,
+      "extent": 0.0235,
+      "used_by": [],
+      "top_words": [
+       "maata",
+       "hēni",
+       "maria",
+       "rina",
+       "arihia",
+       "īhakara",
+       "reremoana",
+       "rangitaamo",
+       "pātiti"
+      ]
+     },
+     {
+      "id": "gaps-finer:1.5",
+      "size": 9,
+      "extent": 0.026,
+      "used_by": [],
+      "top_words": [
+       "parata",
+       "taare",
+       "pānapa",
+       "īhaka",
+       "airini",
+       "erihana",
+       "hare",
+       "henare",
+       "hopere"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.26",
+      "size": 9,
+      "extent": 0.0307,
+      "used_by": [],
+      "top_words": [
+       "wairua",
+       "tikanga_tuku_iho",
+       "whakaora_tūroro",
+       "ōna_mōhiotanga",
+       "whakawhānau_tamariki",
+       "ōna_pūmanawa",
+       "neherā",
+       "hōhonutanga",
+       "taipakeke"
+      ]
+     },
+     {
+      "id": "gaps-finer:7.1",
+      "size": 9,
+      "extent": 0.0266,
+      "used_by": [],
+      "top_words": [
+       "hokona",
+       "poraka",
+       "eka",
+       "rāhui",
+       "ōrākei",
+       "toenga",
+       "heketea",
+       "rīhitia",
+       "miriona_heketea"
+      ]
+     },
+     {
+      "id": "gaps-finer:12.0",
+      "size": 9,
+      "extent": 0.0212,
+      "used_by": [],
+      "top_words": [
+       "kāore",
+       "kore",
+       "ahakoa",
+       "kīhai",
+       "kāre",
+       "ehara",
+       "kore_rawa",
+       "kāhore",
+       "iti_noa_iho"
+      ]
+     },
+     {
+      "id": "gaps-finer:12.4",
+      "size": 9,
+      "extent": 0.0279,
+      "used_by": [],
+      "top_words": [
+       "pai",
+       "tika",
+       "aha",
+       "uaua",
+       "mēnā",
+       "tōtika",
+       "pēhea",
+       "hiahiatia",
+       "tēhea"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.0",
+      "size": 9,
+      "extent": 0.0211,
+      "used_by": [],
+      "top_words": [
+       "kai",
+       "inu",
+       "hāngī",
+       "horoi",
+       "tunu_kai",
+       "auahi",
+       "paipa",
+       "kikī",
+       "kaukau"
+      ]
+     },
+     {
+      "id": "gaps-finer:100.0",
+      "size": 9,
+      "extent": 0.0334,
+      "used_by": [],
+      "top_words": [
+       "koha",
+       "takoha",
+       "whakamaharatanga",
+       "whakamaumaharatanga",
+       "whakamahara",
+       "whakamaumahara",
+       "whakahōnore",
+       "maumaharatanga",
+       "maharatanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:9.1",
+      "size": 8,
+      "extent": 0.0243,
+      "used_by": [],
+      "top_words": [
+       "nui",
+       "maha",
+       "whānui",
+       "whakahirahira",
+       "huhua",
+       "nui_whakaharahara",
+       "ahurei",
+       "huhua_noa"
+      ]
+     },
+     {
+      "id": "gaps-finer:9.3",
+      "size": 8,
+      "extent": 0.0264,
+      "used_by": [],
+      "top_words": [
+       "pākehā",
+       "hunga",
+       "tāngata",
+       "tini",
+       "tokomaha",
+       "tauiwi",
+       "mano",
+       "tokoiti"
+      ]
+     },
+     {
+      "id": "gaps-finer:64.0",
+      "size": 8,
+      "extent": 0.0165,
+      "used_by": [],
+      "top_words": [
+       "tatauranga",
+       "neke_atu",
+       "ōrau",
+       "taupori",
+       "haurua",
+       "toharite",
+       "ōrau_noa_iho",
+       "hauwhā"
+      ]
+     },
+     {
+      "id": "gaps-finer:122.0",
+      "size": 8,
+      "extent": 0.024,
+      "used_by": [],
+      "top_words": [
+       "parekura",
+       "rotoatara",
+       "ranga",
+       "horonga",
+       "motunui",
+       "pukerangiora",
+       "haowhenua",
+       "kihikihi"
+      ]
+     },
+     {
+      "id": "gaps-finer:0.1",
+      "size": 7,
+      "extent": 0.0228,
+      "used_by": [],
+      "top_words": [
+       "parāone",
+       "īhāia",
+       "teira",
+       "koreneho",
+       "ngātuere",
+       "karu_whā",
+       "tiramōrehu"
+      ]
+     },
+     {
+      "id": "gaps-finer:2.0",
+      "size": 7,
+      "extent": 0.0226,
+      "used_by": [],
+      "top_words": [
+       "he",
+       "nā",
+       "mea",
+       "tā",
+       "āna",
+       "nāna",
+       "tāna"
+      ]
+     },
+     {
+      "id": "gaps-finer:3.6",
+      "size": 7,
+      "extent": 0.0219,
+      "used_by": [],
+      "top_words": [
+       "taenga",
+       "haerenga",
+       "hokinga",
+       "ū",
+       "wehenga",
+       "taunga",
+       "tūtakitanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:3.8",
+      "size": 7,
+      "extent": 0.0232,
+      "used_by": [],
+      "top_words": [
+       "tīmatanga",
+       "mutunga",
+       "whakamutunga",
+       "paunga",
+       "whakapaunga",
+       "pokapūtanga",
+       "rua_mano"
+      ]
+     },
+     {
+      "id": "gaps-finer:4.0",
+      "size": 7,
+      "extent": 0.0232,
+      "used_by": [],
+      "top_words": [
+       "māori",
+       "ōkawa",
+       "kōwhiri",
+       "pāpāho",
+       "uepū",
+       "rangapū",
+       "puni_kōkiri"
+      ]
+     },
+     {
+      "id": "gaps-finer:5.3",
+      "size": 7,
+      "extent": 0.0312,
+      "used_by": [],
+      "top_words": [
+       "rangahau",
+       "whakatinana",
+       "whakaara_ake",
+       "whakarerekē",
+       "tāmi",
+       "whakarerekētanga",
+       "whakahāngai"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.4",
+      "size": 7,
+      "extent": 0.0223,
+      "used_by": [],
+      "top_words": [
+       "whakaaro",
+       "hiahia",
+       "aro",
+       "ngana",
+       "tūmanako",
+       "wawata",
+       "pīrangi"
+      ]
+     },
+     {
+      "id": "gaps-finer:11.3",
+      "size": 7,
+      "extent": 0.0233,
+      "used_by": [],
+      "top_words": [
+       "kawe",
+       "whakahoki",
+       "tango",
+       "hari",
+       "whakanoho",
+       "whakawātea",
+       "heri"
+      ]
+     },
+     {
+      "id": "gaps-finer:11.5",
+      "size": 7,
+      "extent": 0.0189,
+      "used_by": [],
+      "top_words": [
+       "kawea",
+       "mauria",
+       "whiua",
+       "hopukina",
+       "heria",
+       "tīkina",
+       "utaina"
+      ]
+     },
+     {
+      "id": "gaps-finer:16.3",
+      "size": 7,
+      "extent": 0.0145,
+      "used_by": [],
+      "top_words": [
+       "taonga_puoro",
+       "tūāhua",
+       "ao_hurihuri",
+       "ēnei_tūmomo",
+       "ao_hōu",
+       "horopaki",
+       "wairua_auaha"
+      ]
+     },
+     {
+      "id": "gaps-finer:20.0",
+      "size": 7,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "rōpū",
+       "kotahitanga",
+       "whakatūranga",
+       "tamatoa",
+       "hui_ātau",
+       "tōpūtanga",
+       "hōia_mōrehu"
+      ]
+     },
+     {
+      "id": "gaps-finer:86.0",
+      "size": 7,
+      "extent": 0.0204,
+      "used_by": [],
+      "top_words": [
+       "kāpene",
+       "tiuka",
+       "roera",
+       "wēra",
+       "ngārimu",
+       "piriniha",
+       "pirinihi"
+      ]
+     },
+     {
+      "id": "gaps-finer:1.9",
+      "size": 6,
+      "extent": 0.0175,
+      "used_by": [],
+      "top_words": [
+       "eru",
+       "katerina",
+       "hārata",
+       "maioha",
+       "reihana",
+       "atirau"
+      ]
+     },
+     {
+      "id": "gaps-finer:3.4",
+      "size": 6,
+      "extent": 0.0173,
+      "used_by": [],
+      "top_words": [
+       "tekau",
+       "rau",
+       "tōmua",
+       "rautau",
+       "tōmuri",
+       "huringa"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.1",
+      "size": 6,
+      "extent": 0.0262,
+      "used_by": [],
+      "top_words": [
+       "tino",
+       "nōna",
+       "ngākau",
+       "nuitia",
+       "atawhai",
+       "whānuitia"
+      ]
+     },
+     {
+      "id": "gaps-finer:7.0",
+      "size": 6,
+      "extent": 0.0245,
+      "used_by": [],
+      "top_words": [
+       "whenua",
+       "pānga",
+       "taitara",
+       "whenua_rāhui",
+       "rārangi_īngoa",
+       "whakatekau"
+      ]
+     },
+     {
+      "id": "gaps-finer:9.0",
+      "size": 6,
+      "extent": 0.0211,
+      "used_by": [],
+      "top_words": [
+       "ētahi",
+       "katoa",
+       "ērā",
+       "nuinga",
+       "aua",
+       "anake"
+      ]
+     },
+     {
+      "id": "gaps-finer:11.9",
+      "size": 6,
+      "extent": 0.0198,
+      "used_by": [],
+      "top_words": [
+       "wāwāhi",
+       "whakataungia",
+       "wāhia",
+       "whakamātauria",
+       "wāwāhia",
+       "porotēhi"
+      ]
+     },
+     {
+      "id": "gaps-finer:12.5",
+      "size": 6,
+      "extent": 0.0169,
+      "used_by": [],
+      "top_words": [
+       "taea",
+       "āhei",
+       "takitahi",
+       "tareka",
+       "taea_noatia",
+       "takirua"
+      ]
+     },
+     {
+      "id": "gaps-finer:15.0",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "mana",
+       "motuhake",
+       "mana_motuhake",
+       "rangatiratanga",
+       "tino_rangatiratanga",
+       "whakakotahitanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:16.0",
+      "size": 6,
+      "extent": 0.0252,
+      "used_by": [],
+      "top_words": [
+       "tikanga",
+       "āhuatanga",
+       "rerekētanga",
+       "aronga",
+       "ohaoha",
+       "māoritanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.5",
+      "size": 6,
+      "extent": 0.0257,
+      "used_by": [],
+      "top_words": [
+       "takere",
+       "poro_rākau",
+       "mōkihi",
+       "ama",
+       "reti",
+       "tētē"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.8",
+      "size": 6,
+      "extent": 0.0186,
+      "used_by": [],
+      "top_words": [
+       "karaka",
+       "kawakawa",
+       "rāpaki",
+       "pūriri",
+       "koti",
+       "tahitia"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.12",
+      "size": 6,
+      "extent": 0.0233,
+      "used_by": [],
+      "top_words": [
+       "taha_rāwhiti",
+       "kokoru",
+       "whangaparāoa",
+       "ōhiwa",
+       "ahuahu",
+       "katikati"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.25",
+      "size": 6,
+      "extent": 0.0313,
+      "used_by": [],
+      "top_words": [
+       "araroa",
+       "manutūkē",
+       "waiomatatini",
+       "ruatōria",
+       "wairaka",
+       "waipapa"
+      ]
+     },
+     {
+      "id": "gaps-finer:24.2",
+      "size": 6,
+      "extent": 0.0162,
+      "used_by": [],
+      "top_words": [
+       "kirihimete",
+       "haratua",
+       "mahuru",
+       "poutūterangi",
+       "whakarewaina",
+       "kohitātea"
+      ]
+     },
+     {
+      "id": "gaps-finer:25.2",
+      "size": 6,
+      "extent": 0.0216,
+      "used_by": [],
+      "top_words": [
+       "āture",
+       "arotake",
+       "whakamanatanga",
+       "hauwarea",
+       "kaikōmihana",
+       "whakakorenga"
+      ]
+     },
+     {
+      "id": "gaps-finer:29.0",
+      "size": 6,
+      "extent": 0.0225,
+      "used_by": [],
+      "top_words": [
+       "marae",
+       "ngāruawāhia",
+       "tūrangawaewae",
+       "taihoa",
+       "pūkawa",
+       "waahi"
+      ]
+     },
+     {
+      "id": "gaps-finer:30.0",
+      "size": 6,
+      "extent": 0.0184,
+      "used_by": [],
+      "top_words": [
+       "matua",
+       "tuarua",
+       "tuatoru",
+       "tuawhā",
+       "tuarima",
+       "tuawhitu"
+      ]
+     },
+     {
+      "id": "gaps-finer:36.0",
+      "size": 6,
+      "extent": 0.0133,
+      "used_by": [],
+      "top_words": [
+       "waiata",
+       "tito",
+       "titoa",
+       "waiatatia",
+       "waiata_rongonui",
+       "tuini"
+      ]
+     },
+     {
+      "id": "gaps-finer:48.1",
+      "size": 6,
+      "extent": 0.0177,
+      "used_by": [],
+      "top_words": [
+       "māngai",
+       "kaikōrero",
+       "takawaenga",
+       "mema_paremata",
+       "hei_waha_kōrero",
+       "waha_kōrero"
+      ]
+     },
+     {
+      "id": "gaps-finer:53.0",
+      "size": 6,
+      "extent": 0.0185,
+      "used_by": [],
+      "top_words": [
+       "tai_rāwhiti",
+       "tai_tokerau",
+       "tai_hauāuru",
+       "tūranganuiakiwa",
+       "waiapu",
+       "tai_tonga"
+      ]
+     },
+     {
+      "id": "gaps-finer:56.0",
+      "size": 6,
+      "extent": 0.0181,
+      "used_by": [],
+      "top_words": [
+       "tiaki",
+       "kaitiaki",
+       "whakaū",
+       "whakapūmau",
+       "tautiaki",
+       "whakawhiwhi"
+      ]
+     },
+     {
+      "id": "gaps-finer:89.0",
+      "size": 6,
+      "extent": 0.0174,
+      "used_by": [],
+      "top_words": [
+       "pirimia",
+       "hētana",
+       "kaiwhakawā_matua",
+       "paranihi",
+       "pita_pereiha",
+       "hōrana"
+      ]
+     },
+     {
+      "id": "gaps-finer:105.0",
+      "size": 6,
+      "extent": 0.0201,
+      "used_by": [],
+      "top_words": [
+       "taiaroa",
+       "tūhawaiki",
+       "karetai",
+       "pātuki",
+       "tenetahi",
+       "whakataupuka"
+      ]
+     },
+     {
+      "id": "gaps-finer:114.0",
+      "size": 6,
+      "extent": 0.0227,
+      "used_by": [],
+      "top_words": [
+       "mahinga",
+       "para",
+       "kohi",
+       "kohikohi",
+       "whakataka",
+       "whakakao"
+      ]
+     },
+     {
+      "id": "gaps-finer:121.1",
+      "size": 6,
+      "extent": 0.0265,
+      "used_by": [],
+      "top_words": [
+       "rāpata",
+       "meiha",
+       "kānara",
+       "mōkena",
+       "rūtene",
+       "rūtene_kānara"
+      ]
+     },
+     {
+      "id": "gaps-finer:161.1",
+      "size": 6,
+      "extent": 0.0229,
+      "used_by": [],
+      "top_words": [
+       "maire",
+       "moko_kauae",
+       "porou",
+       "mataora",
+       "puna_wai",
+       "tāhū"
+      ]
+     },
+     {
+      "id": "gaps-finer:3.5",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "tohu",
+       "whetū",
+       "matariki",
+       "paki",
+       "koru"
+      ]
+     },
+     {
+      "id": "gaps-finer:5.0",
+      "size": 5,
+      "extent": 0.0165,
+      "used_by": [],
+      "top_words": [
+       "tōrangapū",
+       "hauora",
+       "hapori",
+       "whakahaerenga",
+       "pāpori"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.3",
+      "size": 5,
+      "extent": 0.0162,
+      "used_by": [],
+      "top_words": [
+       "ao",
+       "māramatanga",
+       "reanga",
+       "koiora",
+       "tohungatanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.7",
+      "size": 5,
+      "extent": 0.0174,
+      "used_by": [],
+      "top_words": [
+       "tuku",
+       "whakarite",
+       "hōmai",
+       "homai",
+       "toha"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.8",
+      "size": 5,
+      "extent": 0.011,
+      "used_by": [],
+      "top_words": [
+       "whakahē",
+       "raruraru",
+       "tautohe",
+       "tautohetohe",
+       "taupatupatu"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.11",
+      "size": 5,
+      "extent": 0.0145,
+      "used_by": [],
+      "top_words": [
+       "aukati",
+       "ātete",
+       "wawao",
+       "whakamutu",
+       "pokanoa"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.17",
+      "size": 5,
+      "extent": 0.0205,
+      "used_by": [],
+      "top_words": [
+       "amuamu",
+       "tinihanga",
+       "wareware",
+       "whakapā",
+       "ahatia"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.20",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "pārekareka",
+       "kaingākau",
+       "rawe",
+       "ngākaunui",
+       "tino_rawe"
+      ]
+     },
+     {
+      "id": "gaps-finer:6.28",
+      "size": 5,
+      "extent": 0.014,
+      "used_by": [],
+      "top_words": [
+       "manako",
+       "whakaparahako",
+       "whakahāwea",
+       "whakarauora",
+       "takaroa"
+      ]
+     },
+     {
+      "id": "gaps-finer:9.9",
+      "size": 5,
+      "extent": 0.018,
+      "used_by": [],
+      "top_words": [
+       "whāiti",
+       "toitū",
+       "tārewa",
+       "otiia",
+       "tiketike"
+      ]
+     },
+     {
+      "id": "gaps-finer:11.0",
+      "size": 5,
+      "extent": 0.0127,
+      "used_by": [],
+      "top_words": [
+       "whakatūria",
+       "tohua",
+       "whakanōhia",
+       "meinga",
+       "whakaīngoatia"
+      ]
+     },
+     {
+      "id": "gaps-finer:12.6",
+      "size": 5,
+      "extent": 0.017,
+      "used_by": [],
+      "top_words": [
+       "kaha",
+       "pakari",
+       "mārō",
+       "ngāwari",
+       "hōhonu"
+      ]
+     },
+     {
+      "id": "gaps-finer:16.1",
+      "size": 5,
+      "extent": 0.013,
+      "used_by": [],
+      "top_words": [
+       "taiao",
+       "ahurea",
+       "tuakiri",
+       "kikokiko",
+       "āria"
+      ]
+     },
+     {
+      "id": "gaps-finer:16.4",
+      "size": 5,
+      "extent": 0.0111,
+      "used_by": [],
+      "top_words": [
+       "pūtaiao",
+       "hangarau",
+       "akomanga",
+       "rorohiko",
+       "hoahoanga"
+      ]
+     },
+     {
+      "id": "gaps-finer:19.5",
+      "size": 5,
+      "extent": 0.0166,
+      "used_by": [],
+      "top_words": [
+       "rohu",
+       "kaniātakirau",
+       "aokapurangi",
+       "rangiipāia",
+       "hinematioro"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.2",
+      "size": 5,
+      "extent": 0.0114,
+      "used_by": [],
+      "top_words": [
+       "one",
+       "oneone",
+       "kirikiri",
+       "keria",
+       "pungarehu"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.3",
+      "size": 5,
+      "extent": 0.019,
+      "used_by": [],
+      "top_words": [
+       "repo",
+       "maroke",
+       "pā_tuna",
+       "paru",
+       "ururua"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.8",
+      "size": 5,
+      "extent": 0.0179,
+      "used_by": [],
+      "top_words": [
+       "kari",
+       "taiapa",
+       "riki",
+       "tope",
+       "puihi"
+      ]
+     },
+     {
+      "id": "gaps-finer:22.9",
+      "size": 5,
+      "extent": 0.0205,
+      "used_by": [],
+      "top_words": [
+       "purua",
+       "angaanga",
+       "horahia",
+       "ngārehu",
+       "rimurapa"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.3",
+      "size": 5,
+      "extent": 0.0115,
+      "used_by": [],
+      "top_words": [
+       "rotorua",
+       "ōhinemutu",
+       "whakarewarewa",
+       "rotoiti",
+       "hōtēra"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.13",
+      "size": 5,
+      "extent": 0.0125,
+      "used_by": [],
+      "top_words": [
+       "rūātoki",
+       "ruatāhuna",
+       "riu",
+       "waikaremoana",
+       "waimana"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.15",
+      "size": 5,
+      "extent": 0.0116,
+      "used_by": [],
+      "top_words": [
+       "kaiapoi",
+       "waikanae",
+       "poutama",
+       "akaroa",
+       "taumutu"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.18",
+      "size": 5,
+      "extent": 0.018,
+      "used_by": [],
+      "top_words": [
+       "tikitiki",
+       "kao",
+       "mea_tāpuke",
+       "waiōmio",
+       "umuroa"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.22",
+      "size": 5,
+      "extent": 0.0178,
+      "used_by": [],
+      "top_words": [
+       "hūpēnui",
+       "hāwera",
+       "ōmāhu",
+       "waipukurau",
+       "pākōwhai"
+      ]
+     },
+     {
+      "id": "gaps-finer:23.23",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "raukawa",
+       "ii",
+       "pūkākī",
+       "hotunui",
+       "tānenuiarangi"
+      ]
+     },
+     {
+      "id": "gaps-finer:24.1",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "whakatuwheratanga",
+       "koroneihana",
+       "hui_whakanui",
+       "poukai",
+       "huritau"
+      ]
+     },
+     {
+      "id": "gaps-finer:26.0",
+      "size": 5,
+      "extent": 0.0153,
+      "used_by": [],
+      "top_words": [
+       "ēngari",
+       "kāti",
+       "heoti",
+       "waimarie",
+       "piipi"
+      ]
+     },
+     {
+      "id": "gaps-finer:31.0",
+      "size": 5,
+      "extent": 0.0163,
+      "used_by": [],
+      "top_words": [
+       "rākau",
+       "kōhatu",
+       "pounamu",
+       "toki",
+       "whao"
+      ]
+     },
+     {
+      "id": "gaps-finer:31.1",
+      "size": 5,
+      "extent": 0.0179,
+      "used_by": [],
+      "top_words": [
+       "taonga",
+       "kākahu",
+       "whāriki",
+       "kaka",
+       "pūeru"
+      ]
+     },
+     {
+      "id": "gaps-finer:32.0",
+      "size": 5,
+      "extent": 0.0136,
+      "used_by": [],
+      "top_words": [
+       "tēnā",
+       "tua_atu",
+       "hea",
+       "tāpiri",
+       "tāpae"
+      ]
+     },
+     {
+      "id": "gaps-finer:38.0",
+      "size": 5,
+      "extent": 0.021,
+      "used_by": [],
+      "top_words": [
+       "moana",
+       "paenga",
+       "hiwi",
+       "ngaru",
+       "awarua"
+      ]
+     },
+     {
+      "id": "gaps-finer:38.2",
+      "size": 5,
+      "extent": 0.0137,
+      "used_by": [],
+      "top_words": [
+       "tahataha",
+       "awaawa",
+       "pukepuke",
+       "ōnoke",
+       "whakaroto"
+      ]
+     },
+     {
+      "id": "gaps-finer:41.1",
+      "size": 5,
+      "extent": 0.0081,
+      "used_by": [],
+      "top_words": [
+       "whakaahua",
+       "tānga",
+       "pikitia",
+       "tēnei_whakaahua",
+       "tāngia"
+      ]
+     },
+     {
+      "id": "gaps-finer:44.0",
+      "size": 5,
+      "extent": 0.0152,
+      "used_by": [],
+      "top_words": [
+       "tahi",
+       "hoa",
+       "piri",
+       "ngātahi",
+       "ōna_hoa"
+      ]
+     },
+     {
+      "id": "gaps-finer:45.1",
+      "size": 5,
+      "extent": 0.0108,
+      "used_by": [],
+      "top_words": [
+       "nga",
+       "mo",
+       "no",
+       "ratou",
+       "tenei"
+      ]
+     },
+     {
+      "id": "gaps-finer:50.1",
+      "size": 5,
+      "extent": 0.0138,
+      "used_by": [],
+      "top_words": [
+       "haumi",
+       "tuarā",
+       "uku",
+       "mē",
+       "kimihia"
+      ]
+     },
+     {
+      "id": "gaps-finer:65.0",
+      "size": 5,
+      "extent": 0.0122,
+      "used_by": [],
+      "top_words": [
+       "pō",
+       "ata",
+       "ahiahi",
+       "awatea",
+       "rātapu"
+      ]
+     },
+     {
+      "id": "gaps-finer:69.0",
+      "size": 5,
+      "extent": 0.0192,
+      "used_by": [],
+      "top_words": [
+       "whakamahi",
+       "rauemi",
+       "whakamahinga",
+       "takahi_manatārua",
+       "kōnae_nei"
+      ]
+     },
+     {
+      "id": "gaps-finer:71.0",
+      "size": 5,
+      "extent": 0.0161,
+      "used_by": [],
+      "top_words": [
+       "ngata",
+       "āpirana_ngata",
+       "timi_kara",
+       "rangi_hīroa",
+       "māui_pōmare"
+      ]
+     },
+     {
+      "id": "gaps-finer:71.2",
+      "size": 5,
+      "extent": 0.0231,
+      "used_by": [],
+      "top_words": [
+       "āpirana",
+       "ahorangi",
+       "rotohiko",
+       "rangihau",
+       "raumoa"
+      ]
+     },
+     {
+      "id": "gaps-finer:75.0",
+      "size": 5,
+      "extent": 0.0116,
+      "used_by": [],
+      "top_words": [
+       "kuini",
+       "kuini_wikitōria",
+       "kāwana_tianara",
+       "rōre",
+       "kīngi_hōri"
+      ]
+     },
+     {
+      "id": "gaps-finer:80.1",
+      "size": 5,
+      "extent": 0.0171,
+      "used_by": [],
+      "top_words": [
+       "mētara",
+       "hōnore",
+       "hiriwa",
+       "hīra",
+       "tohu_whakahōnore"
+      ]
+     },
+     {
+      "id": "gaps-finer:81.0",
+      "size": 5,
+      "extent": 0.0123,
+      "used_by": [],
+      "top_words": [
+       "ariki",
+       "heuheu",
+       "iwikau",
+       "horonuku",
+       "heuheu_tūkino"
+      ]
+     },
+     {
+      "id": "gaps-finer:91.0",
+      "size": 5,
+      "extent": 0.0154,
+      "used_by": [],
+      "top_words": [
+       "eruera",
+       "rēweti",
+       "rōpiha",
+       "tāpihana",
+       "pārete"
+      ]
+     },
+     {
+      "id": "gaps-finer:97.0",
+      "size": 5,
+      "extent": 0.0187,
+      "used_by": [],
+      "top_words": [
+       "haria",
+       "ono_marama",
+       "hahua",
+       "pahemo",
+       "hemonga"
+      ]
+     },
+     {
+      "id": "gaps-finer:98.0",
+      "size": 5,
+      "extent": 0.016,
+      "used_by": [],
+      "top_words": [
+       "ua",
+       "papahurihia",
+       "atua_wera",
+       "nākahi",
+       "rukupō"
+      ]
+     },
+     {
+      "id": "gaps-finer:101.0",
+      "size": 5,
+      "extent": 0.01,
+      "used_by": [],
+      "top_words": [
+       "wiki",
+       "hāora",
+       "haora",
+       "meneti",
+       "hia_kē"
+      ]
+     },
+     {
+      "id": "gaps-finer:103.0",
+      "size": 5,
+      "extent": 0.0165,
+      "used_by": [],
+      "top_words": [
+       "ātaahua",
+       "poto",
+       "autaia",
+       "tāroaroa",
+       "mohoao"
+      ]
+     },
+     {
+      "id": "gaps-finer:108.0",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "tuku_iho",
+       "paihere",
+       "puri",
+       "taonga_tuku_iho",
+       "herenga"
+      ]
+     },
+     {
+      "id": "gaps-finer:115.0",
+      "size": 5,
+      "extent": 0.0151,
+      "used_by": [],
+      "top_words": [
+       "maihi",
+       "waaka",
+       "wēpiha",
+       "raharuhi_rukupō",
+       "perohuka"
+      ]
+     },
+     {
+      "id": "gaps-finer:126.0",
+      "size": 5,
+      "extent": 0.0134,
+      "used_by": [],
+      "top_words": [
+       "orokohanga",
+       "takenga_mai",
+       "takenga",
+       "ao_tūroa",
+       "ira_tangata"
+      ]
+     },
+     {
+      "id": "gaps-finer:129.0",
+      "size": 5,
+      "extent": 0.0149,
+      "used_by": [],
+      "top_words": [
+       "pōtiki",
+       "taurima",
+       "peti",
+       "tamariki_tokorima",
+       "tamariki_tokowhā"
+      ]
+     },
+     {
+      "id": "gaps-finer:131.1",
+      "size": 5,
+      "extent": 0.0146,
+      "used_by": [],
+      "top_words": [
+       "ua_haumēne",
+       "tohu_kākahi",
+       "kooti_arikirangi",
+       "whitiorongomai",
+       "tūruki"
+      ]
+     },
+     {
+      "id": "gaps-finer:139.3",
+      "size": 5,
+      "extent": 0.0141,
+      "used_by": [],
+      "top_words": [
+       "rāhera",
+       "taipari",
+       "mākere",
+       "takarangi",
+       "miha"
+      ]
+     },
+     {
+      "id": "gaps-finer:165.0",
+      "size": 5,
+      "extent": 0.0274,
+      "used_by": [],
+      "top_words": [
+       "anōtia",
+       "huraina",
+       "kitea_nuitia",
+       "tūhuratia",
+       "korikori"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
