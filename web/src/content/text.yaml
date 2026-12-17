@@ -119,8 +119,8 @@ tour:
 
     - title: Te mahi kai
       body: >-
-        Zoom into a neighbourhood and a theme appears. These words are for seafood:
-        tuna, īnanga, kōura, pipi, pāua, kina and more.
+        Zoom into a neighbourhood and a theme appears. These words are different foods:
+        tuna, īnanga, kōura, aruhe, raupō, kiekie and more.
       placement: bottom
       theme: kai
 
@@ -140,7 +140,7 @@ tour:
     - title: Ngā marama
       body: >-
         The months of the year also form a tight little cluster,
-        next to Mārama - the word for 'Moon' and 'Month'
+        next to marama - the word for 'Moon' and 'Month'
       placement: bottom
       theme: marama
 
@@ -219,9 +219,9 @@ about:
   nerds:
     - heading: Text
       text: |
-        The Māori-language edition of Te Ara contains about 1.6 million characters across roughly
+        The Māori-language edition of Te Ara contains about 1.6 million words across roughly
         5,400 pages. There are 20,571 distinct words in Te Ara, but I chose to include only those
-        words which occur at least 20 times - resulting in a total of 3,251 words visible in
+        words which occur at least 20 times - resulting in a total of 3,560 words visible in
         pūmotomoto.
 
     - heading: Word vectors
