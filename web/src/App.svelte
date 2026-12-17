@@ -281,7 +281,7 @@
   </div>
 
   {#if selected}
-    <WordCard kupu={selected} {items} onpick={select} onclose={() => select(null)} />
+    <WordCard kupu={selected} {items} english={english} onpick={select} onclose={() => select(null)} />
   {:else if activeTheme && !touring}
     <ThemeCard theme={activeTheme} onpick={select} onclose={() => selectTheme(null)} />
   {/if}

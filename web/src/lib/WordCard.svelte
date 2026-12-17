@@ -5,17 +5,20 @@
   let {
     kupu,
     items,
+    english = false,
     onpick,
     onclose,
   }: {
     kupu: Kupu;
     items: Kupu[];
+    /** Show the English (the English button is on). */
+    english?: boolean;
     onpick: (k: Kupu) => void;
     onclose: () => void;
   } = $props();
 
   const nearby = $derived(nearestInLayout(items, kupu, 8));
-  const tr = $derived(kupu.tr);
+  const tr = $derived(english ? kupu.tr : undefined);
   /** A proper noun's written form, when it says more than the label (kooti -> Te Kooti). */
   const properName = $derived(tr?.name && tr.name.toLowerCase() !== kupu.label.toLowerCase() ? tr.name : null);
 </script>
@@ -55,7 +58,7 @@
     <h3>{T.word_card.nearby}</h3>
     <ul>
       {#each nearby as k (k.word)}
-        {@const en = englishShort(k)}
+        {@const en = english ? englishShort(k) : undefined}
         <li>
           <button onclick={() => onpick(k)}
             >{k.label}{#if en}<span class="en" lang="en">{en}</span>{/if}</button
