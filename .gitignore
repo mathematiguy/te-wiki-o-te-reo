@@ -111,3 +111,11 @@ models/*
 .RData
 .Rhistory
 *.Rproj
+
+# Report PDFs and LaTeX build files (make reports; clean-reports)
+reports/**/*.pdf
+reports/**/*.aux
+reports/**/*.fdb_latexmk
+reports/**/*.fls
+reports/**/*.log
+reports/**/*.out

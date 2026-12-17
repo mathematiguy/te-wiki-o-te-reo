@@ -72,14 +72,25 @@ from, written as "the cluster containing *seed word* in clustering pass *pass*".
 themes are compact and don't overlap, and writes:
 
 - `web/public/data/te-ara-tsne.themes.json`, which the web app loads;
-- `reports/themes/te-ara-tsne.md`, which explains where each theme comes from.
+- `reports/themes/te-ara-tsne.tex`, the review document: every theme's names, review status,
+  source clusters and words.
 
-`cluster_candidates` writes `reports/themes/te-ara-tsne-candidates.md`, every cluster in every
+`cluster_candidates` writes `reports/themes/te-ara-tsne-candidates.tex`, every cluster in every
 pass with the themes built from it, for finding new themes.
+
+**Reports.** The reports are LaTeX (style: `reports/pumotomoto.sty`), compiled to PDFs beside
+them in a TeX Live container (`containers/latex.Dockerfile`). PDFs are not committed.
+
+```sh
+make latex-docker   # build the LaTeX image (once; TeX Live full, ~6 GB)
+make reports        # compile every reports/**/*.tex that changed
+make reports-watch  # recompile on save
+```
 
 **Reviewing names.** The theme names were drafted by Claude and are marked `name_status: draft`.
 To review one, edit its `name` / `english` in `themes/te-ara-tsne.yaml`, set
-`name_status: reviewed`, and run `make repro`. The report shows how many names are still drafts.
+`name_status: reviewed`, and run `make repro && make reports`. The PDF shows how many names are
+still drafts.
 
 ## Attribution
 

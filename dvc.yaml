@@ -109,7 +109,8 @@ stages:
   # ------------------------------------------------------------------ themes
   # The map's themes: every cluster named in themes/te-ara-tsne.yaml is re-derived from the
   # layout with the DBSCAN passes in params.yaml, checked (compact, no overlaps, no shared
-  # words), and written as the JSON the web app loads plus a report on where each theme comes from.
+  # words), and written as the JSON the web app loads plus a LaTeX review document
+  # (reports/themes/, compiled by `make reports`).
   build_themes:
     cmd: >-
       python3 -m pumotomoto.stages.build_themes

@@ -55,6 +55,35 @@ analysis-test:
 analysis-shell:
 	$(ANALYSIS_RUN) bash
 
+# --- Reports (reports/, LaTeX) --------------------------------------------
+# Render every LaTeX document under reports/ to a PDF beside it (only those whose .tex is newer than
+# the PDF; `make -B reports` rebuilds all), in the LaTeX container (containers/latex.Dockerfile).
+# Some are written by DVC stages (reports/themes/, from `make repro`). TEXINPUTS finds
+# reports/pumotomoto.sty from each subdirectory. PDFs are not committed.
+LATEX_IMAGE ?= $(IMAGE)-latex
+LATEX_RUN ?= docker run -i $(WEB_TTY) --init --rm -v $$(pwd):/code -w /code \
+	-u $$(id -u):$$(id -g) -e HOME=/tmp -e TEXINPUTS=/code/reports: $(LATEX_IMAGE):latest
+REPORT_TEX := $(shell find reports -name '*.tex' -not -name '.*')
+REPORT_PDF := $(REPORT_TEX:.tex=.pdf)
+
+.PHONY: latex-docker reports reports-watch clean-reports
+latex-docker:
+	docker build --tag $(LATEX_IMAGE):latest -f containers/latex.Dockerfile .
+
+reports: $(REPORT_PDF)
+
+reports/%.pdf: reports/%.tex reports/pumotomoto.sty
+	$(LATEX_RUN) bash reports/build.sh $<
+
+# Rebuild a report whenever its .tex changes (entr; Ctrl-C stops)
+reports-watch:
+	$(LATEX_RUN) sh -c "find reports -name '*.tex' | entr -n bash reports/build.sh /_"
+
+# Delete what LaTeX leaves besides the PDFs (by extension, so failed builds are caught too)
+REPORT_BYPRODUCTS := aux fdb_latexmk fls log out toc xdv synctex.gz
+clean-reports:
+	find reports -type f \( $(foreach e,$(REPORT_BYPRODUCTS),-name '*.$(e)' -o) -false \) -print -delete
+
 # --- Web front end (web/) -------------------------------------------------
 WEB_IMAGE ?= $(IMAGE)-web
 WEB_TTY := $(shell [ -t 0 ] && echo -t)

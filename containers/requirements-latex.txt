@@ -1,0 +1,4 @@
+# The LaTeX container's Python (/opt/venv): DVC and PyYAML, so pipeline commands can run in this
+# container too, at the version the analysis container pins.
+dvc==3.67.1
+pyyaml==6.0.5

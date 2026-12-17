@@ -50,7 +50,7 @@ stages:
     layout: web/public/data/te-ara-tsne.csv   # word2vec + t-SNE layout from notebooks/ (not re-run)
     spec: themes/te-ara-tsne.yaml             # human-readable theme names and sources
     output: web/public/data/te-ara-tsne.themes.json
-    report: reports/themes/te-ara-tsne.md
+    report: reports/themes/te-ara-tsne.tex
 
     # DBSCAN passes over the 2D layout, run in this order. eps is in the layout's
     # own units (the t-SNE map is about 136 units across).
@@ -79,6 +79,6 @@ stages:
       max_swallowed: 2      # words of another theme allowed inside a theme's outline
 
   cluster_candidates:
-    report: reports/themes/te-ara-tsne-candidates.md
+    report: reports/themes/te-ara-tsne-candidates.tex
     min_size: 5
     top_words: 15

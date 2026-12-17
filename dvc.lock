@@ -4,12 +4,12 @@ stages:
     cmd: python3 -m pumotomoto.stages.build_themes --layout 
       web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --output 
       web/public/data/te-ara-tsne.themes.json --report 
-      reports/themes/te-ara-tsne.md
+      reports/themes/te-ara-tsne.tex
     deps:
     - path: pumotomoto/stages/build_themes.py
       hash: md5
-      md5: 999b18dedadbdba248da6885950097fc
-      size: 4867
+      md5: 2db2ad0b10712db36fabd7fc47c6c6dd
+      size: 6719
     - path: pumotomoto/themes.py
       hash: md5
       md5: 0d16c295ea118f0594c2f686914376e0
@@ -47,10 +47,10 @@ stages:
             eps: 1.3
             min_samples: 3
     outs:
-    - path: reports/themes/te-ara-tsne.md
+    - path: reports/themes/te-ara-tsne.tex
       hash: md5
-      md5: 7f8b111763bb7329a81b98a7cfe250e1
-      size: 52888
+      md5: 5468ae1f8a53a2f5f21184bc33037ca6
+      size: 76144
     - path: web/public/data/te-ara-tsne.themes.json
       hash: md5
       md5: 976a6aa112776da921b09fb581c1622e
@@ -58,12 +58,12 @@ stages:
   cluster_candidates:
     cmd: python3 -m pumotomoto.stages.cluster_candidates --layout 
       web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --report 
-      reports/themes/te-ara-tsne-candidates.md
+      reports/themes/te-ara-tsne-candidates.tex
     deps:
     - path: pumotomoto/stages/cluster_candidates.py
       hash: md5
-      md5: 60628f3e8cc0595432ae1d92b3553113
-      size: 2862
+      md5: 1839331f490f9dc9a9f2eb0844564c99
+      size: 3876
     - path: pumotomoto/themes.py
       hash: md5
       md5: 0d16c295ea118f0594c2f686914376e0
@@ -98,14 +98,14 @@ stages:
             eps: 1.3
             min_samples: 3
         stages.cluster_candidates:
-          report: reports/themes/te-ara-tsne-candidates.md
+          report: reports/themes/te-ara-tsne-candidates.tex
           min_size: 5
           top_words: 15
     outs:
-    - path: reports/themes/te-ara-tsne-candidates.md
+    - path: reports/themes/te-ara-tsne-candidates.tex
       hash: md5
-      md5: 62d7ffc2e6ab85d8dd92e75d28f9277b
-      size: 63831
+      md5: f9e34a440d48b7f965e287b92d4c02d2
+      size: 77468
   clean_te_ara:
     cmd: python3 -m pumotomoto.stages.clean_te_ara --source 
       sources/teara-mi-content.txt --output data/te-ara/sentences.txt --metrics 

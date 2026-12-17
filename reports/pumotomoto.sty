@@ -1,0 +1,97 @@
+% Shared style for the project's reports (LuaLaTeX), adapted from controlled-generation-for-ocr's
+% reports/ocrreport.sty. Use with \documentclass[11pt]{article} and \usepackage{pumotomoto}; then
+% \title{...}, \date{...}, optionally \lede{...}, and \makereporttitle.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pumotomoto}[2026/12/17 Report style for te-wiki-o-te-reo (Pūmotomoto)]
+
+\RequirePackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+
+% ---- Fonts: Libertinus for text, Fira Sans for headings, JuliaMono for code (all in TeX Live).
+% Glyphs these lack (e.g. arrows, ∋) fall back to JuliaMono.
+\RequirePackage{fontspec}
+\directlua{luaotfload.add_fallback("pmfallback", {"JuliaMono:mode=harf;"})}
+\setmainfont{Libertinus Serif}[RawFeature={fallback=pmfallback}]
+\setsansfont{Fira Sans}[RawFeature={fallback=pmfallback}, BoldFont={Fira Sans SemiBold}]
+\setmonofont{JuliaMono}[Scale=MatchLowercase, RawFeature={fallback=pmfallback}]
+\RequirePackage{microtype}
+
+% ---- Colours: the map's theme gold, darkened for print
+\RequirePackage[table]{xcolor}
+\definecolor{accent}{HTML}{8A5A00}
+\definecolor{gold}{HTML}{FFD278}
+\definecolor{zone}{HTML}{FFF6E2}
+\definecolor{muted}{HTML}{5B6272}
+\definecolor{good}{HTML}{1E8A5A}
+\definecolor{bad}{HTML}{C2410C}
+\definecolor{rulegrey}{HTML}{E4DED2}
+
+% ---- Tables, lists, floats
+\RequirePackage{booktabs,tabularx,longtable,array,makecell}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt, parsep=0pt}
+\RequirePackage{caption}
+\captionsetup{font=small, labelfont={bf,sf}, skip=6pt}
+\RequirePackage{float}
+\RequirePackage{needspace}
+\setlength{\emergencystretch}{3em}
+\RequirePackage[skip=6pt plus 2pt]{parskip}
+
+% ---- Code and paths: underscores print as-is in text; \file breaks long paths anywhere
+\RequirePackage[strings]{underscore}
+\RequirePackage{xurl}
+\RequirePackage[colorlinks=true, linkcolor=accent, urlcolor=accent]{hyperref}
+\urlstyle{tt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texorpdfstring{\nolinkurl{#1}}{#1}}
+
+% ---- Headings
+\RequirePackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries}{\textcolor{accent}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries}{\textcolor{accent}{\thesubsection}}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries}{\textcolor{accent}{\thesubsubsection}}{0.6em}{}
+\titleformat{\paragraph}[runin]{\sffamily\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---- Title block: \title, \date, optional \lede{...}, then \makereporttitle
+\RequirePackage{fancyhdr}
+\newcommand{\@lede}{}
+\newcommand{\lede}[1]{\renewcommand{\@lede}{#1}}
+\newcommand{\makereporttitle}{%
+  \thispagestyle{plain}%
+  \begin{flushleft}
+    {\sffamily\small\textcolor{accent}{\bfseries Pūmotomoto \textperiodcentered{} te-wiki-o-te-reo}\par}\vspace{6pt}
+    {\sffamily\huge\bfseries\@title\par}\vspace{6pt}
+    {\sffamily\color{muted}\@date\par}\vspace{4pt}
+    {\color{accent}\rule{\linewidth}{1.2pt}\par}
+    \ifx\@lede\@empty\else\vspace{6pt}{\large\@lede\par}\fi
+  \end{flushleft}\vspace{4pt}%
+  \pagestyle{fancy}\fancyhf{}%
+  \fancyhead[R]{\sffamily\footnotesize\color{muted}\@title}%
+  \fancyfoot[C]{\sffamily\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---- Boxes: \begin{headline}...\end{headline} for the main point; \begin{note}{Title}...\end{note}
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{headline}{enhanced, breakable, colback=zone, colframe=accent, boxrule=0pt,
+  leftrule=3pt, arc=0pt, left=10pt, right=10pt, top=6pt, bottom=6pt, fontupper=\normalsize}
+\newtcolorbox{note}[1]{enhanced, breakable, colback=white, colframe=rulegrey, boxrule=0.6pt,
+  arc=0pt, left=8pt, right=8pt, top=4pt, bottom=6pt, title={\sffamily\bfseries\small #1},
+  coltitle=black, colbacktitle=white, attach title to upper={\par\smallskip}}
+% Key figures: \begin{kpis}{3} \kpi{98}{themes} ... \end{kpis}
+\newenvironment{kpis}[1]{\begin{tcbraster}[raster columns=#1, raster equal height,
+  raster column skip=6pt, raster before skip=6pt, raster after skip=8pt]}{\end{tcbraster}}
+\newcommand{\kpi}[2]{\begin{tcolorbox}[enhanced, colback=accent, colframe=accent, arc=0pt,
+  boxrule=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt, coltext=white]
+  \raggedright{\sffamily\LARGE\bfseries #1\par}\vspace{2pt}{\sffamily\footnotesize #2\par}\end{tcolorbox}}
+
+% ---- Review status tags: \status{draft} or \status{reviewed}
+\RequirePackage{etoolbox}
+\newcommand{\status}[1]{{\sffamily\footnotesize\bfseries
+  \ifstrequal{#1}{reviewed}{\textcolor{good}{REVIEWED}}{\textcolor{bad}{DRAFT}}}}
+
+\endinput
