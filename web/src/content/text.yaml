@@ -67,7 +67,7 @@ word_card:
   proper_noun: A name, so not translated
   no_translation: No English translation yet
   unsure: The translator was unsure of this one
-  draft: Draft translation by an AI, not yet checked by a speaker of te reo
+  draft: Draft translation for review
   stats: Word {rank} out of {total} · {count} occurrences
   dictionary: Look up in Te Aka Māori Dictionary ↗
   nearby: Nearby on the map
@@ -104,7 +104,9 @@ tour:
     - title: Nau mai, haere mai!
       body: >-
         Pūmotomoto is a map of {words} words in te reo Māori from Te Ara Encyclopedia of New Zealand.
-        Each dot is a word. The map is the output of a small AI model I designed on my laptop in 2018.
+        Each dot is a word. The map is the output of a small machine learning model I designed on my
+        laptop in 2018.
+
         Two words are nearby in the map if they occur often in related contexts.
         Themes are arranged from clusters of similar words. Common words are bigger and redder, rare
         words are small and white.
@@ -256,11 +258,11 @@ about:
 
     - heading: Translations
       text: |
-        The English translations are drafts written by an AI and have not yet been checked by a
-        speaker of te reo. A Māori word can have many translations, so each word was translated with
-        its eight nearest neighbours on the map in view, choosing the sense that best explains them
-        (usually, but not always, the most common one). Names of people, places, iwi and waka are
-        left untranslated.
+        The English translations are drafts written by Claude Opus 5.5 and have not yet been checked
+        by a speaker of te reo. A Māori word can have many translations, so each word was translated
+        with its eight nearest neighbours on the map in view, choosing the sense that best explains
+        them (usually, but not always, the most common one). Names of people, places, iwi and waka
+        are left untranslated.
 
     - heading: Drawing
       text: |
