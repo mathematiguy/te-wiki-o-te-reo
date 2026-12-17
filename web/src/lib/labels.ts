@@ -36,6 +36,11 @@ export interface PlaceOptions {
   forced?: LabelCandidate[];
   /** Screen areas already taken (e.g. theme names); labels avoid them. */
   blocked?: Rect[];
+  /**
+   * Clear space kept around each label, in px: no other label may come closer than this
+   * (forced labels are placed regardless).
+   */
+  clearance?: { x: number; y: number };
   /** The label's text (default: the word's label). */
   text?: (item: Kupu) => string;
   /** A second line for a label; labels with one are taller. */
@@ -67,6 +72,7 @@ const CELL = 64;
  */
 export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
   const { width, height, budget, fontSize, measure, forced = [], blocked = [] } = opts;
+  const { clearance = { x: 0, y: 0 } } = opts;
   const { text: textOf = (k: Kupu) => k.label, sub: subOf, subFontSize = fontSize * 0.8, measureSub = (t: string) => measure(t, false) } = opts;
   const cols = Math.max(1, Math.ceil(width / CELL));
   const rows = Math.max(1, Math.ceil(height / CELL));
@@ -81,7 +87,9 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
     Math.min(rows - 1, Math.floor(b.y1 / CELL)),
   ];
 
-  const collides = (b: Rect) => {
+  const collides = (box: Rect) => {
+    const { x, y } = clearance;
+    const b = { x0: box.x0 - x, y0: box.y0 - y, x1: box.x1 + x, y1: box.y1 + y };
     const [cx0, cx1, cy0, cy1] = cellRange(b);
     for (let cy = cy0; cy <= cy1; cy++) {
       for (let cx = cx0; cx <= cx1; cx++) {

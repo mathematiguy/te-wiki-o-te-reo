@@ -89,3 +89,17 @@ describe('placeLabels with a second line', () => {
     expect(withSub[1].x1).toBeLessThan(100); // pushed to the left side
   });
 });
+
+describe('placeLabels clearance', () => {
+  it('keeps the given space between labels', () => {
+    const cands: LabelCandidate[] = [
+      { item: a, x: 100, y: 100, r: 2 },
+      { item: b, x: 300, y: 116, r: 2 },
+      { item: c, x: 100, y: 116, r: 2 },
+    ];
+    // Without clearance gamma fits just below alpha; with 8px it does not.
+    expect(placeLabels(cands, opts).map((l) => l.item.word)).toEqual(['alpha', 'beta', 'gamma']);
+    const spaced = placeLabels(cands, { ...opts, clearance: { x: 8, y: 8 } });
+    expect(spaced.map((l) => l.item.word)).toEqual(['alpha', 'beta']);
+  });
+});

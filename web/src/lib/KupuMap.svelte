@@ -54,6 +54,15 @@
    */
   const WORD_LABELS_FROM = 2;
   const WORD_LABELS_FULL = 3.5;
+  /**
+   * Word labels on screen at once: one per this many square px, at most LABEL_MAX, and fewer at
+   * middle zoom, where the theme outlines are also showing (LABEL_BUDGET_FULL_AT: full budget).
+   */
+  const LABEL_AREA = 6000;
+  const LABEL_MAX = 220;
+  const LABEL_BUDGET_FULL_AT = 8;
+  /** Clear space kept around each word label, in px. */
+  const LABEL_CLEARANCE = { x: 8, y: 4 };
   const PADDING = 24;
 
   let container: HTMLDivElement;
@@ -341,7 +350,11 @@
     labelBoxes = placeLabels(candidates(), {
       width,
       height,
-      budget: Math.min(400, Math.round((width * height) / 2500)),
+      budget: Math.round(
+        Math.min(LABEL_MAX, (width * height) / LABEL_AREA) *
+          (themes.length ? Math.min(1, Math.max(0.4, transform.k / LABEL_BUDGET_FULL_AT)) : 1),
+      ),
+      clearance: LABEL_CLEARANCE,
       fontSize: FONT_SIZE,
       measure,
       forced,
