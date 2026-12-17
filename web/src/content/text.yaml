@@ -36,6 +36,9 @@ search:
 # The buttons in the bottom right. label is shown beside the icon; screen_reader is read aloud.
 buttons:
   themes: Themes
+  english:
+    label: English
+    screen_reader: Show English translations on the map
   about:
     label: About
     screen_reader: About Pūmotomoto
@@ -59,7 +62,12 @@ themes_list:
   close: Close themes
 
 # The card for a selected word. stats: {rank}, {total} and {count} are filled in.
+# The English comes from translations/te-ara-tsne.yaml; the notes go under it.
 word_card:
+  proper_noun: A name, so not translated
+  no_translation: No English translation yet
+  unsure: The translator was unsure of this one
+  draft: Draft translation by an AI, not yet checked by a speaker of te reo
   stats: Word {rank} out of {total} · {count} occurrences
   dictionary: Look up in Te Aka Māori Dictionary ↗
   nearby: Nearby on the map
@@ -174,8 +182,8 @@ tour:
     - title: Over to you
       body: >-
         Use these buttons to zoom in and out, and press pūmotomoto in the bottom left to go back
-        to the whole map. About tells you more about the map and its sources, and Tour replays
-        this tour. Happy exploring!
+        to the whole map. English shows a translation under each word. About tells you more about
+        the map and its sources, and Tour replays this tour. Happy exploring!
       placement: bottom
       target: controls
       overview: true
@@ -245,6 +253,14 @@ about:
         We then used an algorithm to scan over the 2D map, picking out dense groups of words that
         were then curated by hand. A number of rules were applied to try and get the themes to look
         right on the screen.
+
+    - heading: Translations
+      text: |
+        The English translations are drafts written by an AI and have not yet been checked by a
+        speaker of te reo. A Māori word can have many translations, so each word was translated with
+        its eight nearest neighbours on the map in view, choosing the sense that best explains them
+        (usually, but not always, the most common one). Names of people, places, iwi and waka are
+        left untranslated.
 
     - heading: Drawing
       text: |

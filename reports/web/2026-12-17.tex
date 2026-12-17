@@ -174,8 +174,9 @@ on the site lives, so you can change it. Then how to preview a change and publis
 \begin{headline}
 \textbf{To change some text:} it is all in one file, \file{web/src/content/text.yaml}. Find the text there
 (section~\ref{sec:text} lists every one with its line) and edit it. Check it with \code{make web-dev} (a live preview at \url{http://localhost:5173}),
-then \code{make web-build}, commit, and push; the site updates itself (section~\ref{sec:publish}). Theme names are
-the exception: they live in \file{themes/te-ara-tsne.yaml} with the rest of the theme data (section~\ref{sec:data}).
+then \code{make web-build}, commit, and push; the site updates itself (section~\ref{sec:publish}). Theme names and
+the words' English are the exceptions: they live in \file{themes/te-ara-tsne.yaml} and
+\file{translations/te-ara-tsne.yaml}, with the rest of the data (section~\ref{sec:data}).
 \end{headline}
 
 \section{How the site is put together}
@@ -197,8 +198,9 @@ happens in the visitor's browser: there is no server code and no database, only 
 \node[data, minimum width=5.4cm] (lib) at (-4.6, -5.7) {\code{data.ts} \code{themes.ts} \code{search.ts}\\
   \code{labels.ts} \code{colour.ts} \code{tour.ts}\\\code{text.svelte.ts}\quad\footnotesize logic, no screen of its own};
 \node[data, minimum width=4.2cm, draw=accent, very thick] (text) at (4.6, -1.15) {\file{content/text.yaml}\\\footnotesize all the site's text};
-\node[data, minimum width=5.6cm] (dat) at (4.6, -5.7) {\file{web/public/data/}\\\footnotesize
-  \code{te-ara-tsne.csv} (the words)\\\footnotesize \code{te-ara-tsne.themes.json} (the themes)};
+\node[data, minimum width=5.6cm] (dat) at (4.6, -5.9) {\file{web/public/data/}\\\footnotesize
+  \code{te-ara-tsne.csv} (the words)\\\footnotesize \code{te-ara-tsne.themes.json} (the themes)\\\footnotesize
+  \code{te-ara-tsne.translations.json} (the English)};
 \draw[flow] (html) -- (main);
 \draw[flow] (main) -- (app);
 \draw[flow, dashed] (text.south west) -- (app.north east);
@@ -288,6 +290,13 @@ typed_numbers()
   \file{web/public/data/te-ara-tsne.themes.json}, which the site loads; then build and publish as below. Don't edit
   that JSON file directly: \code{make repro} overwrites it. The review document
   (\file{reports/themes/te-ara-tsne.tex}) lists every theme.
+\item[The words' English] On the word card, in search results, beside nearby words, and under the map's labels
+  when the English button is on. It comes from \file{translations/te-ara-tsne.yaml}: one entry per word, either an
+  English gloss (its first sense, before any \code{;}, is the short form shown on the map) or a proper noun with a
+  short description. The file's header explains the format. The glosses are AI drafts, and while the file says
+  \code{status: draft} the word card says so. After editing it, \code{make repro} checks there is exactly one entry
+  for every word on the map and rewrites \file{web/public/data/te-ara-tsne.translations.json}. The UMAP layout has
+  the same words and uses the same file.
 \item[The words] Every word on the map comes from \file{web/public/data/te-ara-tsne.csv}, the 2018 layout.
   Phrases are stored with underscores (\code{tai_rāwhiti}) and shown with spaces. They are the data, so they are not
   edited by hand.

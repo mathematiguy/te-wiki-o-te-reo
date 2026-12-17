@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseCsv } from './data';
+import { applyTranslations, parseCsv } from './data';
 import { search } from './search';
 
 const items = parseCsv(`word,x_coord,y_coord,word_count,rank
@@ -33,5 +33,30 @@ describe('search', () => {
   it('returns nothing for a blank query and respects the limit', () => {
     expect(words('   ')).toEqual([]);
     expect(search(items, 'a', 2)).toHaveLength(2);
+  });
+});
+
+describe('search in English', () => {
+  const list = parseCsv(`word,x_coord,y_coord,word_count,rank
+aroha,0,0,90,1
+kai,0,0,80,2
+loveli,0,0,5,3
+kaimoana,0,0,4,4
+`);
+  applyTranslations(list, {
+    status: 'draft',
+    words: { aroha: { en: 'love, compassion' }, kai: { en: 'food; eat' }, kaimoana: { en: 'seafood' } },
+  });
+  const find = (q: string) => search(list, q).map((k) => k.word);
+
+  it('finds a word by the start of a word in its English, after Māori matches', () => {
+    expect(find('love')).toEqual(['loveli', 'aroha']);
+    expect(find('compass')).toEqual(['aroha']);
+    expect(find('food')).toEqual(['kai']);
+  });
+
+  it('does not match inside an English word, or for short queries', () => {
+    expect(find('ood')).toEqual([]);
+    expect(find('ea')).toEqual([]);
   });
 });

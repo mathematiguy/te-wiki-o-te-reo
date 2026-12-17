@@ -8,7 +8,10 @@ rewrite of the D3 mock-up in `D3/`, built with Svelte 5, TypeScript and Vite, an
 drawn on a canvas so it stays fast on phones.
 
 - Search ignores macrons and case (`nga` finds `ngā`); press `/` to jump to it.
-- Tap or click a word to see its frequency, a Te Aka dictionary link and nearby words.
+- Tap or click a word to see its English, its frequency, a Te Aka dictionary link and nearby words.
+- English: every word has a draft English translation (names are left untranslated), shown on its
+  card, in search results and beside nearby words; the English button also shows it under the
+  map's labels and theme names. Search finds words by their English too (`love` finds `aroha`).
 - Pinch/scroll to zoom, drag to pan; the map refits on resize and rotation.
 - Themes: 98 named neighbourhoods (birds, sport, Te Tiriti o Waitangi…) are outlined on the
   map and can be browsed from the Themes button. They live in
@@ -52,7 +55,8 @@ make analysis-test     # pipeline unit tests
 ```
 sources/teara-mi-content.txt
   └─ clean_te_ara ─ phrases ─ word2vec ─ layouts (frozen) ─┬─ build_themes
-                                                           └─ cluster_candidates
+                                                           ├─ cluster_candidates
+                                                           └─ build_translations
 ```
 
 `reports/pipeline/2026-12-17.tex` (compiled with `make reports`) describes the whole pipeline:
@@ -109,6 +113,15 @@ make reports-watch  # recompile on save
 To review one, edit its `name` / `english` in `themes/te-ara-tsne.yaml`, set
 `name_status: reviewed`, and run `make repro && make reports`. The PDF shows how many names are
 still drafts.
+
+**Translations.** `translations/te-ara-tsne.yaml` gives every word on the map an English gloss,
+or marks it as a proper noun with a short description (its header explains the format). The
+glosses were drafted by Claude with each word's eight nearest map neighbours in view, choosing the
+sense that fits the neighbours, and the file is marked `status: draft`; entries the drafter was
+unsure of have `check: true`. The `build_translations` stage checks there is exactly one entry for
+every word on the map and writes `web/public/data/te-ara-tsne.translations.json` (and counts to
+`outputs/translations/te-ara-tsne/numbers.json`). After reviewing, set `status: reviewed` and run
+`make repro`; the site then stops calling the translations drafts.
 
 ## Attribution
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { T, fill } from './text.svelte';
-  import type { Kupu } from './data';
+  import { englishShort, type Kupu } from './data';
   import { search } from './search';
 
   let {
@@ -112,6 +112,9 @@
           onpointerenter={() => (active = i)}
         >
           <span class="word">{k.label}</span>
+          {#if englishShort(k) ?? k.tr?.about}
+            <span class="en" lang="en">{englishShort(k) ?? k.tr?.about}</span>
+          {/if}
           <span class="count">{k.count.toLocaleString('en-NZ')}</span>
         </li>
       {:else}
@@ -244,7 +247,23 @@
   li.active {
     background: rgba(255, 210, 120, 0.12);
   }
+  .word {
+    flex: none;
+  }
+  .en {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-style: italic;
+    color: #9aa7b4;
+    align-self: center;
+  }
   .count {
+    flex: none;
+    margin-left: auto;
     color: #888;
     font-size: 14px;
     font-variant-numeric: tabular-nums;

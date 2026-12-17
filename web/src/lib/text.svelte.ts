@@ -29,6 +29,7 @@ export interface SiteText {
   search: { placeholder: string; no_matches: string; screen_reader: string; clear: string };
   buttons: {
     themes: string;
+    english: Labelled;
     about: Labelled;
     tour: Labelled;
     zoom_in: Labelled;
@@ -42,7 +43,17 @@ export interface SiteText {
     no_matches: string;
     close: string;
   };
-  word_card: { stats: string; dictionary: string; nearby: string; close: string; screen_reader: string };
+  word_card: {
+    stats: string;
+    proper_noun: string;
+    no_translation: string;
+    unsure: string;
+    draft: string;
+    dictionary: string;
+    nearby: string;
+    close: string;
+    screen_reader: string;
+  };
   theme_card: { kind: string; count: string; more: string; fewer: string; close: string; screen_reader: string };
   tour: {
     buttons: { skip: string; close: string; back: string; next: string; first_next: string; last_next: string };

@@ -11,6 +11,30 @@ export interface Kupu {
   count: number;
   /** 1 = most frequent. */
   rank: number;
+  /** English, if the corpus has translations (translations/te-ara-tsne.yaml). */
+  tr?: Translation;
+  /** Folded English gloss, for searching in English. */
+  enKey?: string;
+}
+
+/** One word's entry in a translations JSON (built by the build_translations DVC stage). */
+export interface Translation {
+  /** English gloss; senses separated by ";". Absent for proper nouns and untranslated words. */
+  en?: string;
+  /** The first sense, when the gloss has more than one: the map's label. */
+  short?: string;
+  /** A proper noun, not translated: how to write it, and what it is. */
+  name?: string;
+  about?: string;
+  /** The translator was unsure of this one. */
+  check?: boolean;
+  /** The whole file is an unreviewed draft. */
+  draft?: boolean;
+}
+
+export interface TranslationsFile {
+  status: 'draft' | 'reviewed';
+  words: Record<string, Omit<Translation, 'draft'>>;
 }
 
 export interface Corpus {
@@ -18,6 +42,8 @@ export interface Corpus {
   name: string;
   description: string;
   file: string;
+  /** English for the layout's words. */
+  translations?: string;
 }
 
 export const CORPORA: Corpus[] = [
@@ -33,12 +59,14 @@ export const CORPORA: Corpus[] = [
     name: 'Te Ara · t-SNE',
     description: 'Te Ara, the Encyclopedia of New Zealand, t-SNE layout',
     file: 'data/te-ara-tsne.csv',
+    translations: 'data/te-ara-tsne.translations.json',
   },
   {
     id: 'te-ara-umap',
     name: 'Te Ara · UMAP',
     description: 'Te Ara, the Encyclopedia of New Zealand, UMAP layout',
     file: 'data/te-ara-umap.csv',
+    translations: 'data/te-ara-tsne.translations.json', // the same words as the t-SNE layout
   },
 ];
 
@@ -121,17 +149,51 @@ export function parseCsv(text: string): Kupu[] {
   return rows;
 }
 
+/** Attach each word's translation (and its folded English, for search). */
+export function applyTranslations(items: Kupu[], file: TranslationsFile): void {
+  const draft = file.status !== 'reviewed';
+  for (const k of items) {
+    const t = file.words[k.word];
+    if (!t) continue;
+    k.tr = { ...t, draft };
+    if (t.en) k.enKey = fold(t.en);
+  }
+}
+
+/** The English shown beside a word on the map, in lists and in search: its first sense. */
+export function englishShort(k: Kupu): string | undefined {
+  return k.tr?.short ?? k.tr?.en;
+}
+
+/** Translations are extra: if they fail to load, the map still works without them. */
+async function loadTranslations(file: string): Promise<TranslationsFile | null> {
+  try {
+    const res = await fetch(import.meta.env.BASE_URL + file);
+    if (!res.ok) throw new Error(`${file} (${res.status})`);
+    return (await res.json()) as TranslationsFile;
+  } catch (e) {
+    console.warn('Could not load translations:', e);
+    return null;
+  }
+}
+
 const cache = new Map<string, Promise<Kupu[]>>();
 
 export function loadCorpus(corpus: Corpus): Promise<Kupu[]> {
   let p = cache.get(corpus.id);
   if (!p) {
+    const translations = corpus.translations ? loadTranslations(corpus.translations) : Promise.resolve(null);
     p = fetch(import.meta.env.BASE_URL + corpus.file)
       .then((res) => {
         if (!res.ok) throw new Error(`Could not load ${corpus.file} (${res.status})`);
         return res.text();
       })
-      .then(parseCsv);
+      .then(parseCsv)
+      .then(async (items) => {
+        const file = await translations;
+        if (file) applyTranslations(items, file);
+        return items;
+      });
     p.catch(() => cache.delete(corpus.id));
     cache.set(corpus.id, p);
   }

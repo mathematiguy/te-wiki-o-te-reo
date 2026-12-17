@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dictionaryUrl, fold, nearestInLayout, parseCsv } from './data';
+import { dictionaryUrl, fold, nearestInLayout, parseCsv, applyTranslations, englishShort } from './data';
 
 const CSV = `word,x_coord,y_coord,word_count,rank
 te,0,0,100,1
@@ -51,5 +51,40 @@ describe('nearestInLayout', () => {
   it('returns the closest words, nearest first, excluding the target', () => {
     const rows = parseCsv(CSV);
     expect(nearestInLayout(rows, rows[0], 2).map((r) => r.word)).toEqual(['kōrero_tuku_iho', 'ngā']);
+  });
+});
+
+describe('applyTranslations', () => {
+  const rows = () =>
+    parseCsv(`word,x_coord,y_coord,word_count,rank
+i,0,0,9,1
+kooti,1,1,5,2
+matika,2,2,1,3
+`);
+
+  it('attaches glosses, names and the draft flag, and folds English for search', () => {
+    const [i, kooti, matika] = rows();
+    applyTranslations([i, kooti, matika], {
+      status: 'draft',
+      words: {
+        i: { en: 'at, in; (past tense)', short: 'at, in' },
+        kooti: { name: 'Te Kooti', about: 'Ringatū founder' },
+        matika: { check: true },
+      },
+    });
+    expect(i.tr).toEqual({ en: 'at, in; (past tense)', short: 'at, in', draft: true });
+    expect(i.enKey).toBe('at, in; (past tense)');
+    expect(englishShort(i)).toBe('at, in');
+    expect(englishShort(kooti)).toBeUndefined();
+    expect(kooti.enKey).toBeUndefined();
+    expect(matika.tr?.check).toBe(true);
+  });
+
+  it('marks a reviewed file as not draft, and leaves unknown words alone', () => {
+    const [i, kooti] = rows();
+    applyTranslations([i, kooti], { status: 'reviewed', words: { i: { en: 'at' } } });
+    expect(i.tr).toEqual({ en: 'at', draft: false });
+    expect(englishShort(i)).toBe('at');
+    expect(kooti.tr).toBeUndefined();
   });
 });

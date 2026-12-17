@@ -18,6 +18,8 @@ export interface LabelBox {
   x1: number;
   y1: number;
   emphasis: boolean;
+  /** A second, smaller line under the label (the English), if any. */
+  sub?: string;
 }
 
 export interface PlaceOptions {
@@ -32,7 +34,14 @@ export interface PlaceOptions {
   forced?: LabelCandidate[];
   /** Screen areas already taken (e.g. theme names); labels avoid them. */
   blocked?: Rect[];
+  /** A second line for a label (the English); labels with one are taller. */
+  sub?: (item: Kupu) => string | undefined;
+  subFontSize?: number;
+  measureSub?: (text: string) => number;
 }
+
+/** Space between a label and its second line. */
+export const SUB_GAP = 1;
 
 export interface Rect {
   x0: number;
@@ -48,11 +57,13 @@ const CELL = 64;
 /**
  * Greedy collision-free label placement. Candidates are taken in the order
  * given (callers pass them most-frequent first), and each label goes to the
- * right of its point, or to the left if that is blocked. Labels that collide
+ * right of its point, or to the left if that is blocked. A label with a second
+ * line keeps its first line level with the point and the second below it. Labels that collide
  * with one already placed, or fall off screen, are skipped.
  */
 export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
   const { width, height, budget, fontSize, measure, forced = [], blocked = [] } = opts;
+  const { sub: subOf, subFontSize = fontSize * 0.8, measureSub = (t: string) => measure(t, false) } = opts;
   const cols = Math.max(1, Math.ceil(width / CELL));
   const rows = Math.max(1, Math.ceil(height / CELL));
   const grid: LabelBox[][] = Array.from({ length: cols * rows }, () => []);
@@ -89,10 +100,22 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
 
   const box = (c: LabelCandidate, side: 1 | -1, emphasis: boolean): LabelBox => {
     const size = emphasis ? fontSize * 1.25 : fontSize;
-    const w = measure(c.item.label, emphasis);
+    const sub = subOf?.(c.item);
+    const w = Math.max(measure(c.item.label, emphasis), sub ? measureSub(sub) : 0);
     const x = side === 1 ? c.x + c.r + GAP : c.x - c.r - GAP - w;
     const h = size / 2;
-    return { item: c.item, x, y: c.y, x0: x - PAD, y0: c.y - h - PAD, x1: x + w + PAD, y1: c.y + h + PAD, emphasis };
+    const below = sub ? SUB_GAP + subFontSize : 0;
+    return {
+      item: c.item,
+      x,
+      y: c.y,
+      x0: x - PAD,
+      y0: c.y - h - PAD,
+      x1: x + w + PAD,
+      y1: c.y + h + below + PAD,
+      emphasis,
+      ...(sub ? { sub } : {}),
+    };
   };
 
   const onScreen = (b: LabelBox) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= width && b.y1 <= height;

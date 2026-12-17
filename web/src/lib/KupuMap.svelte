@@ -4,9 +4,9 @@
   import { zoom as d3zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
   import 'd3-transition';
   import { quadtree, type Quadtree } from 'd3-quadtree';
-  import type { Kupu } from './data';
+  import { englishShort, type Kupu } from './data';
   import { colourBins, colourFor, type ColourBin } from './colour';
-  import { placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
+  import { SUB_GAP, placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
   import type { Theme } from './themes';
   import { T } from './text.svelte';
 
@@ -17,6 +17,7 @@
     themes = [],
     activeTheme = null,
     pace = 1,
+    english = false,
     onselect,
     onthemeselect = () => {},
   }: {
@@ -29,6 +30,8 @@
     activeTheme?: Theme | null;
     /** Multiplies how long the map's movements take (the tour uses 1.6, to slow them down). */
     pace?: number;
+    /** Show English under word labels and theme names. */
+    english?: boolean;
     onselect: (k: Kupu | null) => void;
     onthemeselect?: (t: Theme) => void;
   } = $props();
@@ -41,6 +44,9 @@
 
   const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const FONT_SIZE = 15;
+  /** The English line under a word label. */
+  const SUB_FONT_SIZE = 12;
+  const SUB_COLOUR = '#b9c6d3';
   const MAX_DPR = 2;
   /**
    * With the themes layer on, the zoomed-out map is labelled only by theme
@@ -142,7 +148,22 @@
     return w;
   }
 
+  function measureSub(text: string): number {
+    const key = 's:' + text;
+    let w = widthCache.get(key);
+    if (w === undefined) {
+      ctx.font = SUB_FONT;
+      w = ctx.measureText(text).width;
+      widthCache.set(key, w);
+    }
+    return w;
+  }
+
+  const SUB_FONT = `italic ${SUB_FONT_SIZE}px ${FONT_FAMILY}`;
   const THEME_FONT = `600 13px ${FONT_FAMILY}`;
+  const THEME_SUB_FONT = `11px ${FONT_FAMILY}`;
+  /** With English on, a theme pill has two lines: the name, and its English below. */
+  const PILL_HALF_H_TWO = 18;
   const THEME_PAD = 12;
   /** Theme names are drawn as pills so they read as regions, not words. */
   const PILL_PAD_X = 9;
@@ -212,29 +233,31 @@
       ctx.setLineDash([]);
 
       // Name, centred above the outline (or just inside the top edge if off screen).
-      const w = measureTheme(t.name);
+      const two = english && !!t.english;
+      const halfH = two ? PILL_HALF_H_TWO : PILL_HALF_H;
+      const w = Math.max(measureTheme(t.name), two ? measureTheme(t.english, THEME_SUB_FONT) : 0);
       const half = w / 2 + PILL_PAD_X;
       const x = Math.min(Math.max(cx, half + 4), width - half - 4);
-      const y = Math.max(minY - PILL_HALF_H - 2, PILL_HALF_H + 4);
+      const y = Math.max(minY - halfH - 2, halfH + 4);
       const box: ThemeBox = {
         theme: t,
         x,
         y,
         x0: x - half - 2,
-        y0: y - PILL_HALF_H - 2,
+        y0: y - halfH - 2,
         x1: x + half + 2,
-        y1: y + PILL_HALF_H + 2,
+        y1: y + halfH + 2,
       };
       if (!boxes.some((o) => box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0)) boxes.push(box);
     }
     return boxes;
   }
 
-  function measureTheme(text: string): number {
-    const key = 't:' + text;
+  function measureTheme(text: string, font = THEME_FONT): number {
+    const key = font + ':' + text;
     let w = widthCache.get(key);
     if (w === undefined) {
-      ctx.font = THEME_FONT;
+      ctx.font = font;
       w = ctx.measureText(text).width;
       widthCache.set(key, w);
     }
@@ -321,21 +344,17 @@
       measure,
       forced,
       blocked: themeBoxes,
+      sub: english ? englishShort : undefined,
+      subFontSize: SUB_FONT_SIZE,
+      measureSub,
     });
 
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-    for (const emphasis of [false, true]) {
-      ctx.font = font(emphasis);
-      ctx.lineWidth = emphasis ? 4 : 3;
-      ctx.fillStyle = '#fff';
-      for (const b of labelBoxes) {
-        if (b.emphasis !== emphasis || focus.has(b.item)) continue;
-        ctx.globalAlpha = emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
-        ctx.strokeText(b.item.label, b.x, b.y);
-        ctx.fillText(b.item.label, b.x, b.y);
-      }
+    for (const b of labelBoxes) {
+      if (focus.has(b.item)) continue;
+      ctx.globalAlpha = b.emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
+      drawLabel(b);
     }
     ctx.globalAlpha = 1;
 
@@ -352,7 +371,15 @@
       ctx.strokeStyle = active ? THEME_GOLD : 'rgba(255, 210, 120, 0.65)';
       ctx.stroke();
       ctx.fillStyle = active ? '#1a1206' : THEME_GOLD;
-      ctx.fillText(b.theme.name, b.x, b.y + 0.5);
+      if (english && b.theme.english) {
+        ctx.fillText(b.theme.name, b.x, b.y - 6.5);
+        ctx.font = THEME_SUB_FONT;
+        ctx.fillStyle = active ? '#3d2c0c' : 'rgba(255, 226, 170, 0.8)';
+        ctx.fillText(b.theme.english, b.x, b.y + 8);
+        ctx.font = THEME_FONT;
+      } else {
+        ctx.fillText(b.theme.name, b.x, b.y + 0.5);
+      }
     }
     ctx.textAlign = 'start';
 
@@ -371,14 +398,26 @@
       ctx.strokeStyle = k === selected ? '#fff' : 'rgba(255,255,255,0.7)';
       ctx.stroke();
       const b = labelBoxes.find((l) => l.item === k);
-      if (!b) continue;
-      ctx.font = font(b.emphasis);
-      ctx.lineWidth = b.emphasis ? 4 : 3;
-      ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-      ctx.fillStyle = '#fff';
-      ctx.strokeText(b.item.label, b.x, b.y);
-      ctx.fillText(b.item.label, b.x, b.y);
+      if (b) drawLabel(b);
     }
+  }
+
+  /** A word's label, with its English below when it has a second line. */
+  function drawLabel(b: LabelBox) {
+    ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+    ctx.font = font(b.emphasis);
+    ctx.lineWidth = b.emphasis ? 4 : 3;
+    ctx.fillStyle = '#fff';
+    ctx.strokeText(b.item.label, b.x, b.y);
+    ctx.fillText(b.item.label, b.x, b.y);
+    if (!b.sub) return;
+    const size = b.emphasis ? FONT_SIZE * 1.25 : FONT_SIZE;
+    const y = b.y + size / 2 + SUB_GAP + SUB_FONT_SIZE / 2;
+    ctx.font = SUB_FONT;
+    ctx.lineWidth = 3;
+    ctx.fillStyle = SUB_COLOUR;
+    ctx.strokeText(b.sub, b.x, y);
+    ctx.fillText(b.sub, b.x, y);
   }
 
   function pickTheme(px: number, py: number): Theme | null {
@@ -504,6 +543,7 @@
     void highlight;
     void themes;
     void activeTheme;
+    void english;
     schedule();
   });
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { T, fill } from './text.svelte';
-  import { dictionaryUrl, nearestInLayout, type Kupu } from './data';
+  import { dictionaryUrl, englishShort, nearestInLayout, type Kupu } from './data';
 
   let {
     kupu,
@@ -15,6 +15,9 @@
   } = $props();
 
   const nearby = $derived(nearestInLayout(items, kupu, 8));
+  const tr = $derived(kupu.tr);
+  /** A proper noun's written form, when it says more than the label (kooti -> Te Kooti). */
+  const properName = $derived(tr?.name && tr.name.toLowerCase() !== kupu.label.toLowerCase() ? tr.name : null);
 </script>
 
 <section class="card" aria-label={T.word_card.screen_reader} data-tour="card">
@@ -22,6 +25,26 @@
     <h2>{kupu.label}</h2>
     <button class="close" onclick={onclose} aria-label={T.word_card.close}>×</button>
   </header>
+  {#if tr}
+    <div class="english" lang="en">
+      {#if tr.name}
+        <p class="gloss">
+          {#if properName}<strong>{properName}</strong>{#if tr.about}{' – '}{/if}{/if}{tr.about ?? ''}
+        </p>
+        <p class="note">{T.word_card.proper_noun}</p>
+      {:else if tr.en}
+        <p class="gloss">{tr.en}</p>
+      {:else}
+        <p class="note">{T.word_card.no_translation}</p>
+      {/if}
+      {#if tr.check && (tr.en || tr.about)}
+        <p class="note">{T.word_card.unsure}</p>
+      {/if}
+      {#if tr.draft}
+        <p class="note">{T.word_card.draft}</p>
+      {/if}
+    </div>
+  {/if}
   <p class="stats">
     {fill(T.word_card.stats, { rank: kupu.rank, total: items.length, count: kupu.count })}
   </p>
@@ -32,7 +55,12 @@
     <h3>{T.word_card.nearby}</h3>
     <ul>
       {#each nearby as k (k.word)}
-        <li><button onclick={() => onpick(k)}>{k.label}</button></li>
+        {@const en = englishShort(k)}
+        <li>
+          <button onclick={() => onpick(k)}
+            >{k.label}{#if en}<span class="en" lang="en">{en}</span>{/if}</button
+          >
+        </li>
       {/each}
     </ul>
   {/if}
@@ -81,6 +109,22 @@
     color: #fff;
     background: #2a2a2a;
   }
+  .english {
+    margin: 6px 0 8px;
+  }
+  .gloss {
+    margin: 0;
+    font-size: 16px;
+    color: #dde6ee;
+  }
+  .gloss strong {
+    font-weight: 600;
+  }
+  .note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #8a96a2;
+  }
   .stats {
     margin: 4px 0 10px;
     color: #aaa;
@@ -119,6 +163,12 @@
   }
   li button:hover {
     background: #333;
+  }
+  li button .en {
+    display: block;
+    font-size: 11px;
+    font-style: italic;
+    color: #9aa7b4;
   }
   @media (max-width: 639px) {
     .card {

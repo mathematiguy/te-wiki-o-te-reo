@@ -53,3 +53,31 @@ describe('placeLabels', () => {
     expect(placeLabels([{ item: a, x: 100, y: 100, r: 2 }], { ...opts, blocked })).toEqual([]);
   });
 });
+
+describe('placeLabels with a second line', () => {
+  it('makes room below the label for its English, and widens to fit it', () => {
+    const [plain] = placeLabels([{ item: a, x: 100, y: 100, r: 2 }], opts);
+    const [two] = placeLabels([{ item: a, x: 100, y: 100, r: 2 }], {
+      ...opts,
+      sub: () => 'a much longer gloss',
+      subFontSize: 8,
+      measureSub: (t: string) => t.length * 5,
+    });
+    expect(two.sub).toBe('a much longer gloss');
+    expect(two.y0).toBe(plain.y0);
+    expect(two.y1).toBe(plain.y1 + 1 + 8);
+    expect(two.x1 - two.x0).toBeGreaterThan(plain.x1 - plain.x0);
+    expect(plain.sub).toBeUndefined();
+  });
+
+  it('lets the taller box block a label just below', () => {
+    const cands: LabelCandidate[] = [
+      { item: a, x: 100, y: 100, r: 2 },
+      { item: b, x: 100, y: 113, r: 2 },
+    ];
+    expect(placeLabels(cands, opts)).toHaveLength(2);
+    const withSub = placeLabels(cands, { ...opts, sub: (k) => (k === a ? 'gloss' : undefined) });
+    expect(withSub.map((l) => l.item.word)).toEqual(['alpha', 'beta']);
+    expect(withSub[1].x1).toBeLessThan(100); // pushed to the left side
+  });
+});

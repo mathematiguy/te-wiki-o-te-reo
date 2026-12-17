@@ -24,6 +24,26 @@
   let touring = $state(false);
   let tourHighlight = $state.raw<Kupu[]>([]);
 
+  /** English under the map's labels: off by default, remembered on this device. */
+  const ENGLISH_KEY = 'kupu-map:english:v1';
+  function readEnglish(): boolean {
+    try {
+      return localStorage.getItem(ENGLISH_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+  let english = $state(readEnglish());
+  function toggleEnglish() {
+    english = !english;
+    try {
+      localStorage.setItem(ENGLISH_KEY, english ? '1' : '0');
+    } catch {
+      // private browsing: the setting lasts until the page closes
+    }
+  }
+  const hasEnglish = $derived(items.some((k) => k.tr));
+
   let map: KupuMap;
   let searchBox: Search;
   let about: About;
@@ -194,6 +214,7 @@
     {themes}
     {activeTheme}
     pace={touring ? 1.6 : 1}
+    english={english && hasEnglish}
     onselect={onMapSelect}
     onthemeselect={(t) => selectTheme(t)}
   />
@@ -234,6 +255,16 @@
       </div>
     {/if}
     <div class="group" data-tour="controls">
+      {#if hasEnglish}
+        <button
+          class="english-button"
+          class:on={english}
+          onclick={toggleEnglish}
+          aria-pressed={english}
+          aria-label={T.buttons.english.screen_reader}
+          ><span class="icon" aria-hidden="true">EN</span>{T.buttons.english.label}</button
+        >
+      {/if}
       <button onclick={() => about.open()} aria-label={T.buttons.about.screen_reader}
         ><span class="icon" aria-hidden="true">ⓘ</span>{T.buttons.about.label}</button
       >
@@ -365,6 +396,19 @@
   }
   .themes-button .icon {
     color: inherit;
+  }
+  .english-button .icon {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .controls .english-button.on {
+    color: #fff;
+    background: #1f2d3a;
+    border-color: #6f8ba6;
+  }
+  .english-button.on .icon {
+    color: #cfe3ff;
   }
   .status {
     position: absolute;
