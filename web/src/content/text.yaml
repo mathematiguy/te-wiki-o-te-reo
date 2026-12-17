@@ -184,7 +184,7 @@ tour:
     - title: Over to you
       body: >-
         Use these buttons to zoom in and out, and press pūmotomoto in the bottom left to go back
-        to the whole map. English labels the map in English, with the Māori underneath. About tells you more about
+        to the whole map. Te reo Māori removes the English from the map. About tells you more about
         the map and its sources, and Tour replays this tour. Happy exploring!
       placement: bottom
       target: controls
