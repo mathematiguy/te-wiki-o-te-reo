@@ -68,6 +68,14 @@ describe('placeLabels with a second line', () => {
     expect(two.y1).toBe(plain.y1 + 1 + 8);
     expect(two.x1 - two.x0).toBeGreaterThan(plain.x1 - plain.x0);
     expect(plain.sub).toBeUndefined();
+    expect(plain.text).toBe('alpha');
+  });
+
+  it('can label with other text, measuring that instead', () => {
+    const [plain] = placeLabels([{ item: a, x: 100, y: 100, r: 2 }], opts);
+    const [en] = placeLabels([{ item: a, x: 100, y: 100, r: 2 }], { ...opts, text: () => 'first letter', sub: (k) => k.label });
+    expect([en.text, en.sub]).toEqual(['first letter', 'alpha']);
+    expect(en.x1 - en.x0).toBeGreaterThan(plain.x1 - plain.x0);
   });
 
   it('lets the taller box block a label just below', () => {

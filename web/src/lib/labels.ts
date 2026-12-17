@@ -18,7 +18,9 @@ export interface LabelBox {
   x1: number;
   y1: number;
   emphasis: boolean;
-  /** A second, smaller line under the label (the English), if any. */
+  /** The label's text: the word, or its English when English comes first. */
+  text: string;
+  /** A second, smaller line under the label, if any. */
   sub?: string;
 }
 
@@ -34,7 +36,9 @@ export interface PlaceOptions {
   forced?: LabelCandidate[];
   /** Screen areas already taken (e.g. theme names); labels avoid them. */
   blocked?: Rect[];
-  /** A second line for a label (the English); labels with one are taller. */
+  /** The label's text (default: the word's label). */
+  text?: (item: Kupu) => string;
+  /** A second line for a label; labels with one are taller. */
   sub?: (item: Kupu) => string | undefined;
   subFontSize?: number;
   measureSub?: (text: string) => number;
@@ -63,7 +67,7 @@ const CELL = 64;
  */
 export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOptions): LabelBox[] {
   const { width, height, budget, fontSize, measure, forced = [], blocked = [] } = opts;
-  const { sub: subOf, subFontSize = fontSize * 0.8, measureSub = (t: string) => measure(t, false) } = opts;
+  const { text: textOf = (k: Kupu) => k.label, sub: subOf, subFontSize = fontSize * 0.8, measureSub = (t: string) => measure(t, false) } = opts;
   const cols = Math.max(1, Math.ceil(width / CELL));
   const rows = Math.max(1, Math.ceil(height / CELL));
   const grid: LabelBox[][] = Array.from({ length: cols * rows }, () => []);
@@ -100,8 +104,9 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
 
   const box = (c: LabelCandidate, side: 1 | -1, emphasis: boolean): LabelBox => {
     const size = emphasis ? fontSize * 1.25 : fontSize;
+    const text = textOf(c.item);
     const sub = subOf?.(c.item);
-    const w = Math.max(measure(c.item.label, emphasis), sub ? measureSub(sub) : 0);
+    const w = Math.max(measure(text, emphasis), sub ? measureSub(sub) : 0);
     const x = side === 1 ? c.x + c.r + GAP : c.x - c.r - GAP - w;
     const h = size / 2;
     const below = sub ? SUB_GAP + subFontSize : 0;
@@ -114,6 +119,7 @@ export function placeLabels(candidates: Iterable<LabelCandidate>, opts: PlaceOpt
       x1: x + w + PAD,
       y1: c.y + h + below + PAD,
       emphasis,
+      text,
       ...(sub ? { sub } : {}),
     };
   };

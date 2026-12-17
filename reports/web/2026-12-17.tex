@@ -290,8 +290,8 @@ typed_numbers()
   \file{web/public/data/te-ara-tsne.themes.json}, which the site loads; then build and publish as below. Don't edit
   that JSON file directly: \code{make repro} overwrites it. The review document
   (\file{reports/themes/te-ara-tsne.tex}) lists every theme.
-\item[The words' English] On the word card, in search results, beside nearby words, and under the map's labels
-  when the English button is on. It comes from \file{translations/te-ara-tsne.yaml}: one entry per word, either an
+\item[The words' English] On the word card, in search results, beside nearby words, and on the map when the
+  English button is on (the English becomes the label, with the Māori under it in italics). It comes from \file{translations/te-ara-tsne.yaml}: one entry per word, either an
   English gloss (its first sense, before any \code{;}, is the short form shown on the map) or a proper noun with a
   short description. The file's header explains the format. The glosses are AI drafts, and while the file says
   \code{status: draft} the word card says so. After editing it, \code{make repro} checks there is exactly one entry

@@ -30,7 +30,7 @@
     activeTheme?: Theme | null;
     /** Multiplies how long the map's movements take (the tour uses 1.6, to slow them down). */
     pace?: number;
-    /** Show English under word labels and theme names. */
+    /** English first: words labelled in English with the Māori under them, and English under theme names. */
     english?: boolean;
     onselect: (k: Kupu | null) => void;
     onthemeselect?: (t: Theme) => void;
@@ -44,9 +44,9 @@
 
   const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const FONT_SIZE = 15;
-  /** The English line under a word label. */
+  /** With English on, a word's English is its label and the Māori goes under it, smaller. */
   const SUB_FONT_SIZE = 12;
-  const SUB_COLOUR = '#b9c6d3';
+  const SUB_COLOUR = '#c9d2db';
   const MAX_DPR = 2;
   /**
    * With the themes layer on, the zoomed-out map is labelled only by theme
@@ -161,8 +161,8 @@
 
   const SUB_FONT = `italic ${SUB_FONT_SIZE}px ${FONT_FAMILY}`;
   const THEME_FONT = `600 13px ${FONT_FAMILY}`;
-  const THEME_SUB_FONT = `11px ${FONT_FAMILY}`;
-  /** With English on, a theme pill has two lines: the name, and its English below. */
+  const THEME_SUB_FONT = `italic 11px ${FONT_FAMILY}`;
+  /** With English on, a theme pill has two lines: the English name, and the Māori below. */
   const PILL_HALF_H_TWO = 18;
   const THEME_PAD = 12;
   /** Theme names are drawn as pills so they read as regions, not words. */
@@ -235,7 +235,9 @@
       // Name, centred above the outline (or just inside the top edge if off screen).
       const two = english && !!t.english;
       const halfH = two ? PILL_HALF_H_TWO : PILL_HALF_H;
-      const w = Math.max(measureTheme(t.name), two ? measureTheme(t.english, THEME_SUB_FONT) : 0);
+      const w = two
+        ? Math.max(measureTheme(t.english), measureTheme(t.name, THEME_SUB_FONT))
+        : measureTheme(t.name);
       const half = w / 2 + PILL_PAD_X;
       const x = Math.min(Math.max(cx, half + 4), width - half - 4);
       const y = Math.max(minY - halfH - 2, halfH + 4);
@@ -344,7 +346,8 @@
       measure,
       forced,
       blocked: themeBoxes,
-      sub: english ? englishShort : undefined,
+      text: english ? (k) => englishShort(k) ?? k.label : undefined,
+      sub: english ? (k) => (englishShort(k) ? k.label : undefined) : undefined,
       subFontSize: SUB_FONT_SIZE,
       measureSub,
     });
@@ -372,10 +375,10 @@
       ctx.stroke();
       ctx.fillStyle = active ? '#1a1206' : THEME_GOLD;
       if (english && b.theme.english) {
-        ctx.fillText(b.theme.name, b.x, b.y - 6.5);
+        ctx.fillText(b.theme.english, b.x, b.y - 6.5);
         ctx.font = THEME_SUB_FONT;
         ctx.fillStyle = active ? '#3d2c0c' : 'rgba(255, 226, 170, 0.8)';
-        ctx.fillText(b.theme.english, b.x, b.y + 8);
+        ctx.fillText(b.theme.name, b.x, b.y + 8);
         ctx.font = THEME_FONT;
       } else {
         ctx.fillText(b.theme.name, b.x, b.y + 0.5);
@@ -408,8 +411,8 @@
     ctx.font = font(b.emphasis);
     ctx.lineWidth = b.emphasis ? 4 : 3;
     ctx.fillStyle = '#fff';
-    ctx.strokeText(b.item.label, b.x, b.y);
-    ctx.fillText(b.item.label, b.x, b.y);
+    ctx.strokeText(b.text, b.x, b.y);
+    ctx.fillText(b.text, b.x, b.y);
     if (!b.sub) return;
     const size = b.emphasis ? FONT_SIZE * 1.25 : FONT_SIZE;
     const y = b.y + size / 2 + SUB_GAP + SUB_FONT_SIZE / 2;
