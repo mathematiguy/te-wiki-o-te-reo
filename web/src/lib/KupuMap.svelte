@@ -96,6 +96,9 @@
    */
   let sticky = new Map<Kupu, 1 | -1>();
   let shownAt = new Map<Kupu, number>();
+  /** The same for theme names: shown last frame (placed first next frame), and when each appeared. */
+  let themesShown = new Set<Theme>();
+  let themeShownAt = new Map<Theme, number>();
   const FADE_MS = 150;
   let lastPointerType = 'mouse';
   const widthCache = new Map<string, number>();
@@ -200,9 +203,10 @@
   function drawThemes(s: number, ox: number, oy: number): ThemeBox[] {
     const visible = themes;
     if (visible.length === 0) return [];
-    const order = [...visible].sort(
-      (a, b) => Number(b === activeTheme) - Number(a === activeTheme) || b.members.length - a.members.length,
-    );
+    // The open theme's name first, then names already showing (so they stay put as the map
+    // moves), then the rest; larger themes first within each.
+    const tier = (t: Theme) => (t === activeTheme ? 0 : themesShown.has(t) ? 1 : 2);
+    const order = [...visible].sort((a, b) => tier(a) - tier(b) || b.members.length - a.members.length);
     const boxes: ThemeBox[] = [];
     for (const t of order) {
       const active = t === activeTheme;
@@ -308,6 +312,10 @@
     const rMax = radius(items[0]?.count ?? 1);
 
     themeBoxes = drawThemes(s, ox, oy);
+    const now = performance.now();
+    const fade = !reducedMotion();
+    themesShown = new Set(themeBoxes.map((b) => b.theme));
+    themeShownAt = new Map(themeBoxes.map((b) => [b.theme, themeShownAt.get(b.theme) ?? now]));
 
     // Points, one path per colour bin.
     for (const bin of bins) {
@@ -386,8 +394,6 @@
       measureSub,
     });
 
-    const now = performance.now();
-    const fade = !reducedMotion();
     const nextSticky = new Map<Kupu, 1 | -1>();
     const nextShownAt = new Map<Kupu, number>();
     let fading = false;
@@ -412,13 +418,17 @@
       drawLabel(b);
     }
     ctx.globalAlpha = 1;
-    if (fading) schedule(); // keep drawing until the new labels have faded in
 
     // Theme names on top of everything, as gold pills (solid for the open theme).
     ctx.font = THEME_FONT;
     ctx.textAlign = 'center';
     for (const b of themeBoxes) {
       const active = b.theme === activeTheme;
+      const age = now - themeShownAt.get(b.theme)!;
+      if (fade && !active && age < FADE_MS) {
+        ctx.globalAlpha = age / FADE_MS;
+        fading = true;
+      }
       ctx.beginPath();
       ctx.roundRect(b.x0 + 2, b.y0 + 2, b.x1 - b.x0 - 4, b.y1 - b.y0 - 4, PILL_HALF_H);
       ctx.fillStyle = active ? THEME_GOLD : 'rgba(28, 22, 10, 0.92)';
@@ -436,8 +446,10 @@
       } else {
         ctx.fillText(b.theme.name, b.x, b.y + 0.5);
       }
+      ctx.globalAlpha = 1;
     }
     ctx.textAlign = 'start';
+    if (fading) schedule(); // keep drawing until new labels and theme names have faded in
 
     // The hovered and selected words in front of everything: dot, ring and label (hovered on top).
     for (const k of [selected, hovered]) {
