@@ -55,6 +55,8 @@ export interface SiteText {
     licence: string;
     nerds_tab: string;
     nerds: { heading: string; text: string }[];
+    me_tab: string;
+    me: string;
   };
 }
 
@@ -87,8 +89,11 @@ export function md(source: string): string {
     .trim()
     .split(/\n\s*\n/)
     .map((para) => {
-      let h = escape(para.replace(/\s*\n\s*/g, ' '));
+      // A backslash at the end of a line keeps the line break; other line breaks become spaces.
+      const BR = '\u0000';
+      let h = escape(para.replace(/\s*\\[ \t]*\n\s*/g, BR).replace(/\s*\n\s*/g, ' ')).replaceAll(BR, '<br />');
       h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+      h = h.replace(/\[([^\]]+)\]\((mailto:[^)\s]+)\)/g, '<a href="$2">$1</a>');
       h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label: string, url: string) => {
         const rel = url.includes('creativecommons.org/licenses') ? 'noopener license' : 'noopener';
         return `<a href="${url}" target="_blank" rel="${rel}">${label}</a>`;

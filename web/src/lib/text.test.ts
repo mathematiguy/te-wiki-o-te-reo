@@ -75,6 +75,14 @@ describe('fill', () => {
 });
 
 describe('md', () => {
+  it('keeps a line break after a trailing backslash', () => {
+    expect(md('Ko Waimā te awa, \\\nKo Ngāpuhi te iwi.\nTīhei')).toBe(
+      '<p>Ko Waimā te awa,<br />Ko Ngāpuhi te iwi. Tīhei</p>',
+    );
+  });
+  it('makes mailto links without opening a new tab', () => {
+    expect(md('[me](mailto:a@b.nz)')).toBe('<p><a href="mailto:a@b.nz">me</a></p>');
+  });
   it('makes paragraphs, links, emphasis and code', () => {
     expect(md('A *b* `c`\nd\n\n[e](https://x.nz) **f**')).toBe(
       '<p>A <em>b</em> <code>c</code> d</p>\n<p><a href="https://x.nz" target="_blank" rel="noopener">e</a> <strong>f</strong></p>',

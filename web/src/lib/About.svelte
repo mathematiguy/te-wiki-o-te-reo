@@ -4,7 +4,11 @@
   let { ontour }: { ontour: () => void } = $props();
 
   let dialog: HTMLDialogElement;
-  let tab = $state<'about' | 'nerds'>('about');
+  type Tab = 'about' | 'nerds' | 'me';
+  let tab = $state<Tab>('about');
+
+  // The About me tab appears once its text in text.yaml (about: me:) is written.
+  const tabs = $derived<Tab[]>((T.about.me ?? '').trim() ? ['about', 'nerds', 'me'] : ['about', 'nerds']);
 
   export function open() {
     tab = 'about';
@@ -27,7 +31,8 @@
 
   function onTabKey(e: KeyboardEvent) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      tab = tab === 'about' ? 'nerds' : 'about';
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      tab = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
       document.getElementById(`tab-${tab}`)?.focus();
     }
   }
@@ -59,6 +64,17 @@
         onclick={() => (tab = 'nerds')}
         onkeydown={onTabKey}>{T.about.nerds_tab}</button
       >
+      {#if tabs.includes('me')}
+        <button
+          id="tab-me"
+          role="tab"
+          aria-selected={tab === 'me'}
+          aria-controls="panel-me"
+          tabindex={tab === 'me' ? 0 : -1}
+          onclick={() => (tab = 'me')}
+          onkeydown={onTabKey}>{T.about.me_tab}</button
+        >
+      {/if}
     </div>
 
     <!-- The text is Markdown from src/content/text.yaml (about:), escaped and converted by md(). -->
@@ -72,6 +88,10 @@
         <h3>{T.about.source_heading}</h3>
         {@html md(fill(T.about.source))}
         <div class="licence">{@html md(T.about.licence)}</div>
+      </div>
+    {:else if tab === 'me'}
+      <div id="panel-me" role="tabpanel" aria-labelledby="tab-me">
+        {@html md(fill(T.about.me))}
       </div>
     {:else}
       <div id="panel-nerds" role="tabpanel" aria-labelledby="tab-nerds">
