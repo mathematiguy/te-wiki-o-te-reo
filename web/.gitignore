@@ -1,5 +1,7 @@
 node_modules/
-dist/
+# dist/ is committed: it is the built site that gorbachev.yaml publishes (make web-build).
+# (The root .gitignore ignores dist/ folders, for Python packaging.)
+!dist/
 
 # The root .gitignore ignores lib/ (Python); this one is source.
 !src/lib/

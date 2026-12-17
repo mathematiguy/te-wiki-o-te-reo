@@ -29,6 +29,10 @@ make web-check    # type and Svelte checks
 make web-build    # static site in web/dist/, deployable to any static host
 ```
 
+`web/dist/` is committed: it is the folder published to the webserver (`publish` in
+`gorbachev.yaml`). Run `make web-build` and commit `web/dist/` whenever the app or its data
+changes, so the published site matches the source.
+
 ## Reproducible analysis (DVC)
 
 The analysis behind the map runs as a [DVC](https://dvc.org) pipeline (`dvc.yaml`, parameters in
