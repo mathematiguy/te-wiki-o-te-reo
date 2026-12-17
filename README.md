@@ -10,8 +10,9 @@ drawn on a canvas so it stays fast on phones.
 - Search ignores macrons and case (`nga` finds `ngā`); press `/` to jump to it.
 - Tap or click a word to see its English, its frequency, a Te Aka dictionary link and nearby words.
 - English: every word has a draft English translation (names are left untranslated), shown in
-  search results. The English button also shows it on the word card and beside nearby words, and
-  labels the map's words and themes in English, with the Māori under them in italics. Search finds words by their English too (`love` finds `aroha`).
+  search results, and by default also on the word card, beside nearby words, and on the map, which
+  labels words and themes in English with the Māori under them in italics. The te reo Māori button
+  switches to te reo Māori only (remembered on the device). Search finds words by their English too (`love` finds `aroha`).
 - Pinch/scroll to zoom, drag to pan; the map refits on resize and rotation.
 - Themes: 98 named neighbourhoods (birds, sport, Te Tiriti o Waitangi…) are outlined on the
   map and can be browsed from the Themes button. They live in

@@ -36,9 +36,9 @@ search:
 # The buttons in the bottom right. label is shown beside the icon; screen_reader is read aloud.
 buttons:
   themes: Themes
-  english:
-    label: English
-    screen_reader: Show English translations on the map
+  reo:
+    label: Te reo Māori
+    screen_reader: Show the map in te reo Māori only, without English
   about:
     label: About
     screen_reader: About Pūmotomoto

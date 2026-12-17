@@ -24,20 +24,24 @@
   let touring = $state(false);
   let tourHighlight = $state.raw<Kupu[]>([]);
 
-  /** English under the map's labels: off by default, remembered on this device. */
-  const ENGLISH_KEY = 'kupu-map:english:v1';
-  function readEnglish(): boolean {
+  /**
+   * English is shown by default (on the map, the word card and nearby words); the te reo Māori
+   * button switches to te reo Māori only. The choice is remembered on this device.
+   */
+  const REO_KEY = 'kupu-map:reo-only:v1';
+  function readReoOnly(): boolean {
     try {
-      return localStorage.getItem(ENGLISH_KEY) === '1';
+      return localStorage.getItem(REO_KEY) === '1';
     } catch {
       return false;
     }
   }
-  let english = $state(readEnglish());
-  function toggleEnglish() {
-    english = !english;
+  let reoOnly = $state(readReoOnly());
+  const english = $derived(!reoOnly);
+  function toggleReoOnly() {
+    reoOnly = !reoOnly;
     try {
-      localStorage.setItem(ENGLISH_KEY, english ? '1' : '0');
+      localStorage.setItem(REO_KEY, reoOnly ? '1' : '0');
     } catch {
       // private browsing: the setting lasts until the page closes
     }
@@ -257,12 +261,12 @@
     <div class="group" data-tour="controls">
       {#if hasEnglish}
         <button
-          class="english-button"
-          class:on={english}
-          onclick={toggleEnglish}
-          aria-pressed={english}
-          aria-label={T.buttons.english.screen_reader}
-          ><span class="icon" aria-hidden="true">EN</span>{T.buttons.english.label}</button
+          class="reo-button"
+          class:on={reoOnly}
+          onclick={toggleReoOnly}
+          aria-pressed={reoOnly}
+          aria-label={T.buttons.reo.screen_reader}
+          ><span class="icon" aria-hidden="true">MI</span>{T.buttons.reo.label}</button
         >
       {/if}
       <button onclick={() => about.open()} aria-label={T.buttons.about.screen_reader}
@@ -281,7 +285,7 @@
   </div>
 
   {#if selected}
-    <WordCard kupu={selected} {items} english={english} onpick={select} onclose={() => select(null)} />
+    <WordCard kupu={selected} {items} english={english && hasEnglish} onpick={select} onclose={() => select(null)} />
   {:else if activeTheme && !touring}
     <ThemeCard theme={activeTheme} onpick={select} onclose={() => selectTheme(null)} />
   {/if}
@@ -397,18 +401,18 @@
   .themes-button .icon {
     color: inherit;
   }
-  .english-button .icon {
+  .reo-button .icon {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
   }
-  .controls .english-button.on {
+  .controls .reo-button.on {
     color: #fff;
-    background: #1f2d3a;
-    border-color: #6f8ba6;
+    background: #3a1f1a;
+    border-color: #a0564a;
   }
-  .english-button.on .icon {
-    color: #cfe3ff;
+  .reo-button.on .icon {
+    color: #ffc2b6;
   }
   .status {
     position: absolute;

@@ -29,7 +29,7 @@ export interface SiteText {
   search: { placeholder: string; no_matches: string; screen_reader: string; clear: string };
   buttons: {
     themes: string;
-    english: Labelled;
+    reo: Labelled;
     about: Labelled;
     tour: Labelled;
     zoom_in: Labelled;

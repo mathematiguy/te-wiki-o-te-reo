@@ -11,7 +11,7 @@
   }: {
     kupu: Kupu;
     items: Kupu[];
-    /** Show the English (the English button is on). */
+    /** Show the English (it is shown unless the te reo Māori button is on). */
     english?: boolean;
     onpick: (k: Kupu) => void;
     onclose: () => void;
