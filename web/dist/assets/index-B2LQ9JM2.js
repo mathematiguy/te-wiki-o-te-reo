@@ -38,8 +38,11 @@ were then curated by hand. A number of rules were applied to try and get the the
 right on the screen.
 `},{heading:`Drawing`,text:`Each dot is bigger and redder if it occurs in Te Ara many times, and smaller and whiter if
 it is rarer (to a minimum of 20 occurrences).
-`}],me_tab:`About me`,me:`Ko Caleb Moses tōku ingoa. He uri ahau nō Waimā, i roto i Te Hokianga Nui ā Kupe ki te Tai Tokerau.
-Ko Whakatere-Manawa-Kaiaia te Maunga, Ko Waimā te awa, Ko Ngāpuhi-Nui-Tonu te iwi.
+`}],me_tab:`About me`,me:`Ko Caleb Moses tōku ingoa. \\
+He uri ahau nō Waimā, i roto i Te Hokianga Nui ā Kupe ki te Tai Tokerau. \\
+Ko Whakatere-Manawa-Kaiaia te Maunga, \\
+Ko Waimā te awa, \\
+Ko Ngāpuhi-Nui-Tonu te iwi. \\
 Tīhei Mauri Ora.
 
 This website was made by me, Caleb Moses. I'm a PhD student in Computer Science from McGill

@@ -254,8 +254,11 @@ about:
   # [name@example.com](mailto:name@example.com).
   me_tab: About me
   me: |
-    Ko Caleb Moses tōku ingoa. He uri ahau nō Waimā, i roto i Te Hokianga Nui ā Kupe ki te Tai Tokerau.
-    Ko Whakatere-Manawa-Kaiaia te Maunga, Ko Waimā te awa, Ko Ngāpuhi-Nui-Tonu te iwi.
+    Ko Caleb Moses tōku ingoa. \
+    He uri ahau nō Waimā, i roto i Te Hokianga Nui ā Kupe ki te Tai Tokerau. \
+    Ko Whakatere-Manawa-Kaiaia te Maunga, \
+    Ko Waimā te awa, \
+    Ko Ngāpuhi-Nui-Tonu te iwi. \
     Tīhei Mauri Ora.
 
     This website was made by me, Caleb Moses. I'm a PhD student in Computer Science from McGill
