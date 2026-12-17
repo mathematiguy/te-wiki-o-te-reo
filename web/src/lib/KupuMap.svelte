@@ -27,7 +27,7 @@
     themes?: Theme[];
     /** The selected theme, drawn first and brightest. */
     activeTheme?: Theme | null;
-    /** Multiplies how long the map's movements take (the tour uses 2, to slow them down). */
+    /** Multiplies how long the map's movements take (the tour uses 1.6, to slow them down). */
     pace?: number;
     onselect: (k: Kupu | null) => void;
     onthemeselect?: (t: Theme) => void;
