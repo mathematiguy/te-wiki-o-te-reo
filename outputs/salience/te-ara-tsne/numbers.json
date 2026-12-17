@@ -1,0 +1,1076 @@
+{
+ "stage": "salience",
+ "sources": [
+  "models/te-ara",
+  "web/public/data/te-ara-tsne.csv",
+  "params.yaml"
+ ],
+ "numbers": {
+  "model": "models/te-ara",
+  "layout": "web/public/data/te-ara-tsne.csv",
+  "words": 3560,
+  "in_model": 3516,
+  "missing": [
+   "tai_tokerau",
+   "rangi_hīroa",
+   "of",
+   "the",
+   "mau_hereheretia",
+   "kua_oti_kē",
+   "and",
+   "tikanga_tuku_iho",
+   "ngāti_māmoe",
+   "tana_hoa_wahine",
+   "zealand",
+   "takahi_manatārua",
+   "kōnae_whakapā_atu",
+   "act",
+   "ngāti_tarāwhai",
+   "kōnae_nō_sound",
+   "āti_haunuiapāpārangi",
+   "papa_tongarewa",
+   "aotearoa_th_māori",
+   "whare_pupuri_taonga",
+   "tā_āpirana_ngata",
+   "tana_taina",
+   "tana_hoa_tāne",
+   "taonga_tuku_iho",
+   "in",
+   "hunga_whai_pānga",
+   "mate_pukupuku",
+   "wī_repa",
+   "niupepa_reo_māori",
+   "ngāti_rangiwewehi",
+   "new",
+   "hui_whakanui",
+   "hei_waha_kōrero",
+   "polynesian",
+   "ngāti_ranginui",
+   "wākana_völkner",
+   "tō_rātou_tipuna",
+   "rawa_hao_ika",
+   "school",
+   "ōrau_noa_iho",
+   "tō_rātou_hokinga",
+   "tā_hōri_kerei",
+   "board",
+   "wharekauri_arā"
+  ],
+  "params": {
+   "out_degree": 10,
+   "hub_neighbours": 10,
+   "damping": 0.85,
+   "min_window": 12,
+   "zooms": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "per_zoom": [
+   {
+    "zoom": 2,
+    "radius": 0.25,
+    "ranked": 3516,
+    "spearman_with_count": -0.355,
+    "top": [
+     [
+      "hera",
+      4.5
+     ],
+     [
+      "ngāti_rāhiri",
+      4.22
+     ],
+     [
+      "pito_raki",
+      3.85
+     ],
+     [
+      "taikaha",
+      3.84
+     ],
+     [
+      "tautau",
+      3.73
+     ],
+     [
+      "pirita",
+      3.57
+     ],
+     [
+      "tukia",
+      3.48
+     ],
+     [
+      "hārata",
+      3.44
+     ],
+     [
+      "pito_tonga",
+      3.43
+     ],
+     [
+      "mōunu",
+      3.37
+     ],
+     [
+      "whai_kiko",
+      3.35
+     ],
+     [
+      "mokopuna_tuarua",
+      3.35
+     ]
+    ]
+   },
+   {
+    "zoom": 3,
+    "radius": 0.16666666666666666,
+    "ranked": 3516,
+    "spearman_with_count": -0.288,
+    "top": [
+     [
+      "hera",
+      4.77
+     ],
+     [
+      "ngāti_rāhiri",
+      4.3
+     ],
+     [
+      "pito_raki",
+      3.74
+     ],
+     [
+      "tautau",
+      3.73
+     ],
+     [
+      "whai_kiko",
+      3.72
+     ],
+     [
+      "tukia",
+      3.7
+     ],
+     [
+      "tararua",
+      3.64
+     ],
+     [
+      "mokopuna_tuarua",
+      3.62
+     ],
+     [
+      "hārata",
+      3.55
+     ],
+     [
+      "pirita",
+      3.53
+     ],
+     [
+      "taikaha",
+      3.45
+     ],
+     [
+      "mereana",
+      3.42
+     ]
+    ]
+   },
+   {
+    "zoom": 4,
+    "radius": 0.125,
+    "ranked": 3516,
+    "spearman_with_count": -0.251,
+    "top": [
+     [
+      "hera",
+      4.72
+     ],
+     [
+      "ngāti_rāhiri",
+      4.2
+     ],
+     [
+      "mokopuna_tuarua",
+      4.07
+     ],
+     [
+      "wairua_auaha",
+      4.02
+     ],
+     [
+      "pito_raki",
+      3.91
+     ],
+     [
+      "tukia",
+      3.83
+     ],
+     [
+      "rangiipāia",
+      3.81
+     ],
+     [
+      "i",
+      3.77
+     ],
+     [
+      "tararua",
+      3.74
+     ],
+     [
+      "taikaha",
+      3.72
+     ],
+     [
+      "pito_tonga",
+      3.67
+     ],
+     [
+      "hoki_whakamuri",
+      3.62
+     ]
+    ]
+   },
+   {
+    "zoom": 6,
+    "radius": 0.08333333333333333,
+    "ranked": 3516,
+    "spearman_with_count": -0.187,
+    "top": [
+     [
+      "i",
+      4.33
+     ],
+     [
+      "hera",
+      4.25
+     ],
+     [
+      "mokopuna_tuarua",
+      3.97
+     ],
+     [
+      "pirita",
+      3.78
+     ],
+     [
+      "pito_raki",
+      3.73
+     ],
+     [
+      "ngāti_rāhiri",
+      3.56
+     ],
+     [
+      "pito_tonga",
+      3.53
+     ],
+     [
+      "tautau",
+      3.52
+     ],
+     [
+      "tukia",
+      3.43
+     ],
+     [
+      "horopaki",
+      3.4
+     ],
+     [
+      "tararua",
+      3.4
+     ],
+     [
+      "wairua_auaha",
+      3.38
+     ]
+    ]
+   },
+   {
+    "zoom": 8,
+    "radius": 0.0625,
+    "ranked": 3515,
+    "spearman_with_count": -0.15,
+    "top": [
+     [
+      "hera",
+      4.31
+     ],
+     [
+      "pirita",
+      4.06
+     ],
+     [
+      "tautau",
+      3.67
+     ],
+     [
+      "ngāti_rāhiri",
+      3.4
+     ],
+     [
+      "i",
+      3.38
+     ],
+     [
+      "āria",
+      3.38
+     ],
+     [
+      "mokopuna_tuarua",
+      3.34
+     ],
+     [
+      "pito_raki",
+      3.3
+     ],
+     [
+      "taumarunui",
+      3.25
+     ],
+     [
+      "tukia",
+      3.15
+     ],
+     [
+      "hāhi_wēteriana",
+      3.12
+     ],
+     [
+      "pito_tonga",
+      3.11
+     ]
+    ]
+   },
+   {
+    "zoom": 12,
+    "radius": 0.041666666666666664,
+    "ranked": 3439,
+    "spearman_with_count": -0.119,
+    "top": [
+     [
+      "tautau",
+      3.24
+     ],
+     [
+      "hera",
+      3.0
+     ],
+     [
+      "pirita",
+      2.85
+     ],
+     [
+      "pito_raki",
+      2.8
+     ],
+     [
+      "tohetohe",
+      2.79
+     ],
+     [
+      "tamariki_tokorima",
+      2.77
+     ],
+     [
+      "mereana",
+      2.75
+     ],
+     [
+      "wai_ngārahu",
+      2.75
+     ],
+     [
+      "pito_tonga",
+      2.71
+     ],
+     [
+      "tamariki_tokowhā",
+      2.57
+     ],
+     [
+      "hei_kaiwhakauru",
+      2.56
+     ],
+     [
+      "i",
+      2.56
+     ]
+    ]
+   },
+   {
+    "zoom": 16,
+    "radius": 0.03125,
+    "ranked": 2968,
+    "spearman_with_count": -0.083,
+    "top": [
+     [
+      "tohetohe",
+      2.34
+     ],
+     [
+      "pito_raki",
+      2.32
+     ],
+     [
+      "pirita",
+      2.2
+     ],
+     [
+      "tukia",
+      2.19
+     ],
+     [
+      "tamariki_tokorima",
+      2.19
+     ],
+     [
+      "mereana",
+      2.16
+     ],
+     [
+      "hera",
+      2.13
+     ],
+     [
+      "tautau",
+      2.11
+     ],
+     [
+      "kono",
+      2.08
+     ],
+     [
+      "hei_kaiwhakauru",
+      2.08
+     ],
+     [
+      "ngāti_rāhiri",
+      2.08
+     ],
+     [
+      "tākiwira",
+      2.05
+     ]
+    ]
+   },
+   {
+    "zoom": 24,
+    "radius": 0.020833333333333332,
+    "ranked": 831,
+    "spearman_with_count": 0.286,
+    "top": [
+     [
+      "whutupaoro",
+      1.64
+     ],
+     [
+      "kirikiti",
+      1.63
+     ],
+     [
+      "tēnehi",
+      1.6
+     ],
+     [
+      "pūpū",
+      1.55
+     ],
+     [
+      "ngāti_tamaterā",
+      1.55
+     ],
+     [
+      "kuku",
+      1.51
+     ],
+     [
+      "hōkī",
+      1.5
+     ],
+     [
+      "whutupōro",
+      1.5
+     ],
+     [
+      "kakau",
+      1.5
+     ],
+     [
+      "tuahine",
+      1.47
+     ],
+     [
+      "ngāti_rāhiri",
+      1.47
+     ],
+     [
+      "tīma_whutupaoro",
+      1.47
+     ]
+    ]
+   }
+  ],
+  "frequent": [
+   {
+    "word": "te",
+    "count": 188333,
+    "salience": [
+     1.84,
+     2.37,
+     3.09,
+     3.02,
+     2.16,
+     1.72,
+     1.76,
+     1.16
+    ]
+   },
+   {
+    "word": "i",
+    "count": 116609,
+    "salience": [
+     1.83,
+     2.83,
+     3.77,
+     4.33,
+     3.38,
+     2.56,
+     2.05,
+     1.08
+    ]
+   },
+   {
+    "word": "o",
+    "count": 69513,
+    "salience": [
+     1.2,
+     1.9,
+     2.32,
+     2.51,
+     1.75,
+     1.35,
+     1.14,
+     1.0
+    ]
+   },
+   {
+    "word": "ngā",
+    "count": 56832,
+    "salience": [
+     1.63,
+     1.2,
+     1.71,
+     1.87,
+     1.5,
+     1.26,
+     0.94,
+     1.1
+    ]
+   },
+   {
+    "word": "ki",
+    "count": 56588,
+    "salience": [
+     1.64,
+     1.97,
+     2.51,
+     2.66,
+     1.97,
+     1.72,
+     1.52,
+     1.0
+    ]
+   },
+   {
+    "word": "a",
+    "count": 41897,
+    "salience": [
+     1.35,
+     0.77,
+     0.78,
+     0.69,
+     0.46,
+     0.52,
+     0.41,
+     1.0
+    ]
+   },
+   {
+    "word": "ka",
+    "count": 35280,
+    "salience": [
+     1.61,
+     1.97,
+     2.12,
+     2.31,
+     2.53,
+     1.97,
+     1.71,
+     1.36
+    ]
+   },
+   {
+    "word": "ko",
+    "count": 33165,
+    "salience": [
+     1.09,
+     0.97,
+     1.0,
+     1.07,
+     1.22,
+     1.12,
+     1.04,
+     1.0
+    ]
+   },
+   {
+    "word": "e",
+    "count": 32280,
+    "salience": [
+     1.69,
+     1.64,
+     1.35,
+     1.26,
+     1.58,
+     1.41,
+     1.5,
+     1.23
+    ]
+   },
+   {
+    "word": "he",
+    "count": 23019,
+    "salience": [
+     1.27,
+     0.99,
+     1.22,
+     1.62,
+     1.87,
+     2.16,
+     1.63,
+     1.0
+    ]
+   },
+   {
+    "word": "tau",
+    "count": 18967,
+    "salience": [
+     1.57,
+     1.71,
+     2.36,
+     2.24,
+     2.33,
+     1.36,
+     1.42,
+     1.0
+    ]
+   },
+   {
+    "word": "me",
+    "count": 17286,
+    "salience": [
+     1.37,
+     1.93,
+     2.33,
+     2.45,
+     2.0,
+     1.63,
+     0.92,
+     1.16
+    ]
+   }
+  ],
+  "hubs": {
+   "plain_top": [
+    [
+     "hera",
+     78
+    ],
+    [
+     "pirita",
+     66
+    ],
+    [
+     "ngāti_rāhiri",
+     66
+    ],
+    [
+     "tararua",
+     62
+    ],
+    [
+     "pito_raki",
+     61
+    ],
+    [
+     "pōhā",
+     53
+    ],
+    [
+     "mereana",
+     52
+    ],
+    [
+     "mōunu",
+     51
+    ],
+    [
+     "ngāti_hinepare",
+     50
+    ],
+    [
+     "hārata",
+     49
+    ],
+    [
+     "mokopuna_tuarua",
+     49
+    ],
+    [
+     "hanganga_hou",
+     49
+    ]
+   ],
+   "csls_top": [
+    [
+     "hera",
+     32
+    ],
+    [
+     "ngāti_rāhiri",
+     32
+    ],
+    [
+     "ao_hōu",
+     27
+    ],
+    [
+     "taikaha",
+     27
+    ],
+    [
+     "tararua",
+     26
+    ],
+    [
+     "pito_raki",
+     25
+    ],
+    [
+     "ngāti_hinepare",
+     25
+    ],
+    [
+     "whakaorangia",
+     25
+    ],
+    [
+     "tīkapa",
+     25
+    ],
+    [
+     "witi_ihimaera",
+     24
+    ],
+    [
+     "hanganga_hou",
+     24
+    ],
+    [
+     "tautau",
+     24
+    ]
+   ]
+  },
+  "examples": [
+   {
+    "word": "aroha",
+    "zoom": 6,
+    "window": 142,
+    "by_frequency": [
+     "kia",
+     "pākehā",
+     "whai",
+     "kāore",
+     "tino",
+     "mau",
+     "kore",
+     "ahakoa",
+     "hunga",
+     "whakaaro",
+     "kī",
+     "whakaae"
+    ],
+    "by_salience": [
+     [
+      "manawapā",
+      2.88
+     ],
+     [
+      "kūare",
+      2.28
+     ],
+     [
+      "hōhā",
+      2.27
+     ],
+     [
+      "whakahāwea",
+      2.2
+     ],
+     [
+      "māharahara",
+      2.15
+     ],
+     [
+      "ahatia",
+      2.04
+     ],
+     [
+      "whakautua",
+      1.98
+     ],
+     [
+      "āwangawanga",
+      1.94
+     ],
+     [
+      "takaroa",
+      1.92
+     ],
+     [
+      "whakaiti",
+      1.85
+     ],
+     [
+      "whakatakariri",
+      1.84
+     ],
+     [
+      "mataku",
+      1.79
+     ]
+    ]
+   },
+   {
+    "word": "tuna",
+    "zoom": 8,
+    "window": 100,
+    "by_frequency": [
+     "kai",
+     "ngahere",
+     "kūmara",
+     "tuna",
+     "māra",
+     "harakeke",
+     "hī_ika",
+     "one",
+     "kōura",
+     "tītī",
+     "oneone",
+     "hinu"
+    ],
+    "by_salience": [
+     [
+      "pirita",
+      2.95
+     ],
+     [
+      "pōhā",
+      2.57
+     ],
+     [
+      "kōrari",
+      2.15
+     ],
+     [
+      "kiekie",
+      2.01
+     ],
+     [
+      "kōhua",
+      1.76
+     ],
+     [
+      "pūpū",
+      1.76
+     ],
+     [
+      "tunu",
+      1.74
+     ],
+     [
+      "kānga",
+      1.74
+     ],
+     [
+      "paopao",
+      1.68
+     ],
+     [
+      "raupō",
+      1.66
+     ],
+     [
+      "piharau",
+      1.64
+     ],
+     [
+      "mangō",
+      1.64
+     ]
+    ]
+   },
+   {
+    "word": "kura",
+    "zoom": 6,
+    "window": 114,
+    "by_frequency": [
+     "kura",
+     "hui",
+     "toa",
+     "tūranga",
+     "ākarana",
+     "mihinare",
+     "ingarangi",
+     "whakataetae",
+     "tīma",
+     "pōneke",
+     "tūnga",
+     "ahitereiria"
+    ],
+    "by_salience": [
+     [
+      "kaikauhau",
+      2.3
+     ],
+     [
+      "kura_māhita",
+      2.01
+     ],
+     [
+      "kaiwhakaako",
+      1.95
+     ],
+     [
+      "pirihi",
+      1.92
+     ],
+     [
+      "kaikauwhau",
+      1.92
+     ],
+     [
+      "wēteriana",
+      1.9
+     ],
+     [
+      "hāhi_wēteriana",
+      1.9
+     ],
+     [
+      "katorika",
+      1.88
+     ],
+     [
+      "taumāhekeheke",
+      1.87
+     ],
+     [
+      "mīhana",
+      1.81
+     ],
+     [
+      "hīnota",
+      1.81
+     ],
+     [
+      "tīma_whutupaoro",
+      1.8
+     ]
+    ]
+   },
+   {
+    "word": "whare",
+    "zoom": 4,
+    "window": 123,
+    "by_frequency": [
+     "whare",
+     "wāhi",
+     "waka",
+     "ingoa",
+     "papa",
+     "pou",
+     "hawaiki",
+     "māui",
+     "tinana",
+     "tohorā",
+     "tangi",
+     "taniwha"
+    ],
+    "by_salience": [
+     [
+      "haehae",
+      2.7
+     ],
+     [
+      "ōna_makawe",
+      2.51
+     ],
+     [
+      "māhunga",
+      2.38
+     ],
+     [
+      "kakī",
+      2.1
+     ],
+     [
+      "korowai",
+      2.06
+     ],
+     [
+      "pāhau",
+      2.02
+     ],
+     [
+      "poupou",
+      1.99
+     ],
+     [
+      "kaitaka",
+      1.96
+     ],
+     [
+      "karu",
+      1.92
+     ],
+     [
+      "porowhita",
+      1.8
+     ],
+     [
+      "mahau",
+      1.79
+     ],
+     [
+      "titi",
+      1.78
+     ]
+    ]
+   }
+  ]
+ }
+}

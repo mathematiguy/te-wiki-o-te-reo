@@ -90,3 +90,23 @@ stages:
     spec: translations/te-ara-tsne.yaml               # English for every word; drafted, see its header
     output: web/public/data/te-ara-tsne.translations.json
     numbers: outputs/translations/te-ara-tsne
+
+  # ----------------------------------------------------------- salience (which words to label)
+  # pumotomoto/salience.py: each word's PageRank among the words around it, at each zoom.
+
+  salience:
+    output: web/public/data/te-ara-tsne.salience.json
+    numbers: outputs/salience/te-ara-tsne
+    zooms: [2, 3, 4, 6, 8, 12, 16, 24]   # 1 = the whole map; a word's window is radius 0.5 / zoom
+    out_degree: 10                      # each word points to its 10 most similar words in the window
+    hub_neighbours: 10                  # CSLS: neighbours for each word's hubness r(x)
+    damping: 0.85                       # PageRank's usual damping
+    min_window: 12                      # windows with fewer words give salience 1 (average)
+    report:                             # only for the report (numbers.json)
+      top: 12
+      frequent: 12
+      examples:
+        - {word: aroha, zoom: 6}
+        - {word: tuna, zoom: 8}
+        - {word: kura, zoom: 6}
+        - {word: whare, zoom: 4}

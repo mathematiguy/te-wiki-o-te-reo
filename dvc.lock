@@ -334,3 +334,66 @@ stages:
       hash: md5
       md5: 11383bd078d1ea6e61e4c6bef5f0544a
       size: 159180
+  salience:
+    cmd: python3 -m pumotomoto.stages.salience --model models/te-ara --layout 
+      web/public/data/te-ara-tsne.csv --output 
+      web/public/data/te-ara-tsne.salience.json --numbers 
+      outputs/salience/te-ara-tsne
+    deps:
+    - path: models/te-ara
+      hash: md5
+      md5: 61182ea0a33e1d0d03dddcf33a799b24.dir
+      size: 2960961
+      nfiles: 1
+    - path: pumotomoto/salience.py
+      hash: md5
+      md5: 1db509b7332317dc13ea3125f6791c65
+      size: 4268
+    - path: pumotomoto/stages/salience.py
+      hash: md5
+      md5: 16a3ab5aca06576e57dde95f47ac202e
+      size: 5977
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    params:
+      params.yaml:
+        stages.salience:
+          output: web/public/data/te-ara-tsne.salience.json
+          numbers: outputs/salience/te-ara-tsne
+          zooms:
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 16
+          - 24
+          out_degree: 10
+          hub_neighbours: 10
+          damping: 0.85
+          min_window: 12
+          report:
+            top: 12
+            frequent: 12
+            examples:
+            - word: aroha
+              zoom: 6
+            - word: tuna
+              zoom: 8
+            - word: kura
+              zoom: 6
+            - word: whare
+              zoom: 4
+    outs:
+    - path: outputs/salience/te-ara-tsne
+      hash: md5
+      md5: 77df4247bd09b6f6143215cf1b27300c.dir
+      size: 12852
+      nfiles: 1
+    - path: web/public/data/te-ara-tsne.salience.json
+      hash: md5
+      md5: 07fe625a8f94f5853c579c054a0db132
+      size: 245936

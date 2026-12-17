@@ -2,7 +2,7 @@
 #
 #   vectors  clean_te_ara -> phrases -> word2vec -> layouts      (notebooks/*.ipynb, as stages)
 #   themes   build_themes, cluster_candidates
-#   words    build_translations
+#   words    build_translations, salience
 #
 # Input: Te Ara's Māori-language text, sources/teara-mi-content.txt (tracked with
 # sources/teara-mi-content.txt.dvc). The vector stages reproduce the 2018 notebooks with
@@ -172,6 +172,30 @@ stages:
       - ${stages.build_translations.output}:
           cache: false
       - ${stages.build_translations.numbers}:
+          cache: false
+
+  # Which words best represent the map around them, for choosing labels: for each word and zoom,
+  # its PageRank among the nearby words (by layout) in a graph of their word vectors (CSLS
+  # similarity, each word pointing to its most similar). Uses the word2vec stage's vectors,
+  # not the layout's 2018 vectors, which are lost. Report: reports/salience/te-ara-tsne.tex.
+  salience:
+    cmd: >-
+      python3 -m pumotomoto.stages.salience
+      --model ${stages.word2vec.output}
+      --layout ${stages.layouts.tsne_output}
+      --output ${stages.salience.output}
+      --numbers ${stages.salience.numbers}
+    deps:
+      - pumotomoto/salience.py
+      - pumotomoto/stages/salience.py
+      - ${stages.word2vec.output}
+      - ${stages.layouts.tsne_output}
+    params:
+      - stages.salience
+    outs:
+      - ${stages.salience.output}:
+          cache: false
+      - ${stages.salience.numbers}:
           cache: false
 
   # ------------------------------------------------------------------ reports
