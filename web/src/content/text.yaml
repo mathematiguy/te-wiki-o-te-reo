@@ -28,7 +28,7 @@ page:
     Pūmotomoto, a visual dictionary of te reo Māori. Drag to pan, scroll or pinch to zoom, tap a word to select it.
 
 search:
-  placeholder: Rapua he kupu · Search kupu
+  placeholder: Rapua he kupu · Look up a word
   no_matches: Kāore he kupu e hāngai ana · No matches
   screen_reader: Search for a word
   clear: Clear the search
