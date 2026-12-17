@@ -1,0 +1,9 @@
+{
+  "characters": 8873533,
+  "sentences": 109870,
+  "after_dropping_markers": 104463,
+  "after_dropping_urls": 99052,
+  "english_word_types": 7348,
+  "english_word_tokens": 38810,
+  "cleaned_sentences": 98475
+}

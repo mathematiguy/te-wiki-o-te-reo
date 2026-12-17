@@ -103,6 +103,8 @@ venv.bak/
 # mypy
 .mypy_cache/
 sources/*
+!sources/*.dvc
+!sources/.gitignore
 data/*
 models/*
 .Rproj.user

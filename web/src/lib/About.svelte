@@ -152,6 +152,12 @@
           them. Because themes come from the 2D layout rather than the original vectors, they
           inherit t-SNE’s strengths and quirks. Each outline is a padded convex hull of its words.
         </p>
+        <p>
+          The whole derivation is reproducible: the theme names and the clusters they come from are
+          kept in a human-readable file, and a DVC pipeline re-runs the clustering, checks the
+          themes, and writes a report on where each one comes from, including the clusters that were
+          not used. The te reo Māori theme names are drafts awaiting review.
+        </p>
 
         <h3>Drawing</h3>
         <p>

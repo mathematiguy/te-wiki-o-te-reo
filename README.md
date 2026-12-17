@@ -29,6 +29,58 @@ make web-check    # type and Svelte checks
 make web-build    # static site in web/dist/, deployable to any static host
 ```
 
+## Reproducible analysis (DVC)
+
+The analysis behind the map runs as a [DVC](https://dvc.org) pipeline (`dvc.yaml`, parameters in
+`params.yaml`) in its own container (`containers/analysis.Dockerfile`):
+
+```sh
+make analysis-docker   # build the analysis image (once)
+make repro             # run the pipeline (dvc repro)
+make dvc-status        # what is out of date
+make analysis-test     # pipeline unit tests
+```
+
+```
+sources/teara-mi-content.txt
+  └─ clean_te_ara ─ phrases ─ word2vec ─ layouts (frozen) ─┬─ build_themes
+                                                           └─ cluster_candidates
+```
+
+**Word vectors and layouts.** The stages `clean_te_ara`, `phrases`, `word2vec` and `layouts`
+are the 2018 notebooks in `notebooks/` written as pipeline stages (code in `pumotomoto/`):
+Te Ara's Māori-language text is split into sentences, stripped of page markers, URLs, English
+words (found with `taumahi` from `nga-kupu/`) and digits; frequent word pairs are joined into
+phrases twice; skip-gram word2vec is trained; and t-SNE and UMAP lay out each word's row of
+the cosine-similarity matrix. Each stage writes counts to `metrics/te-ara/` (`dvc metrics show`).
+
+The source text, `sources/teara-mi-content.txt`, is tracked with DVC
+(`sources/teara-mi-content.txt.dvc`). It is the Te Ara text the notebooks used, copied from
+`data/corpus/te-ara.txt` in the controlled-generation-for-ocr project; there is no DVC remote
+yet, so copy it into place on a new machine.
+
+The `layouts` stage is **frozen**: its outputs are the original 2018 layouts the map is built
+on, recorded with `dvc commit`. Re-running it would make a new, different map (t-SNE and UMAP
+are random, and the libraries have changed). To make a new layout deliberately, run
+`dvc unfreeze layouts` and `make repro`. The Niupepa layout (`web/public/data/niupepa.csv`)
+predates the pipeline and is not built by it.
+
+**Themes.** `themes/te-ara-tsne.yaml` is the human-readable source for the map's themes: each
+theme's te reo Māori and English names, a `name_status`, reviewer notes, and where its words come
+from, written as "the cluster containing *seed word* in clustering pass *pass*". The
+`build_themes` stage re-derives every theme with the DBSCAN passes in `params.yaml`, checks that
+themes are compact and don't overlap, and writes:
+
+- `web/public/data/te-ara-tsne.themes.json`, which the web app loads;
+- `reports/themes/te-ara-tsne.md`, which explains where each theme comes from.
+
+`cluster_candidates` writes `reports/themes/te-ara-tsne-candidates.md`, every cluster in every
+pass with the themes built from it, for finding new themes.
+
+**Reviewing names.** The theme names were drafted by Claude and are marked `name_status: draft`.
+To review one, edit its `name` / `english` in `themes/te-ara-tsne.yaml`, set
+`name_status: reviewed`, and run `make repro`. The report shows how many names are still drafts.
+
 ## Attribution
 
 The Te Ara word layouts are derived from the Māori-language text of

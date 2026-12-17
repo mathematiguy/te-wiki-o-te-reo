@@ -34,6 +34,27 @@ jupyter:
 docker:
 	docker build --tag $(IMAGE):latest .
 
+# --- Analysis pipeline (dvc.yaml) ------------------------------------------
+ANALYSIS_IMAGE ?= $(IMAGE)-analysis
+ANALYSIS_RUN ?= docker run -i $(WEB_TTY) --init --rm -v $$(pwd):/code -w /code \
+	-u $$(id -u):$$(id -g) -e HOME=/tmp -e USER=analysis -e LOGNAME=analysis $(ANALYSIS_IMAGE):latest
+
+.PHONY: analysis-docker repro dvc-status analysis-test analysis-shell
+analysis-docker:
+	docker build --tag $(ANALYSIS_IMAGE):latest -f containers/analysis.Dockerfile .
+
+repro:
+	$(ANALYSIS_RUN) dvc repro
+
+dvc-status:
+	$(ANALYSIS_RUN) dvc status
+
+analysis-test:
+	$(ANALYSIS_RUN) python3 -m pytest -q tests
+
+analysis-shell:
+	$(ANALYSIS_RUN) bash
+
 # --- Web front end (web/) -------------------------------------------------
 WEB_IMAGE ?= $(IMAGE)-web
 WEB_TTY := $(shell [ -t 0 ] && echo -t)

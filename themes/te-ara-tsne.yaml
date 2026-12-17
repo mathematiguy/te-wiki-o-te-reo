@@ -1,0 +1,743 @@
+# Themes for the Te Ara t-SNE map (web/public/data/te-ara-tsne.csv).
+#
+# This is the human-readable source of truth for the map's themes. The build_themes DVC
+# stage (dvc.yaml) reads it, re-derives each theme's words from the layout, checks them, and
+# writes web/public/data/te-ara-tsne.themes.json plus reports/themes/te-ara-tsne.md, which
+# explains where every theme comes from. Run `make repro` after editing.
+#
+# Each theme has:
+#   id           stable identifier, used in links (#t=<id>) and by the tour (web/src/lib/tour.ts)
+#   name         te reo Māori name, shown on the map
+#   english      English name, shown beside it
+#   name_status  draft:    names drafted by Claude (an AI assistant), not yet reviewed
+#                reviewed: checked by a speaker of te reo Māori
+#   notes        optional comments for reviewers
+#   clusters     where the words come from: the cluster containing `seed` in clustering
+#                pass `pass` (passes are defined in params.yaml). Several entries are merged.
+#
+# To add a theme, find a cluster in reports/themes/te-ara-tsne-candidates.md and add an entry
+# with one of its words as the seed.
+
+themes:
+
+  - id: kupu-hono
+    name: Ngā kupu hono
+    english: Little connecting words
+    name_status: draft
+    notes: Name composed for this map; please check it reads naturally.
+    clusters:
+      - {pass: base, seed: te}
+
+  - id: tau
+    name: Ngā tau
+    english: Numbers
+    name_status: draft
+    clusters:
+      - {pass: base, seed: rua}
+
+  - id: toko
+    name: Te tatau tāngata
+    english: Counting people
+    name_status: draft
+    notes: Covers tāne/wāhine and the toko- counting words; name composed for this map.
+    clusters:
+      - {pass: base, seed: tāne}
+
+  - id: marama
+    name: Ngā marama
+    english: Months of the year
+    name_status: draft
+    clusters:
+      - {pass: base, seed: marama}
+
+  - id: kaupeka
+    name: Ngā kaupeka
+    english: Seasons
+    name_status: draft
+    clusters:
+      - {pass: base, seed: ngahuru}
+
+  - id: manu
+    name: Ngā manu
+    english: Birds
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kiwi}
+
+  - id: kai
+    name: Te mahi kai
+    english: Food and food gathering
+    name_status: draft
+    notes: Includes a few stray words such as wūru (wool).
+    clusters:
+      - {pass: base, seed: tuna}
+
+  - id: waka
+    name: Ngā waka
+    english: Ancestral canoes and navigators
+    name_status: draft
+    clusters:
+      - {pass: base, seed: tainui}
+      - {pass: base, seed: whātonga}
+
+  - id: iwi
+    name: Ngā iwi
+    english: Iwi and hapū
+    name_status: draft
+    clusters:
+      - {pass: base, seed: ngāti}
+
+  - id: iwi-tonga
+    name: Ngā iwi o te tonga o Te Ika-a-Māui
+    english: Iwi of the lower North Island
+    name_status: draft
+    notes: Name composed for this map; the group is mostly iwi of the lower and western North Island.
+    clusters:
+      - {pass: base, seed: waikato}
+
+  - id: whare
+    name: Te whare
+    english: Houses and the wharenui
+    name_status: draft
+    clusters:
+      - {pass: base, seed: whare}
+
+  - id: whanau
+    name: Te whānau
+    english: Family and relations
+    name_status: draft
+    clusters:
+      - {pass: base, seed: tama}
+      - {pass: base, seed: ōna_tuākana}
+
+  - id: tamariki
+    name: Ngā tamariki
+    english: Children and parents
+    name_status: draft
+    clusters:
+      - {pass: base, seed: tamariki}
+
+  - id: whakawhanau
+    name: Te whakawhānau
+    english: Birth and babies
+    name_status: draft
+    clusters:
+      - {pass: base, seed: whakawhānau}
+
+  - id: mate
+    name: Te mate
+    english: "Illness, injury and death"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: mate}
+
+  - id: tangihanga
+    name: Te nehunga
+    english: Burial and mourning
+    name_status: draft
+    clusters:
+      - {pass: base, seed: urupā}
+
+  - id: tiriti
+    name: Te Tiriti o Waitangi
+    english: The Treaty of Waitangi
+    name_status: draft
+    clusters:
+      - {pass: base, seed: tiriti}
+
+  - id: ture
+    name: Te ture
+    english: Law and the courts
+    name_status: draft
+    clusters:
+      - {pass: base, seed: ture}
+
+  - id: kereme
+    name: Ngā kerēme
+    english: Treaty claims and settlements
+    name_status: draft
+    clusters:
+      - {pass: base, seed: take}
+
+  - id: raupatu
+    name: Te raupatu
+    english: Land confiscation
+    name_status: draft
+    clusters:
+      - {pass: base, seed: raupatu}
+
+  - id: pakanga
+    name: Ngā pakanga
+    english: "Battles, fighting and weapons"
+    name_status: draft
+    notes: Merged from two clusters that sit side by side.
+    clusters:
+      - {pass: base, seed: patua}
+      - {pass: base, seed: whakaeke}
+      - {pass: base, seed: whakarērea}
+      - {pass: base, seed: pū}
+      - {pass: base, seed: whakahaua}
+      - {pass: gaps, seed: pā}
+      - {pass: gaps, seed: rere}
+      - {pass: gaps, seed: ahi}
+      - {pass: gaps, seed: pakaru}
+      - {pass: gaps, seed: taui}
+
+  - id: hoia
+    name: Ngā hōia
+    english: Soldiers and the armed forces
+    name_status: draft
+    clusters:
+      - {pass: base, seed: hōia}
+
+  - id: kingitanga
+    name: Te Kīngitanga
+    english: The Māori King movement
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kīngi}
+
+  - id: rangatira
+    name: Ngā rangatira
+    english: Nineteenth-century chiefs
+    name_status: draft
+    clusters:
+      - {pass: base, seed: pōmare}
+
+  - id: kawana
+    name: Te Kāwana
+    english: Governors and the Crown
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kāwana}
+
+  - id: poropiti
+    name: Pai Mārire me Parihaka
+    english: "Te Kooti, Pai Mārire and Parihaka"
+    name_status: draft
+    notes: "Te Kooti, Pai Mārire, Parihaka and related words."
+    clusters:
+      - {pass: base, seed: kooti}
+
+  - id: matakite
+    name: Ngā poropiti
+    english: Prophets and Māori faiths
+    name_status: draft
+    clusters:
+      - {pass: base, seed: poropiti}
+
+  - id: hahi
+    name: Te hāhi
+    english: Churches and missionaries
+    name_status: draft
+    clusters:
+      - {pass: base, seed: hāhi}
+      - {pass: base, seed: mihinare}
+
+  - id: matauranga
+    name: Te mātauranga
+    english: Learning and teaching
+    name_status: draft
+    clusters:
+      - {pass: base, seed: mātauranga}
+
+  - id: kura
+    name: Ngā kura
+    english: Schools and teachers
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kura}
+      - {pass: base, seed: kaiako}
+
+  - id: hakinakina
+    name: Te hākinakina
+    english: Sport
+    name_status: draft
+    notes: Includes country names that appear in sports reporting.
+    clusters:
+      - {pass: base, seed: tākaro}
+
+  - id: whakairo
+    name: Te whakairo
+    english: Carving and decoration
+    name_status: draft
+    clusters:
+      - {pass: base, seed: whakairo}
+
+  - id: raranga
+    name: Te raranga me te tā moko
+    english: "Weaving, tā moko and art"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: tauira}
+
+  - id: rehia
+    name: Ngā mahi a te rēhia
+    english: Music and performing arts
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kapa_haka}
+      - {pass: base, seed: puoro}
+
+  - id: niupepa
+    name: Ngā niupepa
+    english: Newspapers and print
+    name_status: draft
+    clusters:
+      - {pass: base, seed: pānui}
+
+  - id: papaho
+    name: Te pāpāho
+    english: "Radio, television and the internet"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: whakaaturanga}
+
+  - id: tuhituhi
+    name: Te tuhituhi
+    english: "Writing, books and language"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kōrero}
+
+  - id: korero-tuku-iho
+    name: Ngā kōrero tuku iho
+    english: Traditions and history
+    name_status: draft
+    clusters:
+      - {pass: base, seed: whakapapa}
+
+  - id: ohanga
+    name: Te ōhanga
+    english: Economy and business
+    name_status: draft
+    clusters:
+      - {pass: base, seed: ahuwhenua}
+
+  - id: moni
+    name: Te moni
+    english: Money and payment
+    name_status: draft
+    clusters:
+      - {pass: base, seed: utu}
+
+  - id: torangapu
+    name: Te tōrangapū
+    english: Politics and elections
+    name_status: draft
+    clusters:
+      - {pass: base, seed: pōti}
+
+  - id: poari
+    name: Ngā poari
+    english: Committees and boards
+    name_status: draft
+    clusters:
+      - {pass: base, seed: mema}
+
+  - id: whenua
+    name: Ngā awa me ngā takutai
+    english: "Rivers, harbours and coasts"
+    name_status: draft
+    notes: Name composed for this map.
+    clusters:
+      - {pass: base, seed: awa}
+
+  - id: maunga
+    name: Ngā maunga
+    english: Mountains and high places
+    name_status: draft
+    clusters:
+      - {pass: base, seed: maunga}
+
+  - id: waipounamu
+    name: Te Waipounamu
+    english: South Island places
+    name_status: draft
+    clusters:
+      - {pass: base, seed: ikaamāui}
+      - {pass: base, seed: takutai}
+
+  - id: moana-nui
+    name: Te Moananui-a-Kiwa
+    english: The Pacific and the wider world
+    name_status: draft
+    clusters:
+      - {pass: base, seed: aotearoa}
+      - {pass: base, seed: rarotonga}
+
+  - id: kakahu
+    name: Ngā kākahu me ngā taonga
+    english: "Clothing, adornment and weapons"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: korowai}
+
+  - id: taputapu
+    name: Ngā taputapu
+    english: "Tools, fibre and fishing gear"
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kiri}
+
+  - id: pamu
+    name: Ngā pāmu
+    english: Farming and industry
+    name_status: draft
+    clusters:
+      - {pass: base, seed: pāmu}
+
+  - id: kararehe
+    name: Ngā kararehe me ngā hua whenua
+    english: Livestock and crops
+    name_status: draft
+    notes: Introduced livestock and crops; name composed for this map.
+    clusters:
+      - {pass: base, seed: kararehe}
+
+  - id: kare-a-roto
+    name: Ngā kare-ā-roto
+    english: Feelings
+    name_status: draft
+    clusters:
+      - {pass: base, seed: kino}
+
+  - id: ingoa
+    name: Ngā ingoa tāngata
+    english: Personal names
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: ko}
+
+  - id: wa
+    name: Te wā
+    english: Time and movement
+    name_status: draft
+    notes: A loose group of time and movement words.
+    clusters:
+      - {pass: gaps, seed: tau}
+
+  - id: hoatu-tango
+    name: Te hoatu me te tango
+    english: "Giving, taking and placing"
+    name_status: draft
+    notes: "Mostly passive verbs of giving, taking and placing; name composed for this map."
+    clusters:
+      - {pass: gaps, seed: tū}
+
+  - id: maha
+    name: Te tokomaha
+    english: How many and how much
+    name_status: draft
+    notes: A loose group of quantity words and words for people; name composed for this map.
+    clusters:
+      - {pass: gaps, seed: tēnei}
+
+  - id: whakakahore
+    name: Te whakakāhore
+    english: Negation and possibility
+    name_status: draft
+    notes: "A loose grammatical group (kāore, ahakoa, pai, taea…); name composed for this map."
+    clusters:
+      - {pass: gaps, seed: kāore}
+
+  - id: pakiwaitara
+    name: Ngā pakiwaitara
+    english: Traditional stories and their people
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: wahine}
+
+  - id: ao-hurihuri
+    name: Te ao hurihuri
+    english: "Culture, identity and the modern world"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: tikanga}
+
+  - id: moana
+    name: Te moana me ngā moutere
+    english: "Sea, islands and coast"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: moana}
+
+  - id: kahungunu
+    name: Ngā rangatira o Kahungunu
+    english: Ngāti Kahungunu leaders
+    name_status: draft
+    notes: "Mostly Ngāti Kahungunu leaders (Te Hāpuku, Tomoana, Takamoana), with a few others such as Wī Pere."
+    clusters:
+      - {pass: gaps, seed: a}
+
+  - id: whanaketanga
+    name: Te whanaketanga
+    english: "Development, health and community"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: mahi}
+
+  - id: taiao
+    name: Te taiao
+    english: "Animals, crops and weather"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: manu}
+
+  - id: whakataunga
+    name: Ngā whakataunga
+    english: Decisions and approvals
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: tautokona}
+
+  - id: atua
+    name: Ngā atua me te tapu
+    english: "Atua, tapu and karakia"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: tapu}
+
+  - id: waiata
+    name: Te waiata me te haka
+    english: "Song, haka and film"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: waiata}
+
+  - id: whakahaere
+    name: Te whakahaere
+    english: Administration and reports
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: whakahaere}
+
+  - id: tupou
+    name: Ngā tūpou
+    english: Pronouns
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: au}
+
+  - id: pa-whawhai
+    name: Ngā pā whawhai
+    english: Battle sites
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: parekura}
+
+  - id: kupu-iti
+    name: Ngā kupu iti
+    english: Small grammar words
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: he}
+
+  - id: mangai
+    name: Ngā māngai
+    english: Ministers and spokespeople
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: minita}
+
+  - id: rahi
+    name: Te rahi me te iti
+    english: Big and small
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: hua}
+
+  - id: hui
+    name: Ngā hui me ngā whakanui
+    english: Gatherings and celebrations
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: hui}
+
+  - id: whakapapa
+    name: Te whakapapa
+    english: Descent and ancestry
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: hapū}
+
+  - id: hoko-whenua
+    name: Te hoko whenua
+    english: "Land blocks, titles and sales"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: whenua}
+
+  - id: tauhokohoko
+    name: Te tauhokohoko
+    english: "Trade, explorers and whaling"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: ahu}
+
+  - id: tuwharetoa
+    name: Ngā ariki o Tūwharetoa
+    english: Tūwharetoa paramount chiefs
+    name_status: draft
+    notes: Te Heuheu line plus some other names; check the grouping as well as the name.
+    clusters:
+      - {pass: gaps, seed: ariki}
+
+  - id: tatauranga
+    name: Ngā tatauranga
+    english: Statistics and population
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: tatauranga}
+
+  - id: ropu
+    name: Ngā rōpū
+    english: Groups and movements
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: rōpū}
+
+  - id: ngata
+    name: "Ngata, Te Rangi Hīroa me Pōmare"
+    english: Āpirana Ngata and his contemporaries
+    name_status: draft
+    notes: Name composed for this map.
+    clusters:
+      - {pass: gaps, seed: ngata}
+
+  - id: taone
+    name: Ngā tāone nui
+    english: "Cities, here and overseas"
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: ākarana}
+
+  - id: whanga
+    name: Ngā whanga me ngā kāinga
+    english: Harbours and coastal settlements
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: tauranga}
+
+  - id: tohu
+    name: Ngā tohu
+    english: Awards and honours
+    name_status: draft
+    clusters:
+      - {pass: gaps, seed: toa}
+
+  - id: ahuatanga
+    name: Ngā āhuatanga o te tangata
+    english: Personal qualities
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: tangata}
+
+  - id: whakaaro
+    name: Ngā whakaaro me ngā wawata
+    english: Thoughts and hopes
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: whakaaro}
+
+  - id: tono
+    name: Te tono me te whakaae
+    english: Requests and agreement
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: tono}
+
+  - id: mohiotanga
+    name: Te mōhiotanga
+    english: Knowledge and understanding
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: ao}
+
+  - id: parekareka
+    name: Te pārekareka
+    english: Enjoyment and delight
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: whakamīharo}
+
+  - id: patai
+    name: Te pātai me te whakautu
+    english: Questions and answers
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: kī}
+
+  - id: taone-iti
+    name: Ngā tāone o Te Ika-a-Māui
+    english: North Island towns
+    name_status: draft
+    notes: Name composed for this map.
+    clusters:
+      - {pass: gaps-fine, seed: wairoa}
+
+  - id: urewera
+    name: Te Urewera me Hauraki
+    english: "Urewera, Bay of Plenty and Hauraki places"
+    name_status: draft
+    notes: Name composed for this map.
+    clusters:
+      - {pass: gaps-fine, seed: hauraki}
+
+  - id: uru
+    name: "Whanganui, Manawatū me Taranaki"
+    english: Western North Island places
+    name_status: draft
+    clusters:
+      - {pass: gaps-finer, seed: whanganui}
+      - {pass: gaps-finer, seed: taha_tonga}
+      - {pass: gaps-finer, seed: manawatū}
+
+  - id: rakau-kohatu
+    name: Te rākau me te kōhatu
+    english: "Wood, stone and pounamu"
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: rākau}
+
+  - id: kakahu-taonga
+    name: Ngā kākahu me ngā whāriki
+    english: Garments and mats
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: taonga}
+
+  - id: tae
+    name: Ngā tae
+    english: Colours
+    name_status: draft
+    clusters:
+      - {pass: gaps-finer, seed: whero}
+
+  - id: taonga-hoko
+    name: Ngā taonga hokohoko
+    english: "Trade goods: iron and blankets"
+    name_status: draft
+    clusters:
+      - {pass: gaps-finer, seed: tapahi}
+
+  - id: tinana
+    name: Te tinana
+    english: The body
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: ringa}
+
+  - id: tunu-kai
+    name: Te tunu kai
+    english: "Cooking, eating and washing"
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: kai}
+
+  - id: hanga-waka
+    name: Te hanga waka
+    english: Canoe building
+    name_status: draft
+    clusters:
+      - {pass: gaps-fine, seed: takere}

@@ -1,0 +1,249 @@
+schema: '2.0'
+stages:
+  build_themes:
+    cmd: python3 -m pumotomoto.stages.build_themes --layout 
+      web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --output 
+      web/public/data/te-ara-tsne.themes.json --report 
+      reports/themes/te-ara-tsne.md
+    deps:
+    - path: pumotomoto/stages/build_themes.py
+      hash: md5
+      md5: 999b18dedadbdba248da6885950097fc
+      size: 4867
+    - path: pumotomoto/themes.py
+      hash: md5
+      md5: 0d16c295ea118f0594c2f686914376e0
+      size: 9794
+    - path: themes/te-ara-tsne.yaml
+      hash: md5
+      md5: 94355609d22f85055b192f4409764648
+      size: 18127
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    params:
+      params.yaml:
+        stages.build_themes.checks:
+          max_extent: 0.16
+          max_swallowed: 2
+        stages.build_themes.passes:
+          base:
+            scope: all
+            eps: 1.6
+            min_samples: 5
+          gaps:
+            scope: unthemed
+            after:
+            - base
+            eps: 2.2
+            min_samples: 4
+          gaps-fine:
+            within: gaps
+            eps: 1.5
+            min_samples: 4
+          gaps-finer:
+            within: gaps
+            eps: 1.3
+            min_samples: 3
+    outs:
+    - path: reports/themes/te-ara-tsne.md
+      hash: md5
+      md5: 7f8b111763bb7329a81b98a7cfe250e1
+      size: 52888
+    - path: web/public/data/te-ara-tsne.themes.json
+      hash: md5
+      md5: 976a6aa112776da921b09fb581c1622e
+      size: 33082
+  cluster_candidates:
+    cmd: python3 -m pumotomoto.stages.cluster_candidates --layout 
+      web/public/data/te-ara-tsne.csv --spec themes/te-ara-tsne.yaml --report 
+      reports/themes/te-ara-tsne-candidates.md
+    deps:
+    - path: pumotomoto/stages/cluster_candidates.py
+      hash: md5
+      md5: 60628f3e8cc0595432ae1d92b3553113
+      size: 2862
+    - path: pumotomoto/themes.py
+      hash: md5
+      md5: 0d16c295ea118f0594c2f686914376e0
+      size: 9794
+    - path: themes/te-ara-tsne.yaml
+      hash: md5
+      md5: 94355609d22f85055b192f4409764648
+      size: 18127
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    params:
+      params.yaml:
+        stages.build_themes.passes:
+          base:
+            scope: all
+            eps: 1.6
+            min_samples: 5
+          gaps:
+            scope: unthemed
+            after:
+            - base
+            eps: 2.2
+            min_samples: 4
+          gaps-fine:
+            within: gaps
+            eps: 1.5
+            min_samples: 4
+          gaps-finer:
+            within: gaps
+            eps: 1.3
+            min_samples: 3
+        stages.cluster_candidates:
+          report: reports/themes/te-ara-tsne-candidates.md
+          min_size: 5
+          top_words: 15
+    outs:
+    - path: reports/themes/te-ara-tsne-candidates.md
+      hash: md5
+      md5: 62d7ffc2e6ab85d8dd92e75d28f9277b
+      size: 63831
+  clean_te_ara:
+    cmd: python3 -m pumotomoto.stages.clean_te_ara --source 
+      sources/teara-mi-content.txt --output data/te-ara/sentences.txt --metrics 
+      metrics/te-ara/clean.json
+    deps:
+    - path: nga-kupu/taumahi/__init__.py
+      hash: md5
+      md5: 72de1411742b7f3612cd8e2738db1cf8
+      size: 22973
+    - path: pumotomoto/corpus.py
+      hash: md5
+      md5: 12009eba4604d7d3c5bcdc3120a10eb7
+      size: 3209
+    - path: pumotomoto/stages/clean_te_ara.py
+      hash: md5
+      md5: 68922aba9b7fb6f45f544768496714d7
+      size: 1089
+    - path: sources/teara-mi-content.txt
+      hash: md5
+      md5: 39bb5583d443ea295080494cf16ef82c
+      size: 9308826
+    outs:
+    - path: data/te-ara/sentences.txt
+      hash: md5
+      md5: ed26a77ea32ef69575e2866e5a3c5d86
+      size: 8055730
+    - path: metrics/te-ara/clean.json
+      hash: md5
+      md5: 0b72671082088acfa9769f535bcf87f1
+      size: 211
+  phrases:
+    cmd: python3 -m pumotomoto.stages.phrases --input data/te-ara/sentences.txt 
+      --output data/te-ara/trigram-sentences.txt --metrics 
+      metrics/te-ara/phrases.json --min-count 5 --threshold 10.0
+    deps:
+    - path: data/te-ara/sentences.txt
+      hash: md5
+      md5: ed26a77ea32ef69575e2866e5a3c5d86
+      size: 8055730
+    - path: pumotomoto/stages/phrases.py
+      hash: md5
+      md5: 5ce6fcccf2551c6e82dfaf7ef0400caa
+      size: 1964
+    params:
+      params.yaml:
+        stages.phrases:
+          output: data/te-ara/trigram-sentences.txt
+          min_count: 5
+          threshold: 10.0
+    outs:
+    - path: data/te-ara/trigram-sentences.txt
+      hash: md5
+      md5: 6c6b125135064b14617c5a4f8049e43f
+      size: 8055730
+    - path: metrics/te-ara/phrases.json
+      hash: md5
+      md5: 386279143f09e73f94ee933682b20380
+      size: 88
+  word2vec:
+    cmd: python3 -m pumotomoto.stages.word2vec --input 
+      data/te-ara/trigram-sentences.txt --output models/te-ara --metrics 
+      metrics/te-ara/word2vec.json --vector-size 100 --window 5 --min-count 20 
+      --sg 1 --initial-epochs 5 --extra-epochs 10 --workers 1 --seed 1
+    deps:
+    - path: data/te-ara/trigram-sentences.txt
+      hash: md5
+      md5: 6c6b125135064b14617c5a4f8049e43f
+      size: 8055730
+    - path: pumotomoto/stages/word2vec.py
+      hash: md5
+      md5: bf1a15d27009948fd116c0d28fe0ebda
+      size: 2255
+    params:
+      params.yaml:
+        stages.word2vec:
+          output: models/te-ara
+          vector_size: 100
+          window: 5
+          min_count: 20
+          sg: 1
+          initial_epochs: 5
+          extra_epochs: 10
+          workers: 1
+          seed: 1
+    outs:
+    - path: metrics/te-ara/word2vec.json
+      hash: md5
+      md5: 3d5291c1107f59f99404c5795a2c3bb7
+      size: 81
+    - path: models/te-ara
+      hash: md5
+      md5: 61182ea0a33e1d0d03dddcf33a799b24.dir
+      size: 2960961
+      nfiles: 1
+  layouts:
+    cmd: python3 -m pumotomoto.stages.layouts --model models/te-ara --sentences 
+      data/te-ara/trigram-sentences.txt --tsne web/public/data/te-ara-tsne.csv 
+      --umap web/public/data/te-ara-umap.csv
+    deps:
+    - path: data/te-ara/trigram-sentences.txt
+      hash: md5
+      md5: 6c6b125135064b14617c5a4f8049e43f
+      size: 8055730
+    - path: models/te-ara
+      hash: md5
+      md5: 61182ea0a33e1d0d03dddcf33a799b24.dir
+      size: 2960961
+      nfiles: 1
+    - path: pumotomoto/stages/layouts.py
+      hash: md5
+      md5: d05178551fa62e1dd73d541e631eca07
+      size: 3069
+    params:
+      params.yaml:
+        stages.layouts:
+          tsne_output: web/public/data/te-ara-tsne.csv
+          umap_output: web/public/data/te-ara-umap.csv
+          tsne:
+            perplexity: 30.0
+            early_exaggeration: 12.0
+            learning_rate: 200.0
+            max_iter: 1000
+            metric: euclidean
+            init: random
+            method: barnes_hut
+            angle: 0.5
+            random_state: 0
+          umap:
+            n_neighbors: 15
+            min_dist: 0.1
+            metric: euclidean
+            random_state: 0
+    outs:
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    - path: web/public/data/te-ara-umap.csv
+      hash: md5
+      md5: 6477fe21a1451bbc144a82f6e3db4cf9
+      size: 144719

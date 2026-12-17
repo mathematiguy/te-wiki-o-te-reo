@@ -1,0 +1,10 @@
+desc: >-
+  Te Ara – the Encyclopedia of New Zealand, Māori-language pages (8,873,533 characters,
+  5,407 pages separated by '### New article' lines). The text the 2018 notebooks used; copied from
+  data/corpus/te-ara.txt in the controlled-generation-for-ocr project. Licensed by Manatū Taonga
+  Ministry for Culture and Heritage under CC BY-NC 3.0 NZ.
+outs:
+- md5: 39bb5583d443ea295080494cf16ef82c
+  size: 9308826
+  hash: md5
+  path: teara-mi-content.txt

@@ -1,0 +1,14 @@
+# Analysis container: the DVC pipeline in dvc.yaml.
+dvc==3.67.1
+click==8.5.1
+numpy==2.5.5
+pyyaml==6.0.5
+scikit-learn==1.10.0
+pytest==9.2.0
+# Word vectors and layouts (the notebooks' pipeline)
+gensim==4.4.0
+nltk==3.10.4
+umap-learn==0.6.0
+# Imported by taumahi (nga-kupu/), which removes English words from the corpus
+beautifulsoup4==4.15.0
+yelp-uri==2.0.1

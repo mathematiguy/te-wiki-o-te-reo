@@ -1,0 +1,151 @@
+# The pipeline. Parameters are in params.yaml, under each stage.
+#
+#   vectors  clean_te_ara -> phrases -> word2vec -> layouts      (notebooks/*.ipynb, as stages)
+#   themes   build_themes, cluster_candidates
+#
+# Input: Te Ara's Māori-language text, sources/teara-mi-content.txt (tracked with
+# sources/teara-mi-content.txt.dvc). The vector stages reproduce the 2018 notebooks with
+# current libraries.
+#
+# The layouts stage is FROZEN. Its outputs, the t-SNE and UMAP CSVs in web/public/data/, are the
+# layouts made by the original 2018 notebook run, which the map is built on; they were recorded
+# as this stage's outputs with `dvc commit`. Re-running the stage gives new layouts (t-SNE and
+# UMAP are random, and the libraries have changed), so it stays frozen to keep the published map.
+# To make a new layout on purpose: `dvc unfreeze layouts && dvc repro layouts`.
+#
+# web/public/data/niupepa.csv (the Niupepa layout) predates this pipeline and is not built here.
+#
+# Small outputs stay in git (cache: false), so the site builds from a plain clone; large
+# intermediates (data/, models/) live in the DVC cache.
+stages:
+
+  # ------------------------------------------------------------------ vectors
+  # notebooks/cleaning-te-ara.ipynb: sentences, without page markers, URLs, English words or digits.
+  clean_te_ara:
+    cmd: >-
+      python3 -m pumotomoto.stages.clean_te_ara
+      --source ${stages.clean_te_ara.source}
+      --output ${stages.clean_te_ara.output}
+      --metrics metrics/te-ara/clean.json
+    deps:
+      - pumotomoto/corpus.py
+      - pumotomoto/stages/clean_te_ara.py
+      - nga-kupu/taumahi/__init__.py
+      - ${stages.clean_te_ara.source}
+    outs:
+      - ${stages.clean_te_ara.output}
+    metrics:
+      - metrics/te-ara/clean.json:
+          cache: false
+
+  # notebooks/te_ara_language_model.ipynb: bigram then trigram phrases (gensim Phrases).
+  phrases:
+    cmd: >-
+      python3 -m pumotomoto.stages.phrases
+      --input ${stages.clean_te_ara.output}
+      --output ${stages.phrases.output}
+      --metrics metrics/te-ara/phrases.json
+      --min-count ${stages.phrases.min_count}
+      --threshold ${stages.phrases.threshold}
+    deps:
+      - pumotomoto/stages/phrases.py
+      - ${stages.clean_te_ara.output}
+    params:
+      - stages.phrases
+    outs:
+      - ${stages.phrases.output}
+    metrics:
+      - metrics/te-ara/phrases.json:
+          cache: false
+
+  # notebooks/te_ara_language_model.ipynb: skip-gram word2vec.
+  word2vec:
+    cmd: >-
+      python3 -m pumotomoto.stages.word2vec
+      --input ${stages.phrases.output}
+      --output ${stages.word2vec.output}
+      --metrics metrics/te-ara/word2vec.json
+      --vector-size ${stages.word2vec.vector_size}
+      --window ${stages.word2vec.window}
+      --min-count ${stages.word2vec.min_count}
+      --sg ${stages.word2vec.sg}
+      --initial-epochs ${stages.word2vec.initial_epochs}
+      --extra-epochs ${stages.word2vec.extra_epochs}
+      --workers ${stages.word2vec.workers}
+      --seed ${stages.word2vec.seed}
+    deps:
+      - pumotomoto/stages/word2vec.py
+      - ${stages.phrases.output}
+    params:
+      - stages.word2vec
+    outs:
+      - ${stages.word2vec.output}
+    metrics:
+      - metrics/te-ara/word2vec.json:
+          cache: false
+
+  # notebooks/te_ara_language_model.ipynb: t-SNE and UMAP of the cosine-similarity matrix.
+  # Frozen: see the note at the top of this file.
+  layouts:
+    frozen: true
+    cmd: >-
+      python3 -m pumotomoto.stages.layouts
+      --model ${stages.word2vec.output}
+      --sentences ${stages.phrases.output}
+      --tsne ${stages.layouts.tsne_output}
+      --umap ${stages.layouts.umap_output}
+    deps:
+      - pumotomoto/stages/layouts.py
+      - ${stages.word2vec.output}
+      - ${stages.phrases.output}
+    params:
+      - stages.layouts
+    outs:
+      - ${stages.layouts.tsne_output}:
+          cache: false
+      - ${stages.layouts.umap_output}:
+          cache: false
+
+  # ------------------------------------------------------------------ themes
+  # The map's themes: every cluster named in themes/te-ara-tsne.yaml is re-derived from the
+  # layout with the DBSCAN passes in params.yaml, checked (compact, no overlaps, no shared
+  # words), and written as the JSON the web app loads plus a report on where each theme comes from.
+  build_themes:
+    cmd: >-
+      python3 -m pumotomoto.stages.build_themes
+      --layout ${stages.build_themes.layout}
+      --spec ${stages.build_themes.spec}
+      --output ${stages.build_themes.output}
+      --report ${stages.build_themes.report}
+    deps:
+      - pumotomoto/themes.py
+      - pumotomoto/stages/build_themes.py
+      - ${stages.build_themes.layout}
+      - ${stages.build_themes.spec}
+    params:
+      - stages.build_themes.passes
+      - stages.build_themes.checks
+    outs:
+      - ${stages.build_themes.output}:
+          cache: false
+      - ${stages.build_themes.report}:
+          cache: false
+
+  # Worksheet for curating themes: every cluster of every pass, used or not.
+  cluster_candidates:
+    cmd: >-
+      python3 -m pumotomoto.stages.cluster_candidates
+      --layout ${stages.build_themes.layout}
+      --spec ${stages.build_themes.spec}
+      --report ${stages.cluster_candidates.report}
+    deps:
+      - pumotomoto/themes.py
+      - pumotomoto/stages/cluster_candidates.py
+      - ${stages.build_themes.layout}
+      - ${stages.build_themes.spec}
+    params:
+      - stages.build_themes.passes
+      - stages.cluster_candidates
+    outs:
+      - ${stages.cluster_candidates.report}:
+          cache: false
