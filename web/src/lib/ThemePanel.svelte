@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { T, fill } from './text.svelte';
   import { fold } from './data';
   import type { Theme } from './themes';
 
@@ -37,23 +38,23 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<section class="panel" aria-label="Themes" {onkeydown}>
+<section class="panel" aria-label={T.buttons.themes} {onkeydown}>
   <header>
-    <h2>Ngā kaupapa <span>· Themes</span></h2>
-    <button class="close" onclick={onclose} aria-label="Close themes">×</button>
+    <h2>{T.themes_list.heading} <span>{T.themes_list.heading_english}</span></h2>
+    <button class="close" onclick={onclose} aria-label={T.themes_list.close}>×</button>
   </header>
 
   <label class="toggle">
     <input type="checkbox" bind:checked={showThemes} />
-    Show themes on the map
+    {T.themes_list.show_on_map}
   </label>
 
   <input
     class="filter"
     type="search"
     bind:value={filter}
-    placeholder="Filter themes or find a word’s theme"
-    aria-label="Filter themes"
+    placeholder={T.themes_list.filter_placeholder}
+    aria-label={T.themes_list.filter_screen_reader}
     autocomplete="off"
     autocapitalize="off"
     spellcheck="false"
@@ -71,7 +72,7 @@
         </button>
       </li>
     {:else}
-      <li class="empty">No themes match</li>
+      <li class="empty">{T.themes_list.no_matches}</li>
     {/each}
   </ul>
 </section>

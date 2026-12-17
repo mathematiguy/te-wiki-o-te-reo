@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { T, fill } from './text.svelte';
   import type { Kupu } from './data';
   import type { Theme } from './themes';
 
@@ -23,16 +24,16 @@
   });
 </script>
 
-<section class="card" aria-label="Selected theme">
+<section class="card" aria-label={T.theme_card.screen_reader}>
   <header>
     <div>
-      <p class="kind">Kaupapa · Theme</p>
+      <p class="kind">{T.theme_card.kind}</p>
       <h2>{theme.name}</h2>
       <p class="english">{theme.english}</p>
     </div>
-    <button class="close" onclick={onclose} aria-label="Close theme">×</button>
+    <button class="close" onclick={onclose} aria-label={T.theme_card.close}>×</button>
   </header>
-  <p class="count">{theme.members.length} words, most common first</p>
+  <p class="count">{fill(T.theme_card.count, { count: theme.members.length })}</p>
   <ul>
     {#each shown as k (k.word)}
       <li><button onclick={() => onpick(k)}>{k.label}</button></li>
@@ -40,7 +41,7 @@
     {#if theme.members.length > PREVIEW}
       <li>
         <button class="more" onclick={() => (expanded = !expanded)}>
-          {expanded ? 'Show fewer' : `+${theme.members.length - PREVIEW} more`}
+          {expanded ? T.theme_card.fewer : fill(T.theme_card.more, { more: theme.members.length - PREVIEW })}
         </button>
       </li>
     {/if}

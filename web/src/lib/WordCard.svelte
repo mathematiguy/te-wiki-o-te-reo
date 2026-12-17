@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { T, fill } from './text.svelte';
   import { dictionaryUrl, nearestInLayout, type Kupu } from './data';
 
   let {
@@ -16,20 +17,19 @@
   const nearby = $derived(nearestInLayout(items, kupu, 8));
 </script>
 
-<section class="card" aria-label="Selected word" data-tour="card">
+<section class="card" aria-label={T.word_card.screen_reader} data-tour="card">
   <header>
     <h2>{kupu.label}</h2>
-    <button class="close" onclick={onclose} aria-label="Close">×</button>
+    <button class="close" onclick={onclose} aria-label={T.word_card.close}>×</button>
   </header>
   <p class="stats">
-    Rank {kupu.rank.toLocaleString('en-NZ')} of {items.length.toLocaleString('en-NZ')}
-    · {kupu.count.toLocaleString('en-NZ')} occurrences
+    {fill(T.word_card.stats, { rank: kupu.rank, total: items.length, count: kupu.count })}
   </p>
   <a class="dict" href={dictionaryUrl(kupu.word)} target="_blank" rel="noopener">
-    Look up in Te Aka Māori Dictionary ↗
+    {T.word_card.dictionary}
   </a>
   {#if nearby.length}
-    <h3>Nearby on the map</h3>
+    <h3>{T.word_card.nearby}</h3>
     <ul>
       {#each nearby as k (k.word)}
         <li><button onclick={() => onpick(k)}>{k.label}</button></li>

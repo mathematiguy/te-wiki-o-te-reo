@@ -8,6 +8,7 @@
   import { colourBins, colourFor, type ColourBin } from './colour';
   import { placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
   import type { Theme } from './themes';
+  import { T } from './text.svelte';
 
   let {
     items,
@@ -571,7 +572,7 @@
     {onpointermove}
     {onpointerleave}
     {onclick}
-    aria-label="Pūmotomoto, a map of kupu. Drag to pan, scroll or pinch to zoom, tap a word to select it."
+    aria-label={T.page.map_description}
   ></canvas>
 </div>
 

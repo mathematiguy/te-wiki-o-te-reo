@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { T, fill } from './text.svelte';
   import type { Kupu } from './data';
   import { search } from './search';
 
@@ -68,13 +69,13 @@
     onfocus={() => (open = true)}
     onblur={() => (open = false)}
     type="search"
-    placeholder="Rapua he kupu · Search kupu"
+    placeholder={T.search.placeholder}
     autocomplete="off"
     autocapitalize="off"
     spellcheck="false"
     enterkeyhint="search"
     role="combobox"
-    aria-label="Search for a word"
+    aria-label={T.search.screen_reader}
     aria-expanded={open && value.length > 0}
     aria-controls="search-results"
     aria-activedescendant={open && results[active] ? `result-${active}` : undefined}
@@ -97,7 +98,7 @@
           <span class="count">{k.count.toLocaleString('en-NZ')}</span>
         </li>
       {:else}
-        <li class="empty">Kāore he kupu e hāngai ana · No matches</li>
+        <li class="empty">{T.search.no_matches}</li>
       {/each}
     </ul>
   {/if}

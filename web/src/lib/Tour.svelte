@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { T, fill } from './text.svelte';
   import { tick, untrack } from 'svelte';
   import type { TourStep } from './tour';
 
@@ -92,15 +93,15 @@
 >
   <p class="progress">{index + 1} / {steps.length}</p>
   <h2 id="tour-title">{step.title}</h2>
-  <p id="tour-body">{step.body}</p>
+  <p id="tour-body">{fill(step.body)}</p>
   <div class="actions">
-    <button class="skip" onclick={onclose}>{last ? 'Close' : 'Skip tour'}</button>
+    <button class="skip" onclick={onclose}>{last ? T.tour.buttons.close : T.tour.buttons.skip}</button>
     <span class="spacer"></span>
     {#if index > 0}
-      <button class="back" onclick={() => go(-1)}>Back</button>
+      <button class="back" onclick={() => go(-1)}>{T.tour.buttons.back}</button>
     {/if}
     <button class="next" bind:this={nextButton} onclick={() => go(1)}>
-      {last ? 'Start exploring' : index === 0 ? 'Show me' : 'Next'}
+      {last ? T.tour.buttons.last_next : index === 0 ? T.tour.buttons.first_next : T.tour.buttons.next}
     </button>
   </div>
 </div>

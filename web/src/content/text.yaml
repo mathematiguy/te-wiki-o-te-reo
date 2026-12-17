@@ -1,0 +1,272 @@
+# Every piece of text on the Pūmotomoto website, in the order you meet it.
+#
+# Edit the words freely; leave the names before the colons alone (the code looks text up by them).
+# Preview with `make web-dev`, check with `make web-test`, then `make web-build` and commit.
+#
+# Placeholders in {braces} are filled in by the site, so numbers stay right when the data changes:
+#   {words}         words on the map               {themes}  number of themes
+#   {themed_words}  words that belong to a theme
+# Some texts have their own placeholders, listed beside them. Keep the braces exactly as they are.
+#
+# Long texts (marked with |) are Markdown: a blank line starts a new paragraph, *word* is italic,
+# **word** is bold, `word` is code, and [text](https://...) is a link.
+#
+# YAML: a value that starts with { [ or ' or contains ": " must be in quotes (as some below are);
+# a text after | can contain anything, as long as every line keeps the same indent.
+
+page:
+  # The browser tab and bookmarks
+  title: Pūmotomoto — a map of Māori words
+  # Shown by search engines, not on the page
+  description: An interactive map of Māori words (kupu) laid out by word-embedding similarity.
+  loading: E uta ana… Loading
+  # Read by screen readers in place of the map
+  map_description: >-
+    Pūmotomoto, a map of kupu. Drag to pan, scroll or pinch to zoom, tap a word to select it.
+
+search:
+  placeholder: Rapua he kupu · Search kupu
+  no_matches: Kāore he kupu e hāngai ana · No matches
+  screen_reader: Search for a word
+
+# The buttons down the right-hand side. tooltip shows on hover; screen_reader is read aloud.
+buttons:
+  themes: Themes
+  about:
+    tooltip: About Pūmotomoto
+    screen_reader: About Pūmotomoto and licence
+  tour:
+    tooltip: Take the tour
+    screen_reader: Take the tour
+  zoom_in:
+    screen_reader: Zoom in
+  zoom_out:
+    screen_reader: Zoom out
+  whole_map:
+    tooltip: Show whole map
+    screen_reader: Show whole map
+
+# The list that opens from the Themes button
+themes_list:
+  heading: Ngā kaupapa
+  heading_english: · Themes
+  show_on_map: Show themes on the map
+  filter_placeholder: Filter themes or find a word’s theme
+  filter_screen_reader: Filter themes
+  no_matches: No themes match
+  close: Close themes
+
+# The card for a selected word. stats: {rank}, {total} and {count} are filled in.
+word_card:
+  stats: Rank {rank} of {total} · {count} occurrences
+  dictionary: Look up in Te Aka Māori Dictionary ↗
+  nearby: Nearby on the map
+  close: Close
+  screen_reader: Selected word
+
+# The card for a selected theme (its names come from themes/te-ara-tsne.yaml).
+# count: {count} is the theme's number of words; more: {more} is how many are hidden.
+theme_card:
+  kind: Kaupapa · Theme
+  count: "{count} words, most common first"
+  more: +{more} more
+  fewer: Show fewer
+  close: Close theme
+  screen_reader: Selected theme
+
+# The first-visit tour. Each step's title and body are shown on its card. The other settings say
+# where the step goes (make web-test checks that each theme and word exists):
+#   theme: a theme id from themes/te-ara-tsne.yaml, opened and fitted on screen
+#   target: a part of the screen to outline (search, themes, controls or card)
+#   select: a word to select, opening its word card
+#   overview: true zooms out to the whole map
+#   placement: where the card sits (bottom, top or center)
+tour:
+  buttons:
+    skip: Skip tour
+    close: Close
+    back: Back
+    next: Next
+    first_next: Show me
+    last_next: Start exploring
+  steps:
+    - title: Nau mai, haere mai!
+      body: >-
+        Pūmotomoto is a map of {words} kupu from Te Ara, the Encyclopedia of New Zealand.
+        Each dot is a word. Words that are used in similar ways sit close together,
+        so neighbourhoods on the map tend to share a theme. Bigger, darker dots are more common words.
+        Te Ara’s text is used under licence from Manatū Taonga; the ⓘ button has the details.
+      placement: center
+      overview: true
+
+    - title: Moving around
+      body: >-
+        Drag to pan, and pinch or scroll to zoom. More words get labelled as you zoom in.
+        Tap any dot or label to learn more about that word.
+      placement: bottom
+      overview: true
+
+    - title: The most common words
+      body: >-
+        The busiest part of the map holds the small words that glue sentences together:
+        te, i, o, ki, ngā, ka. They appear in so many contexts that they cluster with each other.
+      placement: bottom
+      theme: kupu-hono
+
+    - title: Te mahi kai
+      body: >-
+        Zoom into a neighbourhood and a theme appears. Here is food and food gathering:
+        tuna, īnanga, kōura, pipi, pāua, kina and more.
+      placement: bottom
+      theme: kai
+
+    - title: Ngā manu
+      body: >-
+        Not far off are the birds of the ngahere: kererū, tūī, kākā, weka and kiwi.
+      placement: bottom
+      theme: manu
+
+    - title: Ngā waka
+      body: >-
+        The names of the ancestral waka gather together too: Tainui, Mātaatua, Tākitimu, Aotea,
+        Horouta, Kurahaupō.
+      placement: bottom
+      theme: waka
+
+    - title: Ngā marama
+      body: >-
+        And the months of the year form a tight little cluster of their own.
+      placement: bottom
+      theme: marama
+
+    - title: Explore the themes
+      body: >-
+        Neighbourhoods like these are marked on the map with dotted outlines and their names.
+        Tap a name on the map, or open Themes to browse them all: from sport and schools to
+        Te Tiriti o Waitangi, iwi, and the wharenui.
+      placement: top
+      target: themes
+      overview: true
+
+    - title: Search for a word
+      body: >-
+        Looking for something in particular? Type it here. You can leave out macrons:
+        “nga” finds “ngā”. On a keyboard, press / to jump to the search box.
+      placement: top
+      target: search
+
+    - title: Word details
+      body: >-
+        Selecting a word shows how often it appears, a link to Te Aka Māori Dictionary,
+        and its nearest neighbours on the map. Tap a neighbour to hop over to it.
+      placement: top
+      target: card
+      select: aroha
+
+    - title: Over to you
+      body: >-
+        Use these buttons to zoom, or to zoom back out to the whole map.
+        ⓘ tells you more about the map and its sources, and ? replays this tour. Happy exploring!
+      placement: bottom
+      target: controls
+      overview: true
+
+# The ⓘ window
+about:
+  heading: Pūmotomoto
+  close: Close
+  tabs_screen_reader: About sections
+
+  tab: About
+  text: |
+    Pūmotomoto is a map of words in te reo Māori. Each dot is a kupu that appears in Te Ara,
+    the Encyclopedia of New Zealand.
+
+    A computer read through all of Te Ara’s pages written in te reo Māori and paid attention to
+    which words tend to turn up in the same kinds of sentences. Words that are used in similar
+    ways are placed near each other. That is why you will find the names of birds gathered
+    together, the months of the year side by side, and the names of the ancestral waka in one
+    neighbourhood.
+
+    Bigger, darker dots are words that appear more often. Tap any word to see how common it is,
+    look it up in Te Aka Māori Dictionary, or jump to its neighbours.
+
+    Some neighbourhoods are marked as themes, such as birds, sport or Te Tiriti o Waitangi. Open
+    Themes to browse them, or tap a theme’s name on the map to see all of its words.
+
+    Keep in mind that the map shows how words are *used*, not exactly what they mean.
+    Words that sit together are often related, but not always in the way you might expect, and
+    the map only knows what Te Ara has written.
+  replay_tour: Take the tour again
+
+  source_heading: Source and licence
+  source: |
+    Word layout derived from the Māori-language text of
+    [Te Ara – the Encyclopedia of New Zealand](https://teara.govt.nz/mi).
+  # The attribution Manatū Taonga requires: keep it word for word (make web-test checks).
+  licence: |
+    Licensed by Manatū Taonga Ministry for Culture and Heritage for re-use under the
+    [Creative Commons Attribution-NonCommercial 3.0 New Zealand Licence](http://creativecommons.org/licenses/by-nc/3.0/nz/).
+
+  # The second tab: how the map is made. Each section has a heading and Markdown text.
+  nerds_tab: For nerds
+  nerds:
+    - heading: Corpus
+      text: |
+        The Māori-language edition of Te Ara: about 8.9 million characters across roughly 5,400
+        pages. The text was split into sentences with NLTK, then cleaned: page markers and URLs
+        removed, English words stripped out using the `taumahi` library from Te Hiku
+        Media’s `nga-kupu` project, and everything lowercased with punctuation and digits
+        removed.
+
+    - heading: Phrases
+      text: |
+        gensim’s `Phrases` model was run twice over the sentences, joining words that
+        co-occur far more often than chance into bigrams and then trigrams. That is why some points
+        are multi-word phrases, such as *kōrero tuku iho* or *tai rāwhiti* (stored as
+        `kōrero_tuku_iho`).
+
+    - heading: Word vectors
+      text: |
+        A word2vec skip-gram model (gensim) was trained on the phrase-joined text, with 100
+        dimensions, a context window of 5 words, and 10 further training epochs. Only words seen at
+        least 20 times were kept, which leaves the {words} kupu on the map. Skip-gram learns a vector
+        for each word that is good at predicting the words around it, so words that share contexts
+        end up with similar vectors.
+
+    - heading: Layout
+      text: |
+        The vectors were L2-normalised and turned into a {words} × {words} cosine-similarity matrix.
+        Each word is then described by its row, meaning its similarity to every other word, and
+        t-SNE (scikit-learn, default settings) projects those rows down to two dimensions.
+
+        t-SNE preserves local neighbourhoods well but not global geometry. Words that are close
+        together are genuinely similar under the model, while the distance between two far-apart
+        clusters, the axes and the overall orientation carry no meaning.
+
+    - heading: Themes
+      text: |
+        Themes were found by running DBSCAN over the 2D t-SNE layout to pick out dense groups of
+        words, then curated by hand: only groups with a clear shared topic were kept and named, and
+        two groups were merged into one theme only if they sit within about 3% of the map’s width of
+        each other. Gaps were then filled by clustering the words left over, splitting regions too
+        large to outline, and merging or dropping any group whose outline would cover another
+        theme. {themed_words} of the {words} words now belong to one of {themes} themes; the rest sit
+        between them. Because themes come from the 2D layout rather than the original vectors, they
+        inherit t-SNE’s strengths and quirks. Each outline is a padded convex hull of its words.
+
+        The whole derivation is reproducible: the theme names and the clusters they come from are
+        kept in a human-readable file, and a DVC pipeline re-runs the clustering, checks the
+        themes, and writes a report on where each one comes from, including the clusters that were
+        not used. The te reo Māori theme names are drafts awaiting review.
+
+    - heading: Drawing
+      text: |
+        Dot area grows with the log of a word’s frequency in the corpus, and colour follows its
+        frequency rank. Labels are placed greedily, most frequent first, and a label is skipped if it
+        would overlap one already drawn, so more labels appear as you zoom in. The “nearby” words on
+        a word card are its nearest neighbours in the 2D layout, not in the original 100-dimensional
+        space.
+
+        The map itself is a Svelte app that draws everything on a single canvas, using d3-zoom for
+        pan and zoom and a quadtree for picking the word under your finger or cursor.

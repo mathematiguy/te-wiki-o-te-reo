@@ -10,6 +10,7 @@
   import { DEFAULT_CORPUS, findCorpus, loadCorpus, nearestInLayout, type Kupu } from './lib/data';
   import { buildThemes, loadThemeSpecs, type Theme } from './lib/themes';
   import { TOUR_STEPS, markTourSeen, tourSeen, type TourStep } from './lib/tour';
+  import { T, counts } from './lib/text.svelte';
 
   const SHOW_THEMES_KEY = 'pumotomoto:show-themes';
 
@@ -41,6 +42,13 @@
       return true;
     }
   }
+
+  // Counts for the {words}, {themes} and {themed_words} placeholders in the site's text.
+  $effect(() => {
+    counts.words = items.length;
+    counts.themes = themes.length;
+    counts.themed_words = themes.reduce((n, t) => n + t.members.length, 0);
+  });
 
   $effect(() => {
     try {
@@ -213,7 +221,7 @@
         aria-expanded={themePanelOpen}
         data-tour="themes"
       >
-        Themes
+        {T.buttons.themes}
       </button>
       {#if themePanelOpen}
         <ThemePanel
@@ -228,11 +236,17 @@
   </div>
 
   <div class="controls" class:raised={(selected !== null || activeTheme !== null) && !touring} data-tour="controls">
-    <button onclick={() => about.open()} aria-label="About Pūmotomoto and licence" title="About Pūmotomoto">ⓘ</button>
-    <button onclick={startTour} aria-label="Take the tour" title="Take the tour">?</button>
-    <button onclick={() => map.zoomBy(1.6)} aria-label="Zoom in">+</button>
-    <button onclick={() => map.zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
-    <button onclick={() => map.resetView()} aria-label="Show whole map" title="Show whole map">⤢</button>
+    <button onclick={() => about.open()} aria-label={T.buttons.about.screen_reader} title={T.buttons.about.tooltip}
+      >ⓘ</button
+    >
+    <button onclick={startTour} aria-label={T.buttons.tour.screen_reader} title={T.buttons.tour.tooltip}>?</button>
+    <button onclick={() => map.zoomBy(1.6)} aria-label={T.buttons.zoom_in.screen_reader}>+</button>
+    <button onclick={() => map.zoomBy(1 / 1.6)} aria-label={T.buttons.zoom_out.screen_reader}>−</button>
+    <button
+      onclick={() => map.resetView()}
+      aria-label={T.buttons.whole_map.screen_reader}
+      title={T.buttons.whole_map.tooltip}>⤢</button
+    >
   </div>
 
   {#if selected}
@@ -248,7 +262,7 @@
   {/if}
 
   {#if loading}
-    <p class="status">E uta ana… Loading</p>
+    <p class="status">{T.page.loading}</p>
   {:else if error}
     <p class="status error">{error}</p>
   {/if}
