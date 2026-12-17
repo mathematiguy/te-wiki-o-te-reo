@@ -178,3 +178,33 @@ def provenance_table():
                    f"& {src} \\\\")
     out += [r"\bottomrule", r"\end{longtable}"]
     return "\n".join(out)
+
+
+# ---- source files (for reports about the code: line numbers found at build time, never typed)
+
+_SOURCES = {}
+
+
+def source(path):
+    """A repository file's lines (path relative to the repository root)."""
+    if path not in _SOURCES:
+        _SOURCES[path] = (REPO / path).read_text(encoding="utf-8").splitlines()
+    return _SOURCES[path]
+
+
+def lines(path):
+    """How many lines a file has."""
+    return len(source(path))
+
+
+def where(path, needle, nth=1):
+    """The line number of the nth line of path containing needle; fails the build if there is none."""
+    found = [i + 1 for i, line in enumerate(source(path)) if needle in line]
+    if len(found) < nth:
+        raise ValueError(f"{needle!r} not found in {path} (the report needs updating)")
+    return found[nth - 1]
+
+
+def loc(path, needle, nth=1):
+    """file:line in code font, e.g. \\code{web/src/lib/About.svelte:65}."""
+    return code(f"{path}:{where(path, needle, nth)}")

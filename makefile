@@ -74,8 +74,10 @@ latex-docker:
 reports: $(REPORT_PDF)
 
 REPORT_NUMBERS := $(shell find outputs -name numbers.json 2>/dev/null)
+# Reports about the website's code (reports/web/) read web/ too
+REPORT_WEB := $(shell find web/src web/index.html -type f 2>/dev/null)
 
-reports/%.pdf: reports/%.tex reports/pumotomoto.sty reports/pmnumbers.sty reports/values.py $(REPORT_NUMBERS)
+reports/%.pdf: reports/%.tex reports/pumotomoto.sty reports/pmnumbers.sty reports/values.py $(REPORT_NUMBERS) $(REPORT_WEB)
 	$(LATEX_RUN) bash reports/build.sh $<
 
 # Rebuild a report whenever its .tex changes (entr; Ctrl-C stops)

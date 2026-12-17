@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage{pumotomoto}
+\usepackage{pmnumbers}
+
+% A map of the website's code (web/) and where its text lives. Every file:line and line count is found by Python
+% in the source when the report is built (reports/values.py: where, loc, lines), so they stay right as the code
+% changes; the build fails if a piece of text has moved out of the file named here. Build: make reports.
+\begin{pycode}
+import re
+
+WEB = "web/src"
+L = lambda f: f"{WEB}/lib/{f}"
+APP = f"{WEB}/App.svelte"
+TOUR = L("tour.ts")
+ABOUT = L("About.svelte")
+
+FILES = [
+    ("web/index.html", "The page shell: the browser tab's title, the description search engines show, the icon."),
+    (f"{WEB}/main.ts", "Starts the app: mounts App.svelte into the page."),
+    (f"{WEB}/app.css", "Page-wide styles: background, font."),
+    (APP, "The whole screen: lays out the map, search bar, buttons and cards; keeps track of the selected word "
+          "and theme and the link in the address bar (\\#w=aroha); starts the tour on a first visit."),
+    (L("KupuMap.svelte"), "The map: draws every dot, label and theme outline on one canvas, and handles "
+                          "panning, zooming, hovering and tapping."),
+    (L("Search.svelte"), "The search box and its list of matches."),
+    (L("ThemePanel.svelte"), "The Themes list that opens from the Themes button, with its filter box and the "
+                             "switch for showing themes on the map."),
+    (L("WordCard.svelte"), "The card for a selected word: rank, count, dictionary link, nearby words."),
+    (L("ThemeCard.svelte"), "The card for a selected theme: its names and its words."),
+    (L("Tour.svelte"), "The tour's card and buttons (its steps are in tour.ts)."),
+    (TOUR, "The tour's steps: each step's title, text, and where on the map it goes."),
+    (ABOUT, "The ⓘ window: the About and For nerds tabs, and the source and licence."),
+    (L("data.ts"), "Loads a layout's CSV into words; the list of layouts; the dictionary link."),
+    (L("themes.ts"), "Loads the themes JSON and works out each theme's outline."),
+    (L("search.ts"), "Matching for the search box (ignoring macrons: nga finds ngā)."),
+    (L("labels.ts"), "Chooses which words get labels so that labels never overlap."),
+    (L("colour.ts"), "The dots' colours, by how common a word is."),
+]
+
+
+def file_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{@{}P{4.3cm}rP{10.6cm}@{}}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries File & \sffamily\bfseries Lines & \sffamily\bfseries What it is \\")
+    print(r"\midrule\endhead")
+    for path, what in FILES:
+        print(rf"{code(path.removeprefix('web/src/'))} & {n(lines(path))} & {what} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def text_table(rows):
+    """rows: (what you see, file, a piece of the line to find, note)."""
+    print(r"{\small")
+    print(r"\begin{longtable}{@{}P{5.6cm}P{4.6cm}P{5.4cm}@{}}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries On the site & \sffamily\bfseries Where & \sffamily\bfseries Notes \\")
+    print(r"\midrule\endhead")
+    for seen, path, needle, note in rows:
+        place = code(f"{path.removeprefix('web/src/')}:{where(path, needle)}")
+        print(rf"{seen} & {place} & {note} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def tour_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{@{}rP{5.4cm}P{2.6cm}r@{}}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Step & \sffamily\bfseries Title & \sffamily\bfseries Goes to "
+          r"& \sffamily\bfseries Line \\")
+    print(r"\midrule\endhead")
+    src = source(TOUR)
+    starts = [i for i, line in enumerate(src) if re.search(r"title: '", line)]
+    end = next(i for i, line in enumerate(src) if line.startswith("];"))
+    for k, start in enumerate(starts, 1):
+        title = re.search(r"title: '(.*)'", src[start]).group(1)
+        block = "\n".join(src[start : (starts[k] if k < len(starts) else end)])
+        if m := re.search(r"theme: '([^']+)'", block):
+            goes = "theme " + code(m.group(1))
+        elif m := re.search(r"select: '([^']+)'", block):
+            goes = "the word " + tex(m.group(1))
+        elif m := re.search(r"target: '([^']+)'", block):
+            goes = {"search": "the search box", "controls": "the map buttons", "card": "the word card",
+                    "themes": "the Themes button"}.get(m.group(1), tex(m.group(1)))
+        else:
+            goes = "whole map"
+        line_no = start + 1
+        print(rf"{k} & {tex(title)} & {goes} & {line_no} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def about_sections():
+    """The About window's headings and where each starts."""
+    out = []
+    for i, line in enumerate(source(ABOUT)):
+        if m := re.search(r"<h3>(.*)</h3>", line):
+            out.append(rf"{tex(m.group(1))} (line {i + 1})")
+    return ", ".join(out)
+
+
+def typed_numbers():
+    """Numbers about the data typed into the site's text, which need updating if the data changes."""
+    pattern = re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b\d+(?:\.\d+)? million\b|\b\d+ themes\b|about [\d,]+ of")
+    rows = []
+    seen = set()
+    for path, _ in FILES:
+        if path.endswith((".css", "main.ts")) or "test" in path:
+            continue
+        for i, line in enumerate(source(path)):
+            if "rgba(" in line:  # colours, not numbers about the data
+                continue
+            for m in pattern.finditer(line):
+                if (m.group(0), path, i + 1) not in seen:
+                    seen.add((m.group(0), path, i + 1))
+                    rows.append((m.group(0), path, i + 1))
+    print(r"\begin{itemize}")
+    for text, path, line_no in rows:
+        print(rf"\item ``{tex(text)}'' at {code(path.removeprefix('web/src/') + ':' + str(line_no))}")
+    print(r"\end{itemize}")
+\end{pycode}
+
+\title{The website: a map of the code}
+\date{17 December 2026 \quad·\quad \file{web/} \quad·\quad file and line numbers found in the source when this
+  document was built}
+\lede{How Pūmotomoto's website is put together, which file does what, and where every piece of text you can see
+on the site lives, so you can change it. Then how to preview a change and publish it.}
+
+\begin{document}
+\makereporttitle
+
+\begin{kpis}{3}
+\kpi{\py{n(sum(1 for p, _ in FILES if p.endswith(".svelte")))}}{Svelte components (the screen's parts)}
+\kpi{\py{n(sum(1 for p, _ in FILES if p.endswith(".ts") and "main" not in p))}}{TypeScript modules (logic)}
+\kpi{\py{n(sum(lines(p) for p, _ in FILES))}}{lines of code, tests aside}
+\end{kpis}
+
+\begin{headline}
+\textbf{To change some text:} find it in section~\ref{sec:text}, open the file at that line, and edit the words
+between the quotes or tags. Check it with \code{make web-dev} (a live preview at \url{http://localhost:5173}),
+then \code{make web-build}, commit, and push; the site updates itself (section~\ref{sec:publish}). Theme names are
+the exception: they live in \file{themes/te-ara-tsne.yaml}, not in the website's code (section~\ref{sec:data}).
+\end{headline}
+
+\section{How the site is put together}
+
+The site is a single page written with Svelte, a framework in which each part of the screen is a
+\emph{component}: one \file{.svelte} file holding that part's HTML, its behaviour (TypeScript) and its styles
+(CSS). Vite turns the components into the plain files in \file{web/dist/}, which is what is published. Everything
+happens in the visitor's browser: there is no server code and no database, only the page and its data files.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={minimum width=2.9cm, minimum height=7mm}]
+\node[data] (html) at (0, 0) {\file{index.html}\\\footnotesize the page shell};
+\node[stage] (main) at (0, -1.3) {\code{main.ts}\\\footnotesize starts the app};
+\node[stage, minimum width=4.4cm] (app) at (0, -2.6) {\code{App.svelte}\\\footnotesize the screen, its state};
+\foreach \name/\what/\x/\y in {KupuMap/the map/-6.1/-4.2, Search/search box/-3.05/-4.2, ThemePanel/themes list/0/-4.2,
+  WordCard/word card/3.05/-4.2, ThemeCard/theme card/6.1/-4.2, Tour/the tour/-4.6/-2.6, About/ⓘ window/4.6/-2.6}
+  \node[stage] (\name) at (\x, \y) {\code{\name.svelte}\\\footnotesize \what};
+\node[data, minimum width=5.4cm] (lib) at (-4.6, -5.7) {\code{data.ts} \code{themes.ts} \code{search.ts}\\
+  \code{labels.ts} \code{colour.ts} \code{tour.ts}\\\footnotesize logic, no screen of its own};
+\node[data, minimum width=5.6cm] (dat) at (4.6, -5.7) {\file{web/public/data/}\\\footnotesize
+  \code{te-ara-tsne.csv} (the words)\\\footnotesize \code{te-ara-tsne.themes.json} (the themes)};
+\draw[flow] (html) -- (main);
+\draw[flow] (main) -- (app);
+\foreach \name in {KupuMap, Search, ThemePanel, WordCard, ThemeCard} \draw[flow] (app.south) -- (\name.north);
+\draw[flow] (app.west) -- (Tour.east);
+\draw[flow] (app.east) -- (About.west);
+\end{tikzpicture}
+\caption{\code{App.svelte} holds the screen together and places the other components (arrows: ``contains'').
+The logic modules are used by the components; the data files are fetched when the page opens.}
+\end{figure}
+
+\section{The files}
+
+All in \file{web/src/} unless shown otherwise (the line counts are today's). Each logic module has a
+\file{.test.ts} beside it with its tests (\code{make web-test}).
+
+\begin{pycode}
+file_table()
+\end{pycode}
+
+\section{Where the text is}\label{sec:text}
+
+Line numbers are where the text starts today. Svelte files mix three kinds of thing: text between tags
+(\code{<h3>Nearby on the map</h3>}) is shown as written; text in quotes after an attribute name
+(\code{placeholder="..."}, \code{aria-label="..."}) is shown or read aloud as written; anything inside
+\code{\{ \}} is code that works the text out (a word's rank, a theme's name), so leave the braces and what is in
+them alone and edit around them.
+
+\subsection{Always on screen}
+
+\begin{pycode}
+text_table([
+    ("The browser tab's title", "web/index.html", "<title>", "Also shown in bookmarks and link previews."),
+    ("The description search engines show", "web/index.html", 'name="description"', "Not visible on the page."),
+    ("Search box: ``Rapua he kupu · Search kupu''", L("Search.svelte"), "placeholder=", "The grey hint text."),
+    ("Search: ``Kāore he kupu e hāngai ana · No matches''", L("Search.svelte"), "No matches", ""),
+    ("The Themes button", APP, "        Themes", "The word on its own line, between the button's tags."),
+    ("Loading: ``E uta ana… Loading''", APP, "E uta ana", "Shown while the data downloads."),
+    ("The buttons' tooltips (ⓘ, ?, +, −, ⤢)", APP, 'aria-label="About', r"\code{title=} is the tooltip; "
+     r"\code{aria-label=} is read by screen readers. Keep both."),
+    ("The map's description for screen readers", L("KupuMap.svelte"), 'aria-label="Pūmotomoto', "Not visible."),
+])
+\end{pycode}
+
+\subsection{Themes list, word card and theme card}
+
+\begin{pycode}
+text_table([
+    ("Themes list heading: ``Ngā kaupapa · Themes''", L("ThemePanel.svelte"), "Ngā kaupapa", ""),
+    ("Themes list filter hint", L("ThemePanel.svelte"), 'placeholder="', ""),
+    ("Themes list: ``No themes match''", L("ThemePanel.svelte"), "No themes match", ""),
+    ("Word card: ``Rank … of … · … occurrences''", L("WordCard.svelte"), "Rank {", r"The numbers are code "
+     r"(\code{\{...\}}); edit only the words."),
+    ("Word card: ``Look up in Te Aka Māori Dictionary''", L("WordCard.svelte"), "Look up in", r"The link itself "
+     r"is made in \code{data.ts} (\code{dictionaryUrl})."),
+    ("Word card: ``Nearby on the map''", L("WordCard.svelte"), "Nearby on the map", ""),
+    ("Theme card: ``Kaupapa · Theme''", L("ThemeCard.svelte"), "Kaupapa · Theme", r"The theme's own names come "
+     r"from the data (section~\ref{sec:data})."),
+    ("Theme card: ``… words, most common first''", L("ThemeCard.svelte"), "most common first", ""),
+    ("Theme card: ``Show fewer'' / ``+… more''", L("ThemeCard.svelte"), "Show fewer", ""),
+])
+\end{pycode}
+
+\subsection{The tour}
+
+Each step in \code{tour.ts} has a \code{title} and a \code{body}, each written in single quotes. A long body is
+several quoted pieces joined with \code{+}; keep a space at the end of each piece so the words don't run together.
+The text uses curly apostrophes (’), which are safe; a straight one (\code{'}) would end the quote, so write
+\code{\textbackslash'} if you need one. The steps, in order:
+
+\begin{pycode}
+tour_table()
+\end{pycode}
+
+To add, remove or reorder steps, copy or move a whole \code{\{ ... \}} block, including its trailing comma. A step's
+\code{theme:} must be a theme id from \file{themes/te-ara-tsne.yaml}, and any word it names in \code{focus} or
+\code{select} must be on the map; \code{make web-test} checks both. The tour's buttons (``Skip tour'', ``Back'',
+``Next'', ``Show me'', ``Start exploring'') are in \py{loc(L("Tour.svelte"), "Skip tour")}.
+
+\subsection{The ⓘ window: About and For nerds}
+
+\py{code(ABOUT.removeprefix("web/src/"))} holds both tabs as ordinary paragraphs (\code{<p>...</p>}): edit the words
+freely, add a paragraph by copying one. The tab names are at lines \py{where(ABOUT, ">About</button")} and
+\py{where(ABOUT, ">For nerds</button")}; the About tab starts at line \py{where(ABOUT, 'id="panel-about"')}, the For
+nerds tab at line \py{where(ABOUT, 'id="panel-nerds"')}. Its headings: \py{about_sections()}.
+
+\Needspace{7\baselineskip}
+\begin{note}{The licence text must stay word for word}
+The paragraph at \py{loc(ABOUT, "Licensed by Manatū Taonga")} is the attribution Manatū Taonga requires for using
+Te Ara's text: ``Licensed by Manatū Taonga Ministry for Culture and Heritage for re-use under the Creative Commons
+Attribution-NonCommercial 3.0 New Zealand Licence'', with its link. Don't reword it.
+\end{note}
+
+\subsection{Numbers typed into the text}
+
+These numbers about the data are written into the text by hand, so they need changing if the data does (a new
+layout, more themes). Python found them by searching the code when this document was built:
+
+\begin{pycode}
+typed_numbers()
+\end{pycode}
+
+\section{Text that comes from the data, not the code}\label{sec:data}
+
+\begin{description}[style=nextline]
+\item[Theme names, te reo Māori and English] On the map, in the Themes list and on the theme card. They come from
+  \file{themes/te-ara-tsne.yaml} (\code{name} and \code{english}). After editing them, \code{make repro} rewrites
+  \file{web/public/data/te-ara-tsne.themes.json}, which the site loads; then build and publish as below. Don't edit
+  that JSON file directly: \code{make repro} overwrites it. The review document
+  (\file{reports/themes/te-ara-tsne.tex}) lists every theme.
+\item[The words] Every word on the map comes from \file{web/public/data/te-ara-tsne.csv}, the 2018 layout.
+  Phrases are stored with underscores (\code{tai_rāwhiti}) and shown with spaces. They are the data, so they are not
+  edited by hand.
+\item[Layout names] ``Te Ara · t-SNE'' and the others, in \py{loc(L("data.ts"), "name: 'Te Ara · t-SNE'")}. The
+  site shows only the t-SNE layout, so these names are not on screen at the moment.
+\end{description}
+
+\section{Previewing and publishing a change}\label{sec:publish}
+
+\begin{enumerate}
+\item \textbf{Preview.} \code{make web-dev} starts the site at \url{http://localhost:5173}. It reloads as you save,
+  so you can edit and watch. The tour only starts by itself on a first visit; press \textbf{?} to see it again.
+\item \textbf{Check.} \code{make web-test} runs the tests (including the tour's words and themes);
+  \code{make web-check} catches mistakes in the Svelte and TypeScript, such as an unclosed tag or quote.
+\item \textbf{Build.} \code{make web-build} writes the finished site to \file{web/dist/}.
+\item \textbf{Commit and push.} Commit the files you changed in \file{web/src/} \emph{and} \file{web/dist/}, then
+  push to \code{master}. GitHub then publishes \file{web/dist/} to
+  \url{https://mathematiguy.github.io/te-wiki-o-te-reo/} (\file{.github/workflows/pages.yml}), in about a minute.
+\end{enumerate}
+
+\begin{note}{Don't edit web/dist/ by hand}
+\file{web/dist/} is generated: the next \code{make web-build} replaces it. Make changes in \file{web/src/} (or, for
+the page title and description, \file{web/index.html}) and rebuild.
+\end{note}
+
+\end{document}
