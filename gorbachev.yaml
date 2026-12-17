@@ -1,2 +1,2 @@
 docker: redis:4
-publish: te-wiki-o-te-reo
+publish: web/dist  # the built site (make web-build); a static folder for the webserver
