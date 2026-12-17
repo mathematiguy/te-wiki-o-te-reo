@@ -1,0 +1,16 @@
+{
+ "stage": "build_translations",
+ "sources": [
+  "translations/te-ara-tsne.yaml",
+  "web/public/data/te-ara-tsne.csv"
+ ],
+ "numbers": {
+  "status": "draft",
+  "words": 3560,
+  "translated": 2702,
+  "proper": 816,
+  "proper_described": 816,
+  "check": 243,
+  "untranslated": 42
+ }
+}

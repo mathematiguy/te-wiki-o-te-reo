@@ -302,3 +302,35 @@ stages:
       md5: ef7711c54f088145a6807d6e022b5e85.dir
       size: 1838
       nfiles: 1
+  build_translations:
+    cmd: python3 -m pumotomoto.stages.build_translations --layout 
+      web/public/data/te-ara-tsne.csv --spec translations/te-ara-tsne.yaml 
+      --output web/public/data/te-ara-tsne.translations.json --numbers 
+      outputs/translations/te-ara-tsne
+    deps:
+    - path: pumotomoto/stages/build_translations.py
+      hash: md5
+      md5: 0d105c52e4b8bd652041759aa145116b
+      size: 2922
+    - path: pumotomoto/translations.py
+      hash: md5
+      md5: 4b605049854d743fc873fd1b32c7c792
+      size: 4158
+    - path: translations/te-ara-tsne.yaml
+      hash: md5
+      md5: ac7abc6b3eab979f68b6fc8700f8111f
+      size: 100361
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    outs:
+    - path: outputs/translations/te-ara-tsne
+      hash: md5
+      md5: 99d428ed5e6049e00b6f1c94cd6577ca.dir
+      size: 283
+      nfiles: 1
+    - path: web/public/data/te-ara-tsne.translations.json
+      hash: md5
+      md5: 11383bd078d1ea6e61e4c6bef5f0544a
+      size: 159180

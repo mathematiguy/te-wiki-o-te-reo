@@ -2,6 +2,7 @@
 #
 #   vectors  clean_te_ara -> phrases -> word2vec -> layouts      (notebooks/*.ipynb, as stages)
 #   themes   build_themes, cluster_candidates
+#   words    build_translations
 #
 # Input: Te Ara's Māori-language text, sources/teara-mi-content.txt (tracked with
 # sources/teara-mi-content.txt.dvc). The vector stages reproduce the 2018 notebooks with
@@ -149,6 +150,28 @@ stages:
       - stages.cluster_candidates
     outs:
       - ${stages.cluster_candidates.numbers}:
+          cache: false
+
+  # ------------------------------------------------------------------ translations
+  # English for the map's words: translations/te-ara-tsne.yaml (drafted with each word's map
+  # neighbours in view; see its header) is checked against the layout, one entry per word, and
+  # written as the JSON the web app loads, plus numbers.json for the reports.
+  build_translations:
+    cmd: >-
+      python3 -m pumotomoto.stages.build_translations
+      --layout ${stages.build_translations.layout}
+      --spec ${stages.build_translations.spec}
+      --output ${stages.build_translations.output}
+      --numbers ${stages.build_translations.numbers}
+    deps:
+      - pumotomoto/translations.py
+      - pumotomoto/stages/build_translations.py
+      - ${stages.build_translations.layout}
+      - ${stages.build_translations.spec}
+    outs:
+      - ${stages.build_translations.output}:
+          cache: false
+      - ${stages.build_translations.numbers}:
           cache: false
 
   # ------------------------------------------------------------------ reports

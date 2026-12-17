@@ -1,0 +1,3597 @@
+# English translations for the words on the Te Ara t-SNE map (web/public/data/te-ara-tsne.csv).
+#
+# DRAFT. Every entry here was written by Claude (an AI assistant) and has not been checked by
+# a speaker of te reo Māori. The site says so beside every translation while `status` is draft.
+# When the file has been reviewed, change `status` to reviewed and run `make repro`.
+#
+# How the drafts were chosen. A Māori word can have many translations. The one used here is the
+# sense that best explains the word's place on the map: each word was translated with its eight
+# nearest neighbours on the map in view, and the sense that fits those neighbours was preferred
+# to the word's most common sense where the two differ (they usually agree). So `rata` is the
+# Kīngitanga leader Te Rata, not the rātā tree, because its neighbours are Kīngitanga people.
+#
+# The build_translations DVC stage (dvc.yaml) reads this file, checks it has exactly one entry
+# for every word on the map, and writes web/public/data/te-ara-tsne.translations.json for the
+# web app. Themes are translated in themes/te-ara-tsne.yaml (`english`), not here.
+#
+# Each word, in the map's frequency order, has one of:
+#
+#   kupu: gloss                    an English translation. Senses are separated by `;`; the
+#                                  first sense is the short label shown on the map, the whole
+#                                  gloss is shown on the word's card.
+#   kupu: {proper: description}    a proper noun (a person, place, iwi, canoe, ...): not
+#                                  translated. The description is shown in its place.
+#   kupu: {proper: true}           a proper noun with no description.
+#     name: Display Name           optional, with proper: how to write the name. Without it, the
+#                                  word is capitalised and underscores become spaces
+#                                  (ngāti_kahu -> Ngāti Kahu).
+#   check: true                    the drafter was unsure: please check this one. With
+#     english: gloss               an `english` gloss it is shown as a draft; without one the
+#                                  word has no translation yet.
+#
+# Notes: "(English)" marks English words left in the corpus; "(no macron)" marks a word written
+# without its macron in some Te Ara text.
+
+status: draft
+
+words:
+  te: the (singular)
+  i: at, in; (past tense)
+  o: of
+  ngā: the (plural)
+  ki: to, towards
+  a: (before personal names); of
+  ka: (begins an action)
+  ko: (introduces a name or focus)
+  e: by; (present action)
+  he: a, some
+  tau: year
+  me: and, with; should
+  ana: (ongoing action); his/her (plural)
+  ia: he, she; each
+  māori: Māori; ordinary
+  atu: away, onwards
+  mai: towards here
+  mō: for, about
+  nō: from, belonging to
+  ai: (verbal particle)
+  hei: as, to be; at (future)
+  ā: and then; of
+  anō: again; also
+  mahi: work
+  nā: by; because
+  hoki: also; return
+  nei: this, here
+  tōna: his, her
+  kia: so that; let
+  tana: his, her
+  whenua: land
+  iwi: tribe, people
+  tētahi: a, one, another
+  tonu: still, continue
+  rātou: they (three or more)
+  kei: at (present)
+  tēnei: this
+  rāua: they (two)
+  noho: live, sit, stay
+  rā: day; sun; there
+  ake: upwards; own
+  wā: time, period
+  kōrero: talk, story
+  ētahi: some
+  nui: big, many
+  haere: go
+  mea: thing; say
+  kua: (completed action)
+  roto: inside; lake
+  mā: by, for; white
+  kē: instead; already
+  runga: on, above
+  tangata: person
+  taua: that (one mentioned); war party
+  pākehā: Pākehā, European
+  rawa: very; goods
+  muri: after, behind
+  ōna: his, her (plural)
+  aotearoa: {proper: New Zealand}
+  tū: stand
+  whai: follow, have
+  tae: arrive, reach
+  kāore: no, not
+  arā: that is, namely
+  pā: fortified village
+  whare: house
+  rangatira: chief
+  mate: death; sick
+  tērā: that (over there)
+  tekau: ten
+  whānau: family; be born
+  tā: of; print
+  wāhi: place, part
+  kāwanatanga: government
+  ēnei: these
+  mana: authority, prestige
+  rānei: or
+  tuatahi: first
+  tikanga: custom, meaning
+  reira: there (place mentioned)
+  tino: very; essential
+  waka: canoe
+  kāinga: home, village
+  kaupapa: topic, purpose
+  take: issue, claim; reason
+  rua: two; pit
+  pakanga: war, battle
+  katoa: all
+  mau: hold, keep (in mind)
+  kore: not, without
+  riro: taken, gone
+  mua: front, before
+  puta: emerge, come out
+  ahakoa: although
+  ao: world; day; cloud
+  kaha: strong; strength
+  kātahi: then (for the first time)
+  tamariki: children
+  tohu: sign, symbol
+  āna: his, her (plural)
+  wahine: woman, wife
+  rōpū: group
+  reo: language, voice
+  kai: food; eat
+  rohe: region, boundary
+  hunga: people, group
+  taha: side
+  kura: school
+  hui: meeting
+  noa: just, merely; free of tapu
+  whakahaere: manage, run
+  tāngata: people
+  ēngari: but
+  whakaaro: thought, idea
+  ture: law
+  heoi: however
+  nāna: by him/her
+  āhua: appearance, form
+  raro: below, under
+  pērā: like that
+  rātau: they (three or more)
+  maha: many
+  ngāti: descendants of (in tribe names)
+  kitea: seen, found
+  toa: win, champion; warrior
+  pai: good
+  marae: marae, meeting ground
+  īngoa: name
+  matua: main; parent
+  rākau: tree, wood
+  tēnā: that (near you)
+  tūranga: position, role
+  awa: river
+  hoko: buy, sell
+  rau: hundred; leaf
+  takiwā: district; period
+  waikato: {proper: region and river}
+  marama: moon, month
+  tama: son, boy
+  waenganui: middle, between
+  tiriti: treaty
+  ō_rātou: their (plural)
+  kī: say, speak
+  roa: long
+  tīmata: begin
+  tētehi: a, one, another
+  ingoa: name
+  tata: near
+  momo: type, kind
+  whakairo: carving
+  heke: descend; migration
+  hapū: subtribe
+  wai: water; who
+  taonga: treasure
+  kotahi: one
+  hua: fruit, result
+  tāna: his, her
+  whakatūria: established
+  tauira: example; student
+  ērā: those
+  pea: perhaps
+  ora: alive, well
+  tāne: man, husband
+  mutu: end, finish
+  waiata: song, sing
+  wāhine: women
+  nuinga: majority
+  hanga: build, make
+  whakatū: establish, set up
+  moana: sea
+  utu: payment, cost
+  rongo: peace; hear
+  waitangi: {proper: place of the Treaty signing}
+  tono: request, send
+  aua: those (mentioned)
+  motu: country; island
+  tohunga: expert, priest
+  uru: enter, join
+  hōia: soldier
+  tāone: town
+  whakaatu: show, reveal
+  tuku: give, send
+  taea: able, possible
+  taranaki: {proper: region and mountain}
+  kupu: word
+  āwhina: help
+  wāhanga: section, part
+  tonga: south
+  ngāi_tahu: {proper: South Island iwi}
+  riri: anger; fight
+  whawhai: fight, battle
+  manu: bird
+  moni: money
+  whakaae: agree
+  mema: member
+  hou: new
+  tō_rātou: their
+  rangi: day; sky
+  toi: art; summit
+  pū: gun
+  uri: descendant
+  tō: your; the (of)
+  tahi: together; one
+  hiahia: want, desire
+  moe: marry; sleep
+  kīia: called, said
+  mātauranga: knowledge, education
+  rere: fly, flee
+  tautoko: support
+  konei: here
+  mōhio: know
+  whakapapa: genealogy
+  karauna: the Crown
+  rite: like; ready
+  taenga: arrival
+  tika: correct, right
+  tamāhine: daughter
+  minita: minister
+  tipu: grow
+  moutere: island
+  arawa: {proper: Te Arawa (iwi and canoe)}
+  tōmua: beforehand, early
+  kite: see, find
+  hau: wind; vital essence
+  tari: office, department
+  anake: only, alone
+  ahu: towards; heap
+  hāhi: church
+  pakeke: adult; hard
+  rātana: {proper: Rātana church and movement}
+  tapu: sacred, restricted
+  aha: what
+  kīhai: did not
+  pukapuka: book
+  hai: as, to be
+  tukuna: released, sent
+  ngāti_porou: {proper: East Coast iwi}
+  rahi: great, large
+  ako: learn, teach
+  whakatau: decide; settle
+  atua: god
+  kīngitanga: Māori King movement
+  toru: three
+  tokorua: two (people)
+  huri: turn
+  āhuatanga: situation, feature
+  mōna: for him/her
+  haerenga: journey
+  ētehi: some
+  matenga: death
+  engari: but
+  taka: reach (a time); fall
+  whanganui: {proper: region and river}
+  kīngi: king
+  whakapono: belief, faith
+  tākaro: play, sport
+  hinga: fall, die
+  koia: that's it; so
+  whānui: wide, general
+  maunga: mountain
+  kooti: {proper: Ringatū founder, name: Te Kooti}
+  nāwai: eventually
+  tai_rāwhiti: {proper: East Coast}
+  koinei: this is
+  tīmatanga: beginning
+  tukua: released, allowed
+  mōhiotia: known
+  ika: fish
+  rotorua: {proper: city and lake}
+  mahue: left behind
+  mutunga: end
+  komiti: committee
+  hangaia: built, made
+  tūturu: real, permanent
+  kaunihera: council
+  whanganuiatara: {proper: Wellington, name: Whanganui-a-Tara}
+  tiaki: look after, guard
+  whakamahia: used
+  kaumātua: elder
+  pāremata: parliament
+  karakia: prayer, incantation
+  rongonui: famous
+  tai_tokerau: {proper: Northland}
+  māna: for him/her
+  hokona: sold, bought
+  pāmu: farm
+  ope: group, party
+  ākarana: {proper: Auckland}
+  whakamutunga: last, final
+  wairarapa: {proper: region}
+  moananuiakiwa: {proper: Pacific Ocean, name: Te Moananui-a-Kiwa}
+  whare_wānanga: university
+  tuarua: second
+  iho: down
+  ngaro: lost, missing; fly (insect)
+  pēnei: like this
+  puhi: {proper: ancestor of Ngāpuhi}
+  tahuri: turn
+  whāia: followed, pursued
+  papa: floor; board
+  tini: many
+  mihinare: missionary; Anglican
+  whakahē: oppose
+  ingarangi: {proper: England}
+  whakaahua: picture, photograph
+  kōti_whenua_māori: Māori Land Court
+  ope_taua: war party
+  tamaiti: child
+  tokomaha: many (people)
+  āta: carefully, deliberately
+  rerekē: different
+  ngāi: tribe of (in tribe names)
+  rauparaha: {proper: Ngāti Toa leader, name: Te Rauparaha}
+  ara: path, way
+  nōna: belonging to him/her
+  kāre: no, not
+  noa_iho: merely, just
+  hoa: friend
+  kaiārahi: guide, leader
+  huarahi: road, way
+  whakataetae: competition
+  tīma: team
+  whiwhi: get, obtain
+  takoto: lie, be situated
+  waho: outside
+  kōti: court
+  raki: north
+  patu: strike, kill
+  tatauranga: statistics, census
+  pō: night
+  kerēme: claim
+  kotahitanga: unity
+  ngāti_toa: {proper: iwi of Kāpiti and Porirua}
+  whai_wāhi: take part
+  tipuna: ancestor
+  pōneke: {proper: Wellington}
+  kaipuke: ship
+  tuhi: write, draw
+  tāmakimakaurau: {proper: Auckland, name: Tāmaki Makaurau}
+  kaimahi: worker
+  kōhatu: stone
+  whāngai: foster child; feed
+  hokinga: return
+  kamupene: company
+  iti: small
+  kaitiaki: guardian
+  ikaamāui: {proper: North Island, name: Te Ika-a-Māui}
+  ehara: is not
+  mei: May
+  tapaina: named
+  whakarite: arrange, prepare
+  tūhoe: {proper: iwi of Te Urewera}
+  whakamahi: use
+  kanohi: representative; face
+  patua: struck, killed
+  pānga: interest (in land); connection
+  wiremu: {proper: William}
+  ngāti_kahungunu: {proper: East Coast iwi}
+  hune: June
+  whā: four
+  kore_rawa: never, not at all
+  eke: board, climb
+  poraka: block (of land)
+  ū: land ashore, arrive
+  māngai: spokesperson; mouth
+  whakapae: accuse; allege
+  wehe: separate, divide
+  kākahu: clothing
+  āti_awa: {proper: Taranaki and Wellington iwi, name: Te Āti Awa}
+  otirā: and indeed; however
+  whakamārama: explain
+  pupuri: hold, keep
+  āhei: able
+  rautau: century
+  niu_tīreni: {proper: New Zealand}
+  āiwi: {english: tribal, check: true}
+  ngahere: forest
+  tainui: {proper: Waikato iwi and canoe}
+  pou: post, pillar
+  ngata: {proper: Ngata (Āpirana Ngata)}
+  raruraru: trouble, problem
+  ārahi: lead, guide
+  kawe: carry
+  kaiwhakahaere: manager, director
+  whakahokia: returned
+  whanaunga: relative
+  kūmara: sweet potato
+  neke_atu: more than
+  mahia: done, worked
+  poari: board
+  āperira: April
+  hawaiki: {proper: ancestral homeland}
+  pounamu: greenstone
+  tua_atu: beyond
+  mārama: clear; understand; light
+  ngāti_raukawa: {proper: iwi of the Kāpiti coast}
+  tūtaki: meet
+  oti: finished
+  tīpuna: ancestors
+  tohutohu: advise, instruct
+  piki: climb
+  pōti: vote; boat
+  tōrangapū: politics
+  tūnga: position, standing
+  whare_karakia: church (building)
+  haki: flag
+  tauranga: {proper: city}
+  inā: when; indeed
+  tūru: seat (in parliament)
+  nuku: move
+  whakataunga: decision, settlement
+  whakaritea: arranged
+  pānui: notice; read
+  maehe: March
+  wairua: spirit
+  whiti: {proper: prophet of Parihaka, name: Te Whiti}
+  hōiho: horse
+  kōrero_tuku_iho: traditional story
+  kino: bad
+  āpiha: officer
+  kaihautū: leader
+  kāwana: governor
+  whakaaetia: agreed to
+  pēpuere: February
+  ngāti_maniapoto: {proper: King Country iwi}
+  māui: {proper: demigod}
+  ō: of; your
+  ahitereiria: {proper: Australia}
+  kōmihana: commission
+  whakanui: celebrate; enlarge
+  ahi: fire
+  haka: haka, posture dance
+  hānuere: January
+  hūrae: July
+  taki: challenge; lead
+  whakatakoto: lay down, set out
+  hokianga: {proper: harbour in Northland}
+  tae_noa: until; even
+  whanga: bay, harbour
+  mokopuna: grandchild
+  noema: November
+  tō_rāua: their (two)
+  hononga: connection
+  hoariri: enemy
+  karaitiana: Christian
+  tāwāhi: overseas
+  waipounamu: {proper: South Island, name: Te Waipounamu}
+  oketopa: October
+  tīhema: December
+  tokotoru: three (people)
+  kāreti: college
+  puea: {proper: Te Puea Hērangi, name: Te Puea}
+  tawhito: old, ancient
+  tuhinga: writing
+  tonoa: sent, requested
+  tuna: eel
+  tuakana: older sibling (same gender)
+  tere: fast; drift
+  tinana: body
+  aroha: love, compassion
+  tāwhiao: {proper: second Māori King}
+  ōrau: percent
+  hauora: health
+  titiro: look
+  matauamāui: {proper: Hawke's Bay, name: Te Matau-a-Māui}
+  aro: face towards; attention
+  hāunga: except
+  tohorā: whale
+  kuini: queen
+  hokohoko: trade
+  tōna_whaea: his/her mother
+  oranga: wellbeing, livelihood
+  karanga: call, ceremonial call
+  hapori: community
+  rūnanga: council
+  nga: the (plural)
+  pēwhairangi: {proper: Bay of Islands}
+  whakawhiti: cross; exchange
+  heretaunga: {proper: Hastings area}
+  uaua: difficult
+  kau: swim; cow; only
+  rāwhiti: east
+  puta_noa: throughout
+  ngāpuhi: {proper: Northland iwi}
+  tāmaki: {proper: Auckland}
+  wai_pounamu: {proper: South Island}
+  tai: tide, coast
+  tangi: sound (of an instrument); cry
+  kurī: dog
+  hepetema: September
+  hauhau: {proper: Pai Mārire followers}
+  taupō: {proper: lake and town}
+  taniwha: water spirit, guardian
+  na: by
+  kiore: rat
+  pokapū: centre
+  tangohia: taken
+  whakahau: command, urge
+  rata: {proper: fourth Māori King, name: Te Rata}
+  toko: pole; (counting people)
+  waiho: leave
+  ringa: hand, arm
+  kētia: {english: 'instead, already', check: true}
+  peretānia: {proper: Britain}
+  haina: sign; China
+  wairoa: {proper: town and river}
+  ākuhata: August
+  hōu: new
+  tira: travelling party
+  ina: when; indeed
+  tonutia: continued
+  kāti: enough, stop
+  aute: paper mulberry; Te Aute
+  tawhiti: far, distant
+  uta: inland; load
+  moea: married
+  whakatipu: raise, grow
+  tērā_pea: perhaps
+  whare_taonga: museum
+  waenga: middle
+  whakawhiwhia: awarded
+  pōmare: {proper: Ngāpuhi chief}
+  raupatu: confiscation
+  whakaari: show, drama
+  pau: used up
+  ariki: high chief
+  urupā: cemetery
+  hoatu: give
+  manuhiri: visitors, guests
+  au: I; current
+  pātata: near
+  putanga: outcome; edition
+  hē: wrong
+  tutuki: achieved
+  taupori: population
+  ngāti_tūwharetoa: {proper: Taupō iwi}
+  whaea: mother
+  tōna_pāpā: his/her father
+  whakatika: fix, correct
+  eka: acre
+  motuhake: independent, special
+  ngāti_whātua: {proper: Auckland iwi}
+  hopu: catch, capture
+  hēnare: {proper: Henry}
+  wānanga: learning; seminar
+  £: pound (£)
+  koe: you
+  ārohe: {english: district, check: true}
+  manaaki: care for, host
+  moko: tattoo; grandchild
+  peka: branch
+  whakaora: save, heal
+  whakaako: teach
+  whakauru: include, enter
+  tuhituhi: writing
+  āpirana_ngata: {proper: politician and scholar}
+  whakatāne: {proper: town}
+  hoani: {proper: John}
+  tauiwi: foreigners
+  ōrite: same
+  rārangi: line, list
+  kāpene: captain
+  poropiti: prophet
+  tupu: grow
+  waihoki: likewise
+  mātua: parents
+  pakanga_tuarua: Second World War
+  rangitāne: {proper: iwi}
+  wherowhero: {proper: first Māori King, name: Te Wherowhero}
+  tangihanga: funeral
+  whakaaturanga: exhibition
+  uniana: union
+  māra: garden
+  mīhana: mission
+  tumuaki: principal, head
+  whaikōrero: formal speech
+  ōtākou: {proper: Otago}
+  tohua: chosen, marked
+  hēkeretari: secretary
+  whakarongo: listen
+  harakeke: flax
+  muri_iho: afterwards
+  kia_kaua: so as not to
+  teina: younger sibling (same gender)
+  tāia: printed
+  utua: paid
+  whakahoki: return; reply
+  kawea: carried
+  toro: visit; extend
+  whakamātau: try, test
+  pae: ridge; horizon
+  tohe: insist, argue
+  neke: move
+  kararehe: animal
+  kāwhia: {proper: harbour and town}
+  karangatia: called
+  hōtaka: programme
+  pito: end; navel
+  māmā: mother; light
+  ono: six
+  wharenui: meeting house
+  whakaputa: produce, publish
+  inarā: but indeed
+  kupe: {proper: Polynesian navigator}
+  tango: take
+  ō_rātau: their (plural)
+  painga: benefit
+  hauraki: {proper: gulf and plains}
+  ngāti_awa: {proper: Bay of Plenty iwi}
+  rapu: search
+  kuhu: enter
+  pirimia: prime minister
+  mehemea: if
+  maori: Māori
+  mere: {proper: Mary}
+  hokonga: purchase
+  tiamana: chairman
+  tuhia: written
+  wehenga: separation
+  rangatahi: youth
+  ngākau: heart
+  aroaro: presence, front
+  reta: letter
+  hīkoi: walk, march
+  eruera: {proper: Edward}
+  tō_rātau: their
+  kiri: skin
+  taitara: title
+  here: tie, bind
+  whakakotahi: unite
+  kōiwi: bones
+  mākarini: {proper: McLean}
+  taumata: summit; level
+  hokowhitu: army; band of warriors
+  hekenga: migration
+  mauri: life force
+  hea: where
+  rāhui: reserve (land); ban
+  kimi: look for
+  rongoā: medicine
+  hī_ika: fishing
+  taiao: environment
+  whakarērea: abandoned
+  kapa: team, row
+  tītokowaru: {proper: Taranaki leader}
+  tana_pāpā: his/her father
+  ngana: try
+  hono: join
+  rīhi: lease
+  nama: number; debt
+  maketū: {proper: Bay of Plenty town}
+  whakaeke: attack; enter
+  whakahirahira: important
+  nāianei: now
+  mēnā: if
+  whakamana: authorise
+  tuahine: sister (of a male)
+  kawa: protocol
+  tiki: fetch; carved figure
+  rangihaeata: {proper: Ngāti Toa leader, name: Te Rangihaeata}
+  kainga: eaten; consumed
+  rangahau: research
+  rangimārie: peace
+  mōrehu: survivors
+  mauria: carried
+  nūpepa: newspaper
+  mihi: greet
+  tokowhā: four (people)
+  kaiwhakawā: judge
+  mita: metre
+  petihana: petition
+  kāhui: flock, group
+  amerika: {proper: America}
+  one: sand, soil
+  hāngai: relevant; straight
+  karaka: karaka tree; clock
+  ahuriri: {proper: Napier}
+  hōne: {proper: John}
+  puni: camp
+  koroua: old man
+  ngāti_apa: {proper: iwi}
+  pīhopa: bishop
+  haria: carried
+  pirihimana: police
+  hōhipera: hospital
+  tupuna: ancestor
+  pūkenga: skill; expert
+  hia: how many
+  kāhore: no, not
+  tātai: recite; arrange
+  tākuta: doctor
+  ōna_mātua: his/her parents
+  pōwhiri: welcome ceremony
+  urewera: {proper: Te Urewera}
+  taketake: indigenous
+  moenga: bed
+  karapu: club
+  kitenga: sighting
+  mahuta: {proper: third Māori King}
+  taputapu: equipment
+  tāpiri: add, attach
+  paremata: compensation; parliament
+  ua: {proper: Pai Mārire founder, name: Te Ua}
+  rima: five
+  pāora: {proper: Paul}
+  waitaha: {proper: early South Island iwi}
+  toka: rock
+  piri: stick, cling
+  timi_kara: {proper: James Carroll}
+  ngātahi: together
+  akona: learned, taught
+  kōkiri: advance, charge
+  parihaka: {proper: Taranaki settlement of peaceful resistance}
+  to: the (of); your
+  māhia: {proper: peninsula}
+  pūmau: permanent, fixed
+  mema_pāremata: member of parliament
+  ōna_hoa: his/her friends
+  tūpāpaku: body of the dead
+  hāpuku: {proper: Hawke's Bay chief, name: Te Hāpuku}
+  kahungunu: {proper: ancestor of Ngāti Kahungunu}
+  puku: stomach; secretly
+  pūtea: fund, money
+  awe: influence; soot
+  tuatoru: third
+  kōtiro: girl
+  hākari: feast
+  puna: spring (of water); pool
+  whare_pāremata: Parliament Buildings
+  pire: bill (legislation)
+  taunga: landing place; familiar
+  whai_pānga: involved, connected
+  huhua: many, abundant
+  nunui: big (plural)
+  koha: gift, donation
+  takahi: trample; breach
+  takutai: coast, shore
+  waru: eight
+  waihanga: build, make
+  whakaputaina: published, produced
+  rānana: {proper: London}
+  tānga: printing
+  whetū: star
+  rīwai: potato
+  wiki: week
+  wātea: free, clear
+  pakari: strong, mature
+  ōtaki: {proper: Kāpiti coast town}
+  tōtika: straight, correct
+  tai_hauāuru: {proper: West Coast}
+  tautokona: supported
+  kaitākaro: player
+  wero: challenge
+  whakatōhea: {proper: Bay of Plenty iwi, name: Te Whakatōhea}
+  kapa_haka: Māori performing arts
+  nōhia: occupied, settled
+  pikitia: film, picture
+  kete: basket, kit
+  pūrongo: report
+  poihākena: {proper: Sydney}
+  ārai: block, screen
+  ngāti_tama: {proper: iwi}
+  kaituhi: writer, author
+  tauhokohoko: trade
+  pai_mārire: {proper: religious movement}
+  kuia: elderly woman
+  paenga: boundary; edge
+  taitama: young man
+  taku: my
+  whakaekea: attacked
+  niupepa: newspaper
+  tūmomo: type, kind
+  hākinakina: sport
+  tūpuna: ancestors
+  rangi_hīroa: {proper: Sir Peter Buck, name: Te Rangi Hīroa}
+  puke: hill
+  kapiti: {proper: Kāpiti}
+  taraipiunara: tribunal
+  mārena: marry
+  kō: there, yonder
+  ahuwhenua: farming
+  mahinga: working; cultivation
+  whitu: seven
+  aukati: boundary line; prevent
+  ātaahua: beautiful
+  mātāmua: first-born; eldest
+  mihingare: missionary; Anglican
+  kuraina: schooled, educated
+  papatūānuku: {proper: Earth mother}
+  whakaū: confirm, secure
+  ngāi_tūhoe: {proper: iwi of Te Urewera}
+  tuawhenua: inland; mainland
+  ngāti_ruanui: {proper: South Taranaki iwi}
+  matariki: Pleiades; Māori new year
+  pūrākau: legend, story
+  wehi: fear; awe
+  hari: carry
+  rauru: {proper: Ngā Rauru iwi}
+  pūtake: root, cause
+  paikea: {proper: whale-riding ancestor}
+  tēnei_whakaahua: this picture
+  ō_rāua: their (two)
+  mātou: we (not you)
+  whakaritenga: arrangement
+  waitara: {proper: Taranaki town and river}
+  pāngia: affected
+  hēmi: {proper: James}
+  ūpoko: head; chapter
+  mana_motuhake: self-determination
+  pāpā: father
+  wera: hot; burn
+  rironga: departure; transfer
+  taha_mauī: left side
+  kaipupuri: holder, keeper
+  whakatūnga: establishment
+  rōpū_whakamana: authority (body)
+  whakatikatika: fix, correct
+  whāiti: narrow
+  kiriata: film
+  hōri: {proper: George}
+  keepa: {proper: Keepa Te Rangihiwinui}
+  taiaroa: {proper: Ngāi Tahu leader}
+  kerei: {proper: Grey}
+  hiki: lift, raise
+  waha: mouth
+  rohe_pōtae: {proper: King Country}
+  huruhuru: feathers; hair
+  hāpai: lift, support
+  taka_rawa: until
+  heoti: however
+  whiriwhiri: choose, discuss
+  pēhea: how
+  ranginui: {proper: Sky father}
+  mau_pū: armed, carrying guns
+  waewae: leg, foot
+  tūranganuiakiwa: {proper: Gisborne, name: Tūranganui-a-Kiwa}
+  akoranga: lesson, course
+  poaka: pig
+  kupenga: net
+  paunga: end (of a period)
+  whāinga: goal
+  whakaata: mirror; reflect
+  whakautu: answer, reply
+  wairau: {proper: Marlborough valley and river}
+  tirohanga: view
+  poari_kaitiaki: trust board
+  ngahuru: autumn
+  teihana: station
+  anei: here is
+  pepa: paper
+  hōne_heke: {proper: Northland leader}
+  herea: tied, bound
+  koirā: that's it
+  irāmutu: nephew, niece
+  ngāruawāhia: {proper: Waikato town}
+  pōtatau: {proper: first Māori King}
+  mano: thousand
+  hōrapa: spread
+  hoahoa: design
+  ōpōtiki: {proper: Bay of Plenty town}
+  hirini: {proper: Sydney (name)}
+  puehu: dust
+  ata: morning; carefully
+  nohoanga: seat; settlement
+  whakataukī: proverb
+  raranga: weaving
+  mahara: memory, thought
+  whakaaturia: shown
+  ihu: nose
+  hoe: paddle
+  ōhinemutu: {proper: Rotorua village}
+  maru: shelter, protection
+  puritia: held, kept
+  kaua: don't
+  whutupaoro: rugby
+  kōura: crayfish
+  haumi: invest; join
+  tūrangawaewae: place to stand
+  āmotu: national
+  ōtautahi: {proper: Christchurch}
+  hara: wrong, sin
+  toki: adze
+  tangaroa: {proper: god of the sea}
+  tuku_iho: handed down
+  waiapu: {proper: East Coast river and valley}
+  ngāti_maru: {proper: Hauraki iwi}
+  pononga: servant, slave
+  hongi: {proper: Ngāpuhi leader}
+  wīwī: French
+  rōpū_reipa: Labour Party
+  mōmona: fertile; fat
+  ahurea: culture
+  waipiro: alcohol
+  mata: face
+  ōna_whanaunga: his/her relatives
+  tanumia: buried
+  hinengaro: mind
+  rangatiratanga: chieftainship, sovereignty
+  kaingārahu: {english: 'leader, chief', check: true}
+  hāhi_mihinare: Anglican Church
+  maata: {proper: Martha}
+  whakaaetanga: agreement
+  tautohe: argue, dispute
+  hikurangi: {proper: East Coast mountain}
+  whakaputanga: declaration; publication
+  kake: climb
+  whakatakotoria: laid down
+  kawenga: responsibility, load
+  heke_iho: descend
+  kaiapoi: {proper: Canterbury town and pā}
+  whakanoho: settle, place
+  ātete: resist
+  anga: shell; face towards
+  tuwhera: open
+  whiu: throw; punish
+  pono: 'true'
+  puka: booklet, form
+  waharoa: {proper: Ngāti Hauā chief, name: Te Waharoa}
+  moa: moa
+  whakanōhia: settled, placed
+  poto: short
+  kaiako: teacher
+  korokī: {proper: fifth Māori King}
+  taumaha: heavy
+  mahere: plan, map
+  auaha: creative
+  tāmihana: {proper: Wiremu Tāmihana}
+  kaikōrero: speaker
+  mautohe: protest
+  maungapōhatu: {proper: Te Urewera settlement}
+  ahau: I, me
+  kaiwhakaako: teacher
+  tatū: arrive; settle
+  takahia: trampled; breached
+  kaipara: {proper: Northland harbour}
+  kōrerotia: discussed, told
+  pakaru: broken, shattered
+  tītī: muttonbird
+  tōtara: tōtara tree
+  pei: {proper: scholar Pei Te Hurinui Jones}
+  kura_tuarua: secondary school
+  pōuri: sad; dark
+  tirotiro: look around
+  whiua: thrown; punished
+  raru: trouble
+  whakahaerenga: management
+  mātenga: {proper: Samuel Marsden}
+  hanganga: structure
+  teitei: tall, high
+  korowai: cloak
+  hongi_hika: {proper: Ngāpuhi leader}
+  rawatia: {english: 'gained, acquired', check: true}
+  pāpāwai: {proper: Wairarapa pā}
+  huna: hide
+  whakarewarewa: {proper: Rotorua thermal village}
+  reo_irirangi: radio
+  taiwhanga: room; gallery
+  pae_maunga: mountain range
+  paku: small
+  whakangahau: entertain
+  hopukina: caught
+  whakaheke: lower, reduce
+  raukawa: {proper: ancestor and iwi}
+  mārō: firm, stiff
+  aituā: accident, misfortune
+  ākonga: student
+  whānautanga: birth
+  ōrākei: {proper: Auckland suburb and marae}
+  ngaki: avenge; cultivate
+  whanake: develop
+  hītori: history
+  tākitimu: {proper: ancestral canoe}
+  rūri: survey
+  tūhourangi: {proper: Rotorua iwi}
+  heuheu: {proper: Ngāti Tūwharetoa chiefs, name: Te Heuheu}
+  māramatanga: understanding
+  of: of (English)
+  moriori: {proper: people of Rēkohu}
+  whakamau: fasten
+  waihangatia: built
+  whina: {proper: personal name, check: true}
+  taura: rope
+  moananui: {proper: Hawke's Bay chief, name: Te Moananui}
+  tūroro: patient (sick person)
+  nuitia: enlarged, increased
+  ngāti_mutunga: {proper: iwi}
+  putu: pile up
+  matiu: {proper: Matthew}
+  tōmuri: late
+  whāngārei: {proper: Northland city}
+  taha_tonga: south side
+  karere: messenger, message
+  wharekauri: {proper: Chatham Islands}
+  inoi: pray
+  pareihe: {proper: Hawke's Bay chief, name: Te Pareihe}
+  tirohia: looked at
+  whakamātautau: test, exam
+  whenua_rāhui: reserve land
+  moanaatoitehuatahi: {proper: Bay of Plenty, name: Te Moana-a-Toi-te-Huatahi}
+  tongariro: {proper: central mountain}
+  ariā: theory
+  oneone: soil
+  hinu: oil
+  aotea: {proper: ancestral canoe; Great Barrier Island}
+  tūmanako: hope
+  akiaki: encourage
+  tiro: look
+  hāhi_rātana: Rātana Church
+  kēmu: game
+  kauwhau: preach
+  mīharo: amazing
+  taha_matau: right side
+  mataatua: {proper: ancestral canoe}
+  rongowhakaata: {proper: Gisborne iwi}
+  mōteatea: traditional chant
+  hia_kē_nei: how much! (exclamation)
+  taha_rāwhiti: east side
+  hainatanga: signing
+  turi: {proper: captain of the Aotea canoe}
+  horo: fall (of a fortress); fast
+  mete: {english: 'metre; ?(uncertain)', check: true}
+  matakite: seer, foresight
+  ngārara: reptile, lizard
+  rongopai: gospel
+  manawa: heart
+  mātāpono: principle
+  the: the (English)
+  tūruhi: tourist
+  poronihia: Polynesia
+  ōhanga: economy
+  rarawa: {proper: Northland iwi, name: Te Rarawa}
+  atawhai: kindness, care
+  maniapoto: {proper: ancestor; King Country iwi}
+  taone: town
+  whakatō: plant
+  para: waste, dirt
+  tihi: summit
+  tipua: goblin, supernatural
+  maihi: {english: bargeboards (also a personal name), check: true}
+  pātea: {proper: Taranaki town}
+  huaina: named
+  whakatūhia: established
+  muaūpoko: {proper: Horowhenua iwi}
+  wī: {proper: William (short)}
+  rēweti: {proper: Lewis}
+  tūwharetoa: {proper: Taupō iwi}
+  takoha: gift, levy
+  pēhi: {proper: chief, name: Te Pēhi}
+  tautohetohe: debate, argue
+  whakaekenga: attack
+  taotū: wounded
+  tūmatanui: public
+  tito: compose
+  whakakorea: cancelled
+  perehitini: president
+  meinga: made; said
+  kāwai: lineage; tendril
+  kaporeihana: corporation
+  tuarā: back
+  whero: red
+  whakatipuranga: generation
+  rerenga: flight; sentence
+  kaihoko: buyer, seller
+  taiwhenua: rural
+  oati: oath
+  kauhoe: swim
+  tahu: burn; spouse
+  whakamaharatanga: memorial
+  kēhi: case
+  tokorima: five (people)
+  ahumahi: industry
+  kawiti: {proper: Northland leader}
+  rūātoki: {proper: Te Urewera town}
+  mau_hereheretia: imprisoned
+  huringa: turn, change
+  tuakiri: identity
+  āwherika: Africa
+  māia: brave
+  manawatū: {proper: region and river}
+  rangitāke: {proper: Taranaki leader, name: Wiremu Kīngi Te Rangitāke}
+  rōia: lawyer
+  heria: carried
+  whatu: weave; stone
+  muru: confiscate, plunder
+  taiohi: youth
+  murua: confiscated
+  hipi: sheep
+  tahuna: burned; sandbank
+  rīpeka: {proper: Rebecca}
+  rangitīkei: {proper: region and river}
+  ao_hou: new world
+  uenuku: {proper: rainbow god; ancestor}
+  tungāne: brother (of a female)
+  māharahara: worry
+  whao: {english: chisel, check: true}
+  mohi: {proper: Moses}
+  whakakapi: succeed, replace
+  ngāti_whakaue: {proper: Rotorua iwi}
+  rangona: heard
+  taupatupatu: dispute
+  raumati: summer
+  kahu: cloak; hawk
+  pōhēhē: mistaken
+  whakatutuki: accomplish
+  hipa: pass by
+  whakakitenga: vision, revelation
+  nehua: buried
+  kororāreka: {proper: Russell}
+  whakaakoranga: teaching
+  rohe_nunui: {english: large districts, check: true}
+  hue: gourd
+  takitahi: individual
+  tatari: wait
+  ūhia: covered
+  herehere: prisoner
+  tokomaru: {proper: ancestral canoe; East Coast bay}
+  mātau: know; we
+  ruatāhuna: {proper: Te Urewera village}
+  karangahia: called
+  nui_whakaharahara: enormous
+  whakatairanga: promote
+  matatau: expert, skilled
+  toto: blood
+  whakahua: pronounce; mention
+  mātaki: watch
+  mananui: {proper: Te Heuheu Mananui}
+  parāone: {proper: Brown}
+  pupuhi: shoot; blow
+  rēkohu: {proper: Chatham Islands}
+  pēne: pen; band
+  tao: spear; cook
+  wikitōria: {proper: Victoria}
+  mahere_whenua: map
+  kapua: cloud
+  whakapau: use up, spend
+  nēhi: nurse
+  whakaarahia: raised
+  whakaīngoatia: named
+  apataki: {check: true}
+  āwangawanga: worry
+  ringaringa: hands, arms
+  whanaketanga: development
+  waikanae: {proper: Kāpiti coast town}
+  pātai: question
+  wā_poto: short time
+  kereopa: {proper: Kereopa Te Rau}
+  pine: {proper: personal name}
+  mātaitai: seafood
+  murihiku: {proper: Southland}
+  muka: flax fibre
+  uri_whakaheke: descendants
+  rarotonga: {proper: Cook Islands island}
+  rāhuitia: restricted, reserved
+  paipera: Bible
+  kaikohe: {proper: Northland town}
+  tara: peak; spike
+  awakairangi: {proper: Hutt Valley}
+  kairūri: surveyor
+  uku: clay
+  kawau: {english: shag (bird); also a chief's name, check: true}
+  ētita: editor
+  whakaurua: included
+  tīkina: fetched
+  katoatia: all of it
+  kaikōura: {proper: coastal town}
+  matā: bullet; flint
+  tūpono: happen by chance
+  pūmanawa: talent
+  pango: black
+  kapu: cup, trophy
+  mārika: really
+  mataku: afraid
+  whakatūpato: warn
+  poi: poi (ball on cord)
+  mānihera: {proper: Mānihera}
+  umanga: business, occupation
+  haeretia: travelled
+  parekura: battle, battlefield
+  pūaha: river mouth
+  manukau: {proper: Auckland harbour}
+  patuone: {proper: Ngāpuhi chief}
+  huia: huia (extinct bird)
+  ngārahu: {english: war dance; preparation, check: true}
+  hāhi_ringatū: Ringatū Church
+  whakamutua: ended
+  inu: drink
+  mōhiotanga: knowledge
+  ngāwari: easy, soft
+  tapa: name; edge
+  pare: headband; ward off
+  whakanuia: celebrated
+  tamatea: {proper: ancestor; Dusky Sound}
+  hainatia: signed
+  raro_iho: below
+  paea: {proper: personal name, check: true}
+  rerekētanga: difference
+  reipa: Labour (party)
+  aruhe: fernroot
+  moehau: {proper: Coromandel mountain}
+  takurua: winter
+  pūnaha: system
+  mo: for, about
+  patunga: killing; slaughter
+  manaia: {proper: ancestor}
+  whare_herehere: prison
+  whakangungu: train
+  rewa: float; melt
+  kanikani: dance
+  kaitohutohu: adviser
+  moanaatoi: {proper: Bay of Plenty, name: Te Moana-a-Toi}
+  pōtitia: elected
+  riu: valley; hold of a canoe
+  hurihia: turned
+  pouaka_whakaata: television
+  kauhau: lecture
+  tutū: stirred up
+  hiko: electricity; flash
+  whakatuwheratanga: opening
+  puoro: music
+  tē: not
+  mira: mill
+  hūnuku: move
+  ūnga: landing place
+  tāraia: carved, shaped
+  whakaara: raise, wake
+  kūiti: {proper: Te Kūiti}
+  kahurangi: treasured; blue
+  whati: broken; flee
+  whakaarotia: considered
+  wawao: intervene
+  takutai_moana: foreshore and seabed
+  pūmau_tonu: steadfast
+  wī_tako: {proper: Wellington chief}
+  taonga_puoro: musical instruments
+  kaumoana: sailor
+  parāoa: bread, flour
+  tua: beyond; back
+  tukutuku: woven wall panels
+  whakatauria: decided
+  aho: line, string
+  tarawera: {proper: Rotorua mountain and lake}
+  panaia: expelled
+  huihuinga: gathering
+  whakatuwheratia: opened
+  kara: flag; colour
+  pana: expel
+  hauhake: harvest
+  hīnaki: eel trap
+  whakawātea: clear, free
+  paki: fine weather; pat
+  pari: cliff
+  koutou: you (three or more)
+  nene: {proper: Tāmati Wāka Nene}
+  ipu: container, vessel
+  tokowhitu: seven (people)
+  roroa: {proper: Te Roroa iwi; tall}
+  kōhanga_reo: language nest (preschool)
+  āpiti_atu: add to that
+  whakapau_kaha: make an effort
+  mahinga_kai: food-gathering places
+  taiaha: long fighting staff
+  whanaungatanga: kinship
+  huinga: gathering; set
+  tahiti: {proper: Tahiti}
+  pitihana: petition
+  tūmatauenga: {proper: god of war}
+  kawakawa: kawakawa shrub
+  makawe: hair
+  ngāti_hine: {proper: Northland iwi}
+  īhāia: {proper: Isaiah}
+  ngāti_hauā: {proper: Waikato iwi}
+  whānauaapanui: {proper: East Coast iwi, name: Te Whānau-ā-Apanui}
+  rāpata: {proper: Robert}
+  kuini_wikitōria: {proper: Queen Victoria}
+  ratonga: service
+  momoho: successful
+  wharepōuri: sad
+  wētahi: some
+  hēni: {proper: Jane}
+  taingākawa: {proper: Kīngitanga kingmaker, name: Tupu Taingākawa}
+  kirikiri: gravel
+  kiwi: kiwi
+  kiko: flesh
+  whakamāori: translate into Māori
+  waitaua: {english: war party, check: true}
+  kuki: {proper: Captain Cook}
+  pūhia: blown; shot
+  pēneti: {proper: Bennett}
+  mamae: pain
+  kohi: collect
+  meiha: major; mayor
+  takawaenga: mediator
+  kaiāwhina: helper
+  waimarie: lucky
+  manene: foreigner
+  ririki: small (plural)
+  ingarihi: English
+  tai_poutini: {proper: West Coast, name: Te Tai Poutini}
+  whakarere: abandon, leave
+  pahi: ship, barque; bus
+  rerewē: railway
+  iwa: nine
+  patupaiarehe: fairy folk
+  katorika: Catholic
+  tokoono: six (people)
+  whakaminenga: assembly
+  mahana: warm
+  kua_oti_kē: already done
+  māui_pōmare: {proper: politician and doctor}
+  reka: sweet
+  huakina: opened; attacked
+  rangiātea: {proper: ancestral homeland; Ōtaki church}
+  tākaro_whutupaoro: play rugby
+  kani: saw
+  īnia: India
+  meri: {proper: Mary}
+  taro: taro; soon
+  pātaka: storehouse
+  tahua: open space; fund
+  ritenga: custom
+  tamatekapua: {proper: captain of Te Arawa canoe}
+  ea: avenged; satisfied
+  kotahi_anake: only one
+  noatia: {english: freed; neglected, check: true}
+  reanga: generation
+  whakamanahia: authorised
+  hangā: built
+  ope_hōia: army
+  taihoa_ake: soon after
+  matau: fish hook; right (side)
+  kaitiakitanga: guardianship
+  hōhonu: deep
+  orokohanga: beginning, creation
+  wahapū: river mouth
+  mokomoko: lizard
+  papanga: {english: 'fabric; ?(uncertain)', check: true}
+  kaiwhakairo: carver
+  parata: {proper: Parata}
+  tāmati: {proper: Thomas}
+  āwhinatia: helped
+  whakamaumaharatanga: memorial
+  māero: mile
+  hohou: make (peace)
+  piripi: {proper: Philip}
+  whatuiāpiti: {proper: Hawke's Bay iwi, name: Ngāti Te Whatuiāpiti}
+  āpirana: {proper: Āpirana Ngata}
+  māuiui: ill, weary
+  mātaatua: {proper: ancestral canoe}
+  hawaii: {proper: Hawaii}
+  toenga: remainder
+  taunaha: claim; reserve
+  arataki: lead, guide
+  punga: anchor
+  taha_raki: north side
+  ōtepoti: {proper: Dunedin}
+  rewi: {proper: Rewi Maniapoto}
+  hira: important; many
+  teira: {proper: Taylor}
+  puia: geyser
+  hemo: die; faint
+  tūhawaiki: {proper: Ngāi Tahu chief}
+  wī_pere: {proper: Gisborne politician}
+  whakawā: judge, try in court
+  aitangaamāhaki: {proper: Gisborne iwi, name: Te Aitanga-a-Māhaki}
+  tāreha: {proper: Hawke's Bay chief}
+  pōkiha: {proper: Fox}
+  hokihoki: frequently
+  muriwhenua: {proper: Far North}
+  titoa: composed
+  tohi: dedication rite
+  tino_rangatiratanga: self-determination, sovereignty
+  hinganga: fall, defeat
+  manaakitia: cared for
+  kirikiriroa: {proper: Hamilton}
+  mutunga_iho: in the end
+  poroporoaki: farewell
+  tōia: dragged
+  pōtiki: youngest child
+  whakatakariri: angry
+  waikaremoana: {proper: Te Urewera lake}
+  pouaru: widow
+  whakakore: cancel, abolish
+  wātene: {proper: Watson}
+  and: and (English)
+  hētana: {proper: Seddon}
+  tuawhā: fourth
+  tukunga: release, transfer
+  wahine_tuarua: second wife
+  mau_herehere: prisoner
+  hora: spread out
+  heketea: hectare
+  repo: swamp
+  kūpapa: Māori allied with the Crown
+  heamana: chairman
+  māhunga: head
+  ngaio: ngaio tree; expert
+  toroa: albatross
+  aupōuri: {proper: Far North iwi, name: Te Aupōuri}
+  ao_mārama: world of light
+  tūhono: join, connect
+  kaiwaiata: singer
+  paratene: {proper: Paratene}
+  hoa_rangatira: spouse
+  maria: {proper: Maria}
+  taonui: {proper: Northland chief}
+  urunga: pillow; entrance
+  kererū: wood pigeon
+  nanao: grasp
+  niho: tooth
+  mura: blaze
+  hato: saint
+  toronga: extension
+  kaiwhakamārama_reo: interpreter
+  huaki: open; attack
+  whakatuwhera: open
+  otinga: completion
+  taro_ake: soon after
+  kati: close; enough
+  whakatetonga: southwards
+  whanonga: behaviour
+  whakawhanake: develop
+  mātotoru: thick
+  hiwi: ridge
+  āhia: Asia
+  mauhere: prisoner
+  kauri: kauri tree
+  mētara: medal
+  mīhini: machine
+  pakihi: business
+  kānara: colonel
+  kākano: seed
+  kākā: kākā (parrot)
+  wehea: separated
+  taringa: ear
+  whakairotia: carved
+  hauāuru: west wind; west
+  whakamōhio: inform
+  amorangi: religious leader
+  kōrerohia: discussed
+  ārahina: led
+  pūtiki: {proper: Whanganui pā}
+  puea_hērangi: {proper: Waikato leader, name: Te Puea Hērangi}
+  puketapu: {proper: Taranaki hapū; sacred hill}
+  whakatā: rest
+  kōawa: stream
+  waitohu: sign; signature
+  kua_oti: done, finished
+  tikanga_tuku_iho: traditional custom
+  taha_wairua: spiritual side
+  oma: run
+  tatū_rawa: finally arrived
+  ekenga: ascent; boarding
+  pita: {proper: Peter}
+  tīma_whutupaoro: rugby team
+  iriiri: baptise
+  purei: play
+  ngāti_māmoe: {proper: early South Island iwi}
+  whakahaerea: managed
+  kiromita: kilometre
+  haurua: half
+  tātou: we (all of us)
+  kohia: collected
+  kāpene_kuki: {proper: Captain Cook}
+  mokoia: {proper: Lake Rotorua island}
+  aronga: focus; meaning
+  taina: younger sibling
+  waiariki: {proper: hot springs; Rotorua district}
+  torotoro: explore
+  hura: uncover
+  ruru: morepork (owl)
+  turakina: knocked down
+  amuamu: complain
+  huata: {english: spear; also a personal name, check: true}
+  hurinui: {proper: Waikato chief}
+  kōhuru: murder
+  maungārongo: peace
+  tomoana: {proper: Hawke's Bay chief}
+  tautāwhi: support
+  pirihi: priest
+  ūpokoiri: {proper: Whanganui hapū, name: Ngāti Ūpokoiri}
+  tahataha: edge, bank
+  tuanui: roof
+  huri_noa: all around
+  matua_kēkē: uncle, aunt
+  koroni: colony
+  huihui: gather together
+  whakahoahoa: make friends
+  ō_mua: former, earlier
+  tiuka: duke
+  tūrongo: {proper: Tainui ancestor}
+  whakahaua: ordered
+  rāhiri: {proper: Ngāpuhi ancestor}
+  hāora: hour
+  kae: {proper: ancestor in a story about revenge}
+  whare_tapere: house of entertainment
+  tohunga_whakairo: master carver
+  whakamīharo: amazing
+  whakawahia: anointed
+  pāriha: parish
+  nēpia: {proper: Napier}
+  tūtata: near
+  tokoiti: few (people)
+  poupou: carved wall panels
+  mauī: left (side)
+  whakapaipai: decorate
+  'no': from (no macron)
+  mōkau: {proper: North Taranaki river}
+  nukutaurua: {proper: Māhia settlement}
+  whatanui: {proper: Ngāti Raukawa chief, name: Te Whatanui}
+  whatahoro: {proper: scholar, name: Te Whatahoro}
+  hiahiatia: wanted
+  tuhituhinga: writings
+  pāho: broadcast
+  rori: road
+  tūao: volunteer
+  hautū: leader; conduct
+  pānuitia: announced; read
+  rāwiri: {proper: David}
+  ruarua_nei: a few
+  kaiwhakamāori: translator
+  tiakitai: {proper: Hawke's Bay chief}
+  mamaku: tree fern
+  makere: fall, drop
+  rotoiti: {proper: Rotorua lake}
+  rēinga: {proper: Cape Rēinga; spirits' leaping place}
+  tātahi: beach
+  whakatangi: play (an instrument)
+  rautaki: strategy
+  tomo: enter
+  takea_mai: originate
+  manatū: ministry
+  tuki: strike; ram
+  maioro: earthworks
+  kaitautoko: supporter
+  keri: dig
+  takere: hull, keel
+  kokoraho: claim
+  hiku: tail
+  haerea: travelled
+  tahupōtiki: {proper: Ngāi Tahu ancestor}
+  wawata: dream, aspire
+  rawakore: poor
+  ngātoroirangi: {proper: Te Arawa tohunga}
+  tāhuna: sandbank
+  kōrerorero: discuss, chat
+  whakawhānau: give birth
+  pārekareka: enjoyable
+  rō: inside
+  horowhenua: {proper: region}
+  ngāti_pāoa: {proper: Hauraki iwi}
+  rohe_pōti: electorate
+  roera: royal
+  taiopenga: festival
+  whakatūtū: set up
+  hōnore: honour
+  parore: {proper: Northland chief}
+  uwhi: cover
+  wawe: soon, quickly
+  hao: catch with a net
+  nekeneke: move
+  kaitā: {english: big, check: true}
+  taitamariki: young people
+  tīmataria: begun
+  whakarato: provide
+  pakupaku: small
+  marangai: storm; east wind
+  anōtia: {english: again, check: true}
+  mōkai: pet; slave
+  tatau: count; door
+  waimārama: {proper: Hawke's Bay settlement}
+  whakapakari: strengthen
+  tūāpapa: foundation
+  kaingākau: keen, devoted
+  huānga: relative; element
+  whakaakona: taught
+  takatū: ready
+  whakahauhau: encourage
+  mōkena: {proper: Morgan}
+  hāunga_tērā: apart from that
+  taunaki: support
+  ākau: coast
+  pōtae: hat
+  ūawa: {proper: Tolaga Bay}
+  komiti_whakahaere: management committee
+  whakapūmau: confirm
+  tinihanga: trick
+  kāwana_hōri_kerei: {proper: Governor George Grey}
+  waimate: {proper: town name}
+  koreneho: {proper: Colenso}
+  whakatupuranga: generation
+  nanakia: cruel
+  māhanga: twins; snare
+  tuatahitanga: first time
+  kurahaupō: {proper: ancestral canoe}
+  tūāhua: {english: situation, check: true}
+  kaitito: composer
+  rina: {proper: Rina}
+  moetara: {proper: Northland chief}
+  tauhou: stranger; new
+  whānuitia: widened
+  oro: sound
+  whakaruru: shelter
+  tohungia: {english: appointed, check: true}
+  rīki: league (rugby)
+  kohinga: collection
+  ināianei: now
+  ohorere: sudden
+  ngāti_kurī: {proper: Far North iwi}
+  kōhungahunga: young child
+  kāwana_tianara: governor-general
+  hū: shoe
+  hōhepa: {proper: Joseph}
+  ahurei: unique
+  pūtahi: junction
+  waka_ama: outrigger canoe
+  pikinga: climb
+  whakahaerehia: managed
+  ārikarika: scarce
+  paheke: slip, decline
+  whakamahara: remind
+  rakiura: {proper: Stewart Island}
+  rōpū_hāhi_mihinare: Church Missionary Society
+  whakahaeretia: managed
+  whakamaua: fastened
+  ahiahi: afternoon, evening
+  nekehia: moved
+  peita: paint
+  tautiaki: protect
+  whai_hiranga: important
+  rīpoata: report
+  ngāmotu: {proper: New Plymouth}
+  iwikau: {proper: Ngāti Tūwharetoa chief}
+  pātaihia: asked
+  pārāwai: {proper: Thames settlement}
+  kaihokohoko: trader
+  purewa: {proper: ancestor, check: true}
+  onamata: ancient times
+  pere: bell; arrow
+  koi: sharp
+  ōkawa: official
+  ngaru: wave
+  kūrae: headland
+  ōna_tuākana: his/her older siblings
+  tūtakitanga: meeting
+  kōwhiringa: choice
+  kere: {check: true}
+  tamahau: {proper: Wairarapa chief}
+  tekau_mā_waru: eighteen
+  wheoro: {proper: Waikato officer}
+  kākāriki: parakeet; green
+  $_miriona: $ million
+  rangikāheke: {proper: Te Arawa scholar, name: Te Rangikāheke}
+  whārua: valley
+  tuatahitia: {english: first, check: true}
+  nawe: concern
+  āture: regulation
+  mākete: market
+  tiakina: cared for
+  hoa_wahine: wife; girlfriend
+  pia: {english: beer, check: true}
+  tīpene: {proper: Stephen}
+  tinirau: {proper: 'ancestor, lord of fish'}
+  meatia: done
+  rēhita: register
+  wākana: {proper: Waaka}
+  pōtitanga: election
+  whaanga: {proper: Waaka}
+  kaihau: {proper: Waikato politician}
+  kohikohi: collect
+  kaihōpara: explorer
+  hī: fish with a line
+  awhi: embrace, support
+  whakatapua: consecrated
+  uhi: cover; tattooing chisel
+  iti_noa: quite small
+  kōwhai: kōwhai tree; yellow
+  wāriu: value
+  tāngia: printed
+  tahumaero: illness
+  whakakaha: strengthen
+  kaimoana: seafood
+  rongomaiwahine: {proper: Māhia ancestor and iwi}
+  whara: injured
+  irirangi: radio
+  tāke: tax
+  pūoho: {english: alarm, check: true}
+  mārenatanga: marriage
+  wīata: {proper: Wyatt}
+  rōpiha: {proper: Ropiha}
+  ruarua: few
+  tī: cabbage tree
+  porirua: {proper: city}
+  makariri: cold
+  īnanga: whitebait
+  witi: wheat
+  tumu: stump; anchor
+  raupatutia: confiscated
+  manaakitanga: hospitality
+  pani: orphan; smear
+  tā_moko: tattooing
+  tokaanu: {proper: Taupō settlement}
+  waihotia: left
+  marutūahu: {proper: Hauraki ancestor and iwi}
+  tai_tonga: {proper: south coast; Southern Māori seat}
+  rauemi: resources
+  kaunihera_ārohe: district council
+  whakawhitiwhiti_kōrero: discuss
+  whakaarohia: considered
+  hāhi_mōmona: Mormon Church
+  porourangi: {proper: East Coast ancestor}
+  kōkiritia: advanced
+  iriiria: baptised
+  papahurihia: {proper: Northland prophet}
+  hāmoa: Samoa
+  keria: dug
+  whakataka: {english: drop, check: true}
+  waitōtara: {proper: Taranaki river and town}
+  tāpae: present, submit
+  ōhākī: dying words
+  tāhae: thief
+  ruahine: {proper: mountain range}
+  hapa: mistake
+  matemate: sick
+  kaitōrangapū: politician
+  rōpū_tōrangapū: political party
+  tame: {proper: Tom}
+  rīriri: quarrel
+  taunakitanga: evidence, support
+  whāriki: mat
+  māngere: lazy; =Auckland suburb
+  oho: wake up
+  ūropi: Europe
+  whakapaetia: accused
+  ngāti_pikiao: {proper: Rotorua iwi}
+  kawenata: covenant
+  ringatū: Ringatū (church)
+  āperahama: {proper: Abraham}
+  tāpoi: tourism
+  hōtēra: hotel
+  taare: {proper: Charles}
+  rāniera: {proper: Daniel}
+  tupeka: tobacco
+  whakapai: improve; bless
+  whakahuatia: mentioned
+  tōku: my
+  mātao: cold
+  korero: talk (no macron)
+  tūkinotia: mistreated
+  hōri_kerei: {proper: Sir George Grey}
+  whakapaunga: spending
+  horouta: {proper: ancestral canoe}
+  takenga_mai: origin
+  rongohia: heard
+  waimana: {proper: Te Urewera valley}
+  korekore: not at all
+  tūkino: mistreat
+  pīrangi: want
+  pūoru: {english: music, check: true}
+  piupiu: flax skirt
+  kaunihera_ture: Legislative Council
+  rūma: room
+  mate_kohi: tuberculosis
+  tikitiki: topknot
+  awatere: {proper: Marlborough river}
+  kurupō: {proper: Kurupō Te Moananui}
+  menā: if
+  tāite: {proper: Dwight}
+  pītama: {proper: Pitama}
+  tōpia: {proper: personal name, check: true}
+  kapi: covered
+  tareka: {english: 'able, possible', check: true}
+  whakamahinga: use
+  poua: {english: named, check: true}
+  takina: recited
+  pāuna: pound
+  tūtohu: recommend
+  waaka: {proper: Waaka}
+  whiria: plaited
+  mātakitaki: watch
+  taiāwhio: go around
+  tapahi: cut
+  kāhui_ariki: royal family
+  pepeha: tribal saying
+  totohe: contest
+  karangatanga: {english: 'calling, relationship', check: true}
+  hao_ika: fishing with nets
+  nōhanga: residence
+  wēra: {proper: Wales}
+  nohoia: occupied
+  ōrākau: {proper: 'battle site, 1864'}
+  rōpū_wāhine_toko: Māori Women's Welfare League
+  nukupewapewa: {proper: Wairarapa chief}
+  ngātuere: {proper: Ngātuere}
+  huka: sugar; frost
+  pungarehu: ash
+  miriona: million
+  pēke: bank; bag
+  meihana: {proper: Mason}
+  utaina: loaded
+  waea: telegram, phone
+  maroke: dry
+  mānuka: mānuka tree
+  tana_hoa_wahine: his wife
+  awaawa: valley; stream
+  koa: happy
+  ruka: {proper: Luke}
+  kāwai_rangatira: chiefly lineage
+  whakaoti: complete
+  waerengaahika: {proper: Gisborne settlement}
+  īngoa_karanga: nickname
+  pīhopatanga: diocese
+  nehu: bury
+  hōpara: explore
+  hāngī: earth oven
+  unu: drink (alcohol); withdraw
+  kūare: ignorant
+  marau: war party
+  pāoa: {proper: ancestor of Ngāti Pāoa}
+  muia: swarmed
+  whakahou: renew
+  rawe: excellent
+  kōhanga: nest
+  pōrangahau: {proper: Hawke's Bay settlement}
+  mauheretia: imprisoned
+  nō_konā: therefore
+  nehe: ancient times
+  pouaka: box
+  whakakī: fill
+  pōhiri: welcome ceremony
+  whakapaua: spent
+  penihana: pension
+  kakari: fight
+  kī_taurangi: promise
+  kaikiri: racist
+  papakāinga: home base
+  nū_pāremata: new parliament
+  tūī: tūī
+  kuki_airani: Cook Islands
+  pāua: abalone
+  pā_tuna: eel weir
+  hōtoke: winter
+  maramara: chips, pieces
+  hei_āteha: as assessor
+  kāeaea: falcon
+  kōpū: womb; Venus
+  whāea: mother
+  kaitono: applicant
+  poti: {english: boat; cat, check: true}
+  ipurangi: internet
+  ngahau: entertainment
+  rēhia: pleasure, leisure
+  ngāti_ira: {proper: East Coast iwi}
+  karu_whā: glasses
+  pōhara: poor
+  arihia: {proper: Alice}
+  auau_tonu: frequent
+  hāhi_wēteriana: Methodist Church
+  panoni: change
+  waipuke: flood
+  kakī: neck
+  waihī: {proper: town}
+  tūtū: stir up; tree tutu
+  kāpā: cup; copper
+  maranga: get up
+  kaipakihi: businessperson
+  tia: {proper: Te Arawa ancestor}
+  koiora: biology
+  hakaroa: {proper: Akaroa}
+  tomokanga: entrance
+  mea_tapa: so-called
+  whakaingoatia: named
+  reo_ingarihi: English language
+  whakakīkī: fill up
+  pukumahi: hardworking
+  paheketanga: decline
+  pua: flower
+  hikawera: {proper: ancestor}
+  zealand: Zealand (English)
+  tūhua: obsidian; =Mayor Island
+  whaitua: district
+  raukura: feather (of peace)
+  tūpato: careful
+  iti_iho: less than
+  pōwhiritia: welcomed
+  whakawhitia: crossed
+  temepara: temple
+  muriwai: {proper: Mataatua ancestor}
+  tukia: struck
+  papa_rākau: timber
+  nūhaka: {proper: Hawke's Bay town}
+  horomona: {proper: Solomon}
+  tūpaea: {proper: Bay of Plenty chief}
+  horetā: {proper: Hauraki chief, name: Te Horetā}
+  ngāti_kuia: {proper: Marlborough iwi}
+  tāpihana: {proper: Davidson}
+  kaiwhakaatu: witness; presenter
+  pairi: {proper: Thames chief}
+  heri: carry
+  katia: closed
+  tāwhai: beech tree; imitate
+  tawa: {proper: personal name, check: true}
+  mangō: shark
+  takahi_manatārua: breach of copyright
+  kōnae_nei: this file
+  kōnae_whakapā_atu: contact file
+  ātau: {english: certificate, check: true}
+  tōpū: total; combined
+  kokoru: {english: 'bay, inlet', check: true}
+  rākaihautū: {proper: captain of the Uruao canoe}
+  tauihu: prow (of a canoe)
+  āteha: assessor
+  rewi_maniapoto: {proper: Ngāti Maniapoto leader}
+  whakaiti: humble; belittle
+  waiatatia: sung
+  tāwhirimātea: {proper: god of the winds}
+  pahure: pass; pass by
+  whakangao: invest
+  hīkaka: {proper: Northland chief}
+  whakawhiu: oppress, punish
+  karahipi: scholarship
+  kaka: garment
+  kāri: card
+  whakapuaki: express, declare
+  kaiwawao: defender
+  whenuanui: {proper: Ngāti Tūwharetoa chief}
+  paraihe: {proper: Native Minister John Bryce, check: true}
+  hana: {proper: Hannah}
+  hoi_anō: {proper: Rātana term, name: Hoi anō}
+  hera: {proper: Sarah}
+  kohi_moni: fundraising
+  hāhi_mihingare: Anglican Church
+  kaute: account; score
+  pāpori: social
+  iriirihia: baptised
+  whakatipuria: grown, cultivated
+  tōmuatanga: spring (season)
+  whakatōpū: combine, merge
+  uara: value
+  rāpata_wahawaha: {proper: Ngāti Porou leader}
+  ruku: dive
+  waitematā: {proper: Auckland harbour}
+  panakareao: {proper: Northland chief}
+  act: Act (law)
+  mā_rima: -teen and five; plus five
+  toe: remaining
+  pipiriki: {proper: Whanganui River settlement}
+  rua_kēnana: {proper: Tūhoe prophet}
+  hūpēnui: {proper: place, check: true}
+  tekoteko: carved figure on a gable
+  mahue_iho: left behind (survivors)
+  hukarere: {proper: 'girls'' school, Napier'}
+  maungatautari: {proper: Waikato mountain and pā}
+  rūmātiki: rheumatism
+  tāniko: finger-woven border
+  tauiratia: modelled
+  whakataua: decided
+  maumahara: remember
+  mīti: meat
+  ruatapu: {proper: ancestor}
+  whakamutu: stop, end
+  tima: steamer
+  ratou: they (no macron)
+  takatāpui: {english: intimate companion (same sex), check: true}
+  horapa: spread
+  īhipa: Egypt
+  houhia: {english: attacked, check: true}
+  tūhaere: {proper: Ngāti Tūwharetoa chief}
+  ānaru: {proper: Andrew}
+  whakanohonoho: settle
+  kōwhiria: chosen
+  hīroki: {proper: Northland figure}
+  harawira: {proper: Harawira}
+  pāmamao: remote
+  kīnaki: relish (food)
+  whaitiri: {proper: thunder ancestor}
+  ihu_oneone: farmer
+  kupu_whakarite: metaphor
+  maunganui: {proper: Mount Maunganui}
+  roanga: length; remaining part
+  pitoone: {proper: Petone}
+  koianei: this is it
+  whakawhānui: expand
+  āringa: {check: true}
+  tunu: cook, roast
+  whakatinana: put into action
+  waka_hourua: double-hulled canoe
+  tapuwae: footprint
+  mānia: plain
+  poutini: {proper: Ngāi Tahu iwi of the West Coast; greenstone taniwha}
+  whakawai: persuade
+  rātā: rātā tree
+  koura: gold
+  rongomau: peace
+  waitohi: {proper: Ngāti Toa woman leader}
+  whakateraki: northwards
+  tūreiti: {proper: Tūreiti}
+  whakatipua: {check: true}
+  tukinga: clash, attack
+  emepaea: empire
+  tuarima: fifth
+  hāhi_katorika: Catholic Church
+  ngāti_tarāwhai: {proper: Rotorua iwi}
+  karaipiture: scripture
+  kō_tata: nearby place
+  tēnehi: tennis
+  kaiwhiwhi: recipient, owner
+  āperire: April
+  pānapa: {proper: Barnaba}
+  maramataka: calendar
+  pipi: pipi (shellfish)
+  kōnae_nō_sound: sound file
+  ruatara: {proper: Ngāpuhi chief}
+  āhuarangi: climate
+  whakatere: navigate, steer
+  tūtānekai: {proper: lover of Hinemoa}
+  toanga: victory
+  whangaroa: {proper: Northland harbour}
+  ngutu: lip, beak
+  āti_haunuiapāpārangi: {proper: Whanganui iwi, name: Te Āti Haunui-a-Pāpārangi}
+  kakama: quick, agile
+  haramai: come here
+  pūtaiao: science
+  papa_tongarewa: {proper: Te Papa (national museum), name: Te Papa Tongarewa}
+  whakarunga: upwards; upstream
+  panguru: {proper: Hokianga settlement}
+  tapahia: cut
+  ōna_tūpuna: his/her ancestors
+  whakatupu: raise, grow
+  ātairangikaahu: {proper: Māori Queen, name: Te Ātairangikaahu}
+  horoi: wash
+  marea: the public; multitude
+  poutāpeta: post office
+  whakaoranga: revival; rescue
+  toitū: enduring
+  patu_tohorā: whaling
+  whare_paremata: Parliament Buildings
+  whakamihi: praise, thank
+  pakimaero: novel
+  whakamua: forward
+  uiui: inquiry
+  maihāroa: {proper: Ngāi Tahu prophet, name: Te Maihāroa}
+  raihana: licence
+  aotearoa_th_māori: {proper: what cleaning left of "28th Māori Battalion", name: Māori Battalion}
+  wēteriana: Wesleyan, Methodist
+  tūmate: {proper: Tūmate Mahuta}
+  mete_kīngi: {proper: Whanganui chief}
+  kīa: called, said
+  korenga: absence
+  whakawhitinga: crossing, transition
+  porowini: province
+  whakawhirinaki: rely on, trust
+  rangitoto: {proper: Auckland volcanic island}
+  kā: burn
+  ohu: working group
+  ra: there; day
+  rae: headland; forehead
+  murunga: confiscation
+  kitea_tonutia: still seen
+  kēkeno: fur seal
+  ngāwhā: boiling spring
+  tuahiwi: {proper: Canterbury settlement}
+  tangohia_tēnei_whakaahua: this photo was taken
+  hāwera: {proper: Taranaki town}
+  mākutu: witchcraft
+  mōrearea: dangerous
+  pane: head
+  io: {proper: supreme god}
+  whakamāoritanga: translation into Māori
+  konā: there (near you)
+  taurekareka: slave
+  whakakotahitanga: unification
+  nāhinara: National (party)
+  māori_nō_tēhea: Māori from which (iwi)
+  pau_katoa: all used up
+  peehi: {proper: personal name, check: true}
+  ii: II (second)
+  materoa: {proper: Materoa}
+  ngākaunui: enthusiastic
+  pēnā: like that
+  parani: France
+  whakatahi: set aside
+  īhaka: {proper: Isaac}
+  whakapakoko: statue
+  parau: plough; trade
+  mōhiotia_whānuitia: widely known
+  tāmati_wāka_nene: {proper: Ngāpuhi chief}
+  taha_whakarunga: upper side; upstream
+  tuatara: tuatara
+  tūpuhi: storm
+  rima_tekau: fifty
+  awatea: daylight
+  rama: torch, lamp
+  mere_pounamu: greenstone club
+  white: white (English)
+  kaihanga: builder, maker
+  tukituki: {proper: Hawke's Bay river; smash}
+  whare_pupuri_taonga: museum
+  hangarau: technology
+  mārire: quietly
+  hōro: hall
+  akoako: teach
+  taura_here: urban kin groups
+  moutoa: {proper: 'Whanganui River battle site, 1864'}
+  kirikiti: cricket
+  ohaoha: economic
+  kāpeneheihana: compensation
+  kawepō: {proper: Hawke's Bay chief, name: Te Kawepō}
+  whutupōro: football
+  takaanui: {english: scripture, check: true}
+  kaihopu: catcher
+  weka: weka
+  werohia: stabbed
+  huahua: preserved birds
+  hinemoa: {proper: Te Arawa woman of legend}
+  whītī: Fiji
+  kaitāia: {proper: Northland town}
+  taihoa: wait; later
+  whakapuakanga: declaration
+  taupiri: {proper: Waikato mountain}
+  mema_paremata: member of parliament
+  wao: forest
+  tuākana: older siblings
+  tārai: shape, carve
+  akomanga: classroom
+  rāpaki: {proper: Canterbury settlement; skirt}
+  huatau: idea, thought
+  pūhipi: {proper: Busby}
+  uira: lightning
+  taurua: {proper: personal name, check: true}
+  pūkawa: {proper: Taupō meeting place}
+  minenga: audience, gathering
+  kōwhiri: select, vote
+  itiiti: very small
+  karipori: Gallipoli
+  whakatangitangi: play (music)
+  tūnuiārangi: {proper: Wairarapa leader}
+  apanui: {proper: ancestor of Te Whānau-ā-Apanui}
+  kōti_whenua: land court
+  rangihiwinui: {proper: Whanganui chief, name: Te Rangihiwinui}
+  ahorangi: professor
+  ngoi: energy
+  pēpene: {proper: personal name, check: true}
+  rotohiko: {proper: Rotohiko Jones}
+  utanga: cargo, load
+  hangaa: {english: made, check: true}
+  kānga: maize
+  tā_āpirana_ngata: {proper: Sir Āpirana Ngata}
+  miraka_kau: cow's milk; dairy
+  tunu_kai: cook food
+  kari: dig
+  kaiwhakawā_matua: chief justice
+  whāingaroa: {proper: Raglan}
+  mārakerake: bare
+  whakatata: approach
+  mangakāhia: {proper: Northland valley; Māori parliament leader}
+  karaiti: Christ
+  āwaha: {check: true}
+  whāngārā: {proper: East Coast settlement}
+  paru: dirt, mud
+  auahatia: {english: created, check: true}
+  tana_taina: his/her younger sibling
+  waka_huia: treasure box
+  whakangungua: trained
+  ngāherehere: forests
+  are: are (English)
+  whakaemi: collect
+  ē: oh!
+  mātanga: expert
+  pipitea: {proper: Wellington pā}
+  horonuku: {proper: Te Heuheu Horonuku}
+  tohea: opposed
+  ngāi_tai: {proper: iwi}
+  tamaiharanui: {proper: Ngāi Tahu chief}
+  karetai: {proper: Ngāi Tahu chief}
+  piki_tūranga: promotion
+  araroa: {proper: East Coast town}
+  tauwhāinga: compete
+  arapeta: {proper: Albert}
+  airini: {proper: Irene}
+  hīria: {proper: personal name, check: true}
+  kekeno: fur seal
+  tenei: this (no macron)
+  māra_kai: food garden
+  whirinaki: lean on, depend
+  wheketere: factory
+  awarua: channel; valley
+  whakamataku: frightening
+  aorangi: {proper: place, check: true}
+  whakamanatia: authorised
+  whakairia: hung up
+  whātonga: {proper: ancestor}
+  pūtōrino: flute
+  kōauau: flute
+  tokotoko: walking stick
+  whakahokinga: return
+  hikairo: {proper: Te Arawa ancestor}
+  kanawa: {proper: personal name, check: true}
+  hāwhe: half
+  tāpuke: bury
+  whaiwhai: pursue
+  whakakorehia: abolished
+  wiremu_kīngi: {proper: Taranaki leader}
+  taurima: adopt
+  erueti: {proper: Edward}
+  whiwhinga: qualification
+  iharaira: Israel
+  mātorohanga: {proper: tohunga, name: Te Mātorohanga}
+  ōriwa: {proper: personal name, check: true}
+  ruapuke: {proper: Foveaux Strait island}
+  pukehinahina: {proper: Gate Pā}
+  rīria: {proper: Lydia}
+  rātapu: Sunday
+  kōnohete: concert
+  tana_hoa_tāne: her husband
+  puni_hōia: army camp
+  niniwa: {proper: Niniwa-i-te-rangi}
+  waahi: {proper: 'Waahi pā, Huntly'}
+  kauhanganui: {proper: Kīngitanga parliament}
+  hēnare_matua: {proper: Hawke's Bay leader}
+  maraea: {proper: Maria}
+  pinepine: {proper: wife of Rua Kēnana}
+  kōpae: disc, CD
+  arongia: {english: considered, check: true}
+  pī: young bird; bee
+  taetae: arrive
+  hanganga_ture: law-making
+  wāwāhi: break up
+  pūtea_taurewa: loan
+  pāmu_hipi: sheep farm
+  iri: hang
+  taumau: betrothed
+  maunga_tapu: sacred mountain
+  putunga: pile
+  kaipatu_tohorā: whaler
+  whakawhitiwhiti: exchange
+  whana: kick
+  utunga: payment
+  whakaoriori: lull to sleep
+  auau: often
+  kauae: jaw
+  papaiōia: {proper: place, check: true}
+  kohu: mist
+  oreore: {proper: place, check: true}
+  rotoatara: {proper: Hawke's Bay pā}
+  whakamatea: killed
+  ngau: bite
+  paihere: bind, bundle
+  roimata: tears
+  tona: his/her (no macron)
+  pokanoa: interfere
+  whakamaumahara: commemorate
+  manawanui: patient, persevering
+  taui: {check: true}
+  tangihia: mourned
+  eru: {proper: personal name, check: true}
+  mahi_tāpoi: tourism
+  pakū: bang
+  whakapai_ake: improve
+  ngātahitia: {english: done together, check: true}
+  kaitaka: fine flax cloak
+  kāmura: carpenter
+  tahupōtiki_wiremu_rātana: {proper: founder of the Rātana church}
+  wahanui: {proper: Ngāti Maniapoto leader}
+  rūtene: lieutenant
+  pātara: {proper: Butler}
+  rārangi_īngoa: list of names
+  komiti_āiwi: tribal committee
+  erihana: {proper: Ellison}
+  pīhama: {proper: personal name, check: true}
+  kaiwhakawā_takiwā: district judge
+  pātuki: {proper: Ngāi Tahu chief}
+  whakamanaia: authorised
+  purua: plugged
+  whakawhiwhi: bestow
+  paina: pine
+  rāngai: sector
+  kapi_katoa: completely covered
+  arahura: {proper: West Coast river}
+  moanaaraukawa: {proper: Cook Strait, name: Te Moana-o-Raukawa}
+  hiruhārama: {proper: Jerusalem}
+  pā_tūwatawata: stockaded pā
+  poro_rākau: log
+  toremi: drown
+  aukatia: prevented
+  manutūkē: {proper: East Coast settlement}
+  kōhua: pot; boil
+  kakenga: rising
+  hine: girl
+  whakahēngia: opposed
+  ao_hurihuri: changing world
+  kāpia: gum
+  auahi: smoke
+  hoa_tāne: husband
+  taiapa: fence
+  rū: earthquake
+  pūkākī: {proper: ancestor}
+  tārewa: suspended; outstanding
+  awherika: Africa
+  mahau: verandah
+  pene: pen
+  whakakāhoretia: rejected
+  rangatū: troops
+  koroneihana: coronation
+  wharekai: dining hall
+  ākina: struck
+  wairua_tapu: Holy Spirit
+  tōna_kōkā: his/her mother
+  whakataunga_tiriti: Treaty settlement
+  tirarau: {proper: Northland chief}
+  nireaha: {proper: Nireaha Tāmaki}
+  haerehuka: {proper: personal name, check: true}
+  ohanga: economy
+  pau_noa: used up
+  purei_whutupaoro: play rugby
+  kātipa: constable
+  karangatanga_hapū: related hapū
+  kāwana_kerei: {proper: Governor Grey}
+  titonga: composition
+  kapa_ōpango: All Blacks
+  miro: miro tree; spin
+  tūhura: explore, discover
+  matika: {check: true}
+  ngāti_kahu: {proper: Far North iwi}
+  takenga: origin
+  oriori: lullaby
+  taha_whakararo: lower side; downstream
+  whakaea: settle (a claim); avenge
+  whakamāramatia: explained
+  tūmataiti: private
+  pakiwaitara: story, legend
+  waiomatatini: {proper: East Coast marae}
+  tōna_whāea: his/her mother
+  kuku: mussel
+  pā_harakeke: flax bush; family
+  kukume: pull
+  moemoeā: dream
+  taumarunui: {proper: King Country town}
+  ahukaramū: {proper: personal name, check: true}
+  arikinui: paramount chief
+  āki: urge; dash against
+  whatua: woven
+  whakaara_ake: revive
+  whakapiri: {proper: Hawke's Bay chief, name: Te Whakapiri}
+  rokohanga: found, come upon
+  tahua_moni: fund
+  turaki: knock down
+  tohungatā: {english: printing (uncertain), check: true}
+  waituhi: paint, ink
+  tohungatanga: expertise
+  paipa: pipe
+  waiwhetū: {proper: Lower Hutt marae}
+  kuti_hipi: shear sheep
+  tomokia: entered
+  ua_haumēne: {proper: Pai Mārire founder, name: Te Ua Haumēne}
+  wēpiha: {proper: carver}
+  peia: driven away
+  puri: hold
+  iriaka: {proper: personal name, check: true}
+  eramiha: {proper: Erasmus}
+  awaitaia: {proper: Waikato chief, name: Te Awaitaia}
+  pito_tonga: southern end
+  tāpirihia: added
+  kōanga: spring (season)
+  whakatenatena: encourage
+  ēnei_tūmomo: these kinds
+  taumahatanga: burden, hardship
+  pirongia: {proper: Waikato mountain}
+  īhenga: {proper: Te Arawa explorer}
+  wehewehe: divide
+  tūranganui: {proper: place, check: true}
+  taonga_tuku_iho: heirloom
+  nohonoho: live, stay
+  piriti: bridge
+  matatā: {proper: Bay of Plenty town}
+  whakaruruhau: shelter
+  ira: gene; ancestor (myth)
+  whānako: steal
+  whārangi: page
+  awhitia: surrounded
+  whakarata: tame
+  weriweri: {english: unpleasant, check: true}
+  tuāhine: sisters (of a male)
+  whangaparāoa: {proper: Auckland peninsula}
+  karo: dodge
+  ngātokimatawhaorua: {proper: Kupe's canoe}
+  ōhiwa: {proper: Bay of Plenty harbour}
+  hotunui: {proper: meeting house; ancestor}
+  mereana: {proper: Marianne}
+  parirau: wing
+  kairangahau: researcher
+  tārai_waka: canoe-making
+  whakataungia: settled, decided
+  kawerau: {proper: iwi; Bay of Plenty town}
+  pokapūtanga: midpoint
+  māehe: March
+  wīti: wheat
+  whare_patu_mīti: freezing works
+  tito_waiata: compose songs
+  hape: {proper: personal name, check: true}
+  whanaunga_tata: close relative
+  poutama: {proper: place, check: true}
+  waiohua: {proper: Auckland iwi}
+  murupaenga: {proper: Ngāti Whātua chief}
+  pānuitanga: announcement
+  rangihau: {proper: personal name, check: true}
+  huhua_noa: very many
+  hāereere: wander
+  ngārimu: {proper: Victoria Cross recipient}
+  whakamāmā: reduce, relieve
+  hāre: {proper: Harry}
+  hāriata: {proper: Harriet}
+  ngātata: {proper: Te Āti Awa chief}
+  paraire: Friday
+  pōtangaroa: {proper: Wairarapa prophet, name: Te Pōtangaroa}
+  tohungatoi: artist
+  tāwhiti: trap
+  tahatika: shore
+  rēhitatia: registered
+  tiwhikete: certificate
+  angitu: success
+  otaota: weeds
+  ano: again (no macron)
+  tānenuiarangi: {proper: meeting house; ancestor}
+  tāpaea: presented
+  kao: dried kūmara
+  pakake: {proper: place, check: true}
+  whata: raised storehouse
+  marara: scattered
+  hoturoa: {proper: captain of Tainui canoe}
+  pupū_ake: well up
+  mākereti: {proper: Margaret}
+  poro: block; chop
+  namu: sandfly
+  hinenuitepō: {proper: goddess of death, name: Hine-nui-te-pō}
+  tūāhu: shrine
+  pakitara: wall
+  maka: throw
+  whakamāramatanga: explanation
+  whakamoea: married off
+  whakapākehā: translate into English
+  mōkihi: raft
+  whaiwhai_tohorā: whaling
+  pāti: party
+  tokowaru: eight (people)
+  piana: piano
+  kape: copy
+  tokohia: how many (people)
+  awanuiarangi: {proper: ancestor}
+  whakatūranga: founding
+  tiramōrehu: {proper: personal name, check: true}
+  raumoa: {proper: personal name, check: true}
+  piripono: loyal
+  ranga: raise; battle site
+  ngātai: {proper: personal name, check: true}
+  kōkā: mother; aunt
+  rūtene_kānara: lieutenant colonel
+  āpotoro: apostle
+  whakaaetanga_āpukapuka: deed of agreement
+  whakawahinga: anointing, coronation
+  hare: {proper: Harry}
+  mātene: {proper: Martin}
+  tenetahi: {proper: Ngāi Tahu chief}
+  whakatipu_kai: food production
+  toharite: average
+  piharau: lamprey
+  tōtaranui: {proper: Queen Charlotte Sound}
+  arumoni: commerce
+  arotake: review
+  miraka: milk
+  rīhitia: leased
+  rapa: seek; rubber
+  papai: good (plural)
+  manga: branch; stream
+  wāhanga_tuarua: second part
+  ine: measure
+  takaparawhā: {check: true}
+  kakau: handle
+  papatahi: flat
+  eke_hōiho: ride a horse
+  pakihiwi: shoulder
+  tāwharau: shelter
+  hihiri: energetic
+  tatau_pounamu: lasting peace
+  kata: laugh
+  whakamomori: suicide; grieve
+  hihiko: energetic
+  memeha: weak, fade
+  in: in (English)
+  angaanga: skull
+  waipā: {proper: Waikato river}
+  autaia: {check: true}
+  tamatoa: {proper: youth group; warrior, name: Ngā Tamatoa}
+  kirihimete: Christmas
+  wāhia: broken
+  ruatepupuke: {proper: ancestor of carving}
+  ama: outrigger float
+  hōtera: hotel
+  kāwanatanga_reipa: Labour government
+  paihia: {proper: Bay of Islands town}
+  herewini: {proper: Selwyn}
+  makitānara: {proper: McDonald}
+  taoū: {proper: Northland iwi, name: Te Taoū}
+  ōmāhu: {proper: Hawke's Bay settlement}
+  tūtāmure: {proper: ancestor, check: true}
+  kōkiritanga: advance; campaign
+  keita: {proper: Kate}
+  kutikuti_hipi: shear sheep
+  katerina: {proper: Catherine}
+  tāhuhu_kōrero: history, narrative
+  ani: {proper: Annie}
+  hōne_tōia: {proper: Northland figure}
+  atua_wera: {proper: Ngāpuhi tohunga, name: Te Atua Wera}
+  taea_noatia: easily done
+  tumu_kōrero: historian
+  tapaa: {check: true}
+  hopu_manu: bird-catching
+  kerikeri: {proper: Northland town}
+  rarauhe: bracken fern
+  ngaronga: loss
+  hunga_whai_pānga: stakeholders
+  ruatōria: {proper: East Coast town}
+  ma: and others
+  auahatanga: creativity
+  ikeike: high
+  tohetohe: argue
+  paranihi: {proper: personal name, check: true}
+  kaupare: ward off
+  pūriri: pūriri tree
+  hauturu: {proper: Little Barrier Island}
+  ngoikore: weak
+  kōkōwai: red ochre
+  aranga: rising; resurrection
+  urupare: response
+  tanu: bury
+  waipoua: {proper: Northland forest}
+  rona: {proper: Rona and the moon}
+  heru: comb
+  waiata_rongonui: famous song
+  pūoro: music
+  tuawhitu: seventh
+  kaikauhau: preacher
+  kariri: cartridge
+  perehi: press
+  awamutu: {proper: Te Awamutu}
+  teko: {proper: place, name: Te Teko, check: true}
+  kauwhata: chart; frame
+  kīngi_tāwhiao: {proper: King Tāwhiao}
+  mangatāwhiri: {proper: 'Waikato stream (war boundary, 1863)'}
+  hui_ātau: annual meeting
+  ngāti_pūkeko: {proper: Bay of Plenty iwi}
+  kāre_kau: nothing at all
+  huanga: benefit
+  henare: {proper: Henry}
+  tukanga: process
+  tautau: bundle; hang
+  tunua: cooked
+  aka: vine, root
+  kina: sea urchin
+  whakapono_karaitiana: Christian faith
+  kaipāmu: farmer
+  akaroa: {proper: Akaroa}
+  āraiteuru: {proper: ancestral canoe}
+  tohu_kākahi: {proper: Parihaka prophet}
+  whakarerekē: change
+  kōti_matua: High Court
+  hāmiora: {proper: Samuel}
+  takahanga: breach
+  rito: inner shoot (of flax)
+  reti: {check: true}
+  hāmua: {proper: Wairarapa hapū, name: Ngāti Hāmua}
+  whāwhā: touch, handle
+  āwhā: storm
+  māhinaarangi: {proper: Tainui ancestor}
+  ōkahu: {proper: Ōrākei bay}
+  wheke: octopus
+  paeroa: {proper: Hauraki town}
+  aitangaahauiti: {proper: East Coast iwi, name: Te Aitanga-a-Hauiti}
+  tāroaroa: tall
+  kahukura: rainbow; =ancestor
+  apakura: {proper: ancestor}
+  whakamate: kill
+  ao_tūroa: world, natural world
+  ongaonga: nettle
+  wareware: forget
+  rongokako: {proper: personal name, check: true}
+  whakataki: introduce
+  tāua: {proper: ancestor, check: true}
+  whiro: {proper: god of evil}
+  waiata_tangi: lament
+  whakaora_tūroro: heal the sick
+  āta_titiro: examine closely
+  hiriwa: silver
+  whāngaia: fed
+  whakahīhī: proud, arrogant
+  ngangahau: lively
+  taura_whiri: {proper: Māori Language Commission, name: Te Taura Whiri}
+  hararei: holiday
+  taikaha: {check: true}
+  whiri: plait
+  kuru: strike; ?pendant
+  rei: whale tooth; ivory
+  pakiwaituhi: cartoon
+  kairangi: excellent; =?title
+  whakarau: captive
+  wūru: wool
+  kura_mīhana: mission school
+  mate_pukupuku: cancer
+  kōti_pīra: Court of Appeal
+  motu_whānui: nationwide
+  iti_noa_iho: only a little
+  pārongo: information
+  mōhaka: {proper: Hawke's Bay river}
+  ngāti_manawa: {proper: Bay of Plenty iwi}
+  ūpokooteika: {proper: place, check: true}
+  whakawhere: {english: coax, check: true}
+  mere_rikiriki: {proper: Parewanui prophet}
+  haihana: sergeant
+  whakariterite: organise
+  rēti: rent
+  tuini: {proper: singer}
+  uauatanga: difficulty
+  īngoa_kārangaranga: nickname
+  īhakara: {proper: personal name, check: true}
+  pirihimana_mau_pū: armed constabulary
+  riperata: {proper: Rebecca}
+  hōmai: give (to me)
+  whakakata: amusing
+  ānaha: {proper: ancestor, check: true}
+  wētere: {proper: personal name, check: true}
+  kerēhi: {proper: Grace}
+  wī_repa: {proper: personal name, check: true}
+  tio: oyster
+  kikī: stammer; full
+  rino: iron
+  pihi: sprout
+  whitinga: crossing; shining
+  paku_noa: only a little
+  whakamanatanga: authorisation
+  tauranga_ika: fishing ground
+  whakawākanga: court case, trial
+  tāmi: {check: true}
+  takotoranga: position
+  teka: lie, untrue; dart
+  wharepuni: sleeping house
+  whakamā: ashamed
+  ruanui: {proper: ancestor, check: true}
+  peke: jump
+  arahina: led
+  ahunga: direction
+  korokoro: throat
+  tipuna_taketake: original ancestor
+  aru: chase
+  kaukau: bathe, swim
+  pakiaka: root
+  tāhuhu: ridgepole
+  karapotia: surrounded
+  ao_hōu: modern world
+  rehua: {proper: star (Antares)}
+  maitai: metal
+  tarata: {proper: Rotorua's Pink Terraces, name: Ōtūkapuarangi}
+  huraina: uncovered
+  whakapuakina: declared
+  whakatauhia: decided
+  haeretanga: {english: travel, check: true}
+  whakarewa: launch, float
+  ahu_whakamua: progress
+  kaihoe: paddler
+  māhaki: humble
+  tuakiritanga_āiwi: {english: ethnic identity, check: true}
+  raro_anō_whakaatuhia: shown below
+  reimana: layman
+  whakapāha: apology
+  kooti_arikirangi: {proper: Ringatū founder, name: Te Kooti Arikirangi}
+  tauā: {check: true}
+  ngāti_mahuta: {proper: Waikato hapū}
+  whakaekengia: attacked
+  kīngi_korokī: {proper: King Korokī}
+  pāhotanga: broadcasting
+  mea_tāpuke: burial
+  manukura: leader; chief
+  kaitirotiro: inspector
+  pārete: {proper: personal name, check: true}
+  ina_koa: especially
+  kaikauwhau: preacher
+  ōna_mōhiotanga: his/her knowledge
+  wini: win
+  matamata: {proper: Waikato town}
+  whakahaungia: ordered
+  hikapuhi: {proper: personal name, check: true}
+  eruera_tirikātene: {proper: politician}
+  tāke_kurī: dog tax
+  mē: if
+  hāpimana: {proper: personal name, check: true}
+  maimoa: {check: true}
+  papakura: {proper: Auckland town; Guide Mākereti}
+  whakarerekētanga: change
+  tātari: analyse
+  otiia: but
+  whānauāapanui: {proper: East Coast iwi, name: Te Whānau-ā-Apanui}
+  hauwarea: {english: invalid, check: true}
+  riki: small; onion
+  waia: accustomed
+  mokemoke: lonely
+  tē_taea: cannot
+  waiōmio: {proper: place, check: true}
+  tātai_whakapapa: genealogy
+  ngāti_tamaterā: {proper: Hauraki iwi}
+  tāpuketia: buried
+  tumeke: startled
+  tāmia: oppress
+  ono_marama: six months
+  hahau: strike
+  nehunga: burial
+  whakatere_waka: navigation
+  karawhiua: beaten
+  kūititanga: narrows
+  tātā: bail (water)
+  tōpūtanga: organisation
+  pāka: park
+  karawhiu: strike hard
+  ngāti_pūkenga: {proper: Bay of Plenty iwi}
+  hoari: sword
+  kaipōti: voter
+  mangu: black
+  hāhi_karaitiana: Christian church
+  rāwāhi: overseas
+  pāpāho: media
+  tūwhare: {proper: Ngāpuhi chief, name: Te Tūwhare}
+  anā: there!
+  whakahōnore: honour
+  moeraki: {proper: Otago settlement}
+  hone: {proper: John}
+  aowera: {proper: personal name, check: true}
+  manahi: {proper: personal name, check: true}
+  rewharewha: influenza
+  hai_mema: as a member
+  taupua: temporary
+  korowha: golf
+  tohu_paetahi: degree
+  ngākau_pono: sincere, faithful
+  pure: cleansing rite
+  ngare: kin, extended family
+  tūranganuiarua: {proper: personal name, check: true}
+  rangitāhau: {proper: Taranaki battle site}
+  nuka: {proper: personal name, check: true}
+  niupepa_reo_māori: Māori-language newspaper
+  hia_mano: how many thousands
+  tapawhā: square; rectangle
+  tahā: gourd vessel
+  tuitui: sew
+  hia_rau: how many hundreds
+  ahi_kā: occupation rights (keeping fires burning)
+  rahinga: {english: 'size, extent', check: true}
+  taiepa: fence, wall
+  rōre: lord
+  māra_kūmara: kūmara garden
+  whakaingoa: name
+  hāngai_pū: directly relevant
+  hī_ake: fish up (as Māui did)
+  takirua: in pairs
+  kapo: snatch; flash
+  whiriwhiringa: negotiation
+  whakapā: touch, contact
+  hikitia: lifted
+  tāpaetanga: submission
+  wairere: {proper: place, check: true}
+  awahou: {proper: place, check: true}
+  matapihi: window
+  homai: give (to me)
+  pōtaka: spinning top
+  pūeru: clothing
+  ruapehu: {proper: central volcano}
+  were: were (English)
+  wairaka: {proper: Mataatua ancestor}
+  āpiti: add; gorge
+  ngāi_tara: {proper: Wellington iwi}
+  ōnewa: stone club; dark stone
+  ira_tangata: human life
+  tāwhaki: {proper: hero of legend}
+  ngāti_rangiwewehi: {proper: Rotorua iwi}
+  poronīhia: Polynesia
+  whakamarumaru: shelter
+  aku: my (plural)
+  tūroa: {proper: personal name, check: true}
+  manako: desire, hope
+  horonga: fall (of a pā)
+  pākia: struck
+  papa_tākaro: playing field
+  tātua: belt
+  kitea_nuitia: widely seen
+  toi_whakaari: drama, theatre
+  kāwhena: coffin
+  tautohetia: disputed
+  new: new (English)
+  pakarutanga_mai: outbreak (of war)
+  whakawhānau_tamariki: childbirth; midwifery
+  mekemeke: boxing
+  waihīrere: {proper: performance group, check: true}
+  rangahautanga: research
+  kaiwhakaū: confirmer; ?(uncertain)
+  ōtorohanga: {proper: King Country town}
+  heuheu_tūkino: {proper: Ngāti Tūwharetoa chief, name: Te Heuheu Tūkino}
+  taumārere: {proper: place, check: true}
+  putaputa: emerge; holes
+  parekuratia: slaughtered
+  hepi: {proper: personal name, check: true}
+  motunui: {proper: Taranaki battle site}
+  pukerangiora: {proper: Taranaki pā and battle site}
+  punanga: refuge
+  hahaupōro: hockey
+  whakaaengia: agreed
+  tohunga_tā_moko: tattoo expert
+  hei_kaiwhakauru: as a candidate
+  hineipaketia: {proper: Hawke's Bay leader}
+  houkāmau: {proper: East Coast leader}
+  ānaua: {proper: personal name, check: true}
+  hanataua: {proper: personal name, check: true}
+  minarapa: {proper: personal name, check: true}
+  moheni: magazine
+  haurongo: biography
+  heihei: chicken
+  whīwhiwhi: complex
+  ruarua_noa: only a few
+  whakarerea: abandoned
+  pukuriri: angry
+  takahuri: {check: true}
+  pirau: rotten
+  tamahau_mahupuku: {proper: Wairarapa leader}
+  huhuti: pluck
+  nukutawhiti: {proper: captain of Māmari canoe}
+  tāneatua: {proper: Mataatua ancestor; Bay of Plenty town}
+  kiwa: {proper: ancestor; ocean guardian}
+  mākereti_papakura: {proper: guide and scholar}
+  ruamano: {proper: (uncertain), check: true}
+  waihou: {proper: Hauraki river}
+  whakanohoia: appointed
+  hunga_rangatahi: young people
+  whakapaparanga: {english: layers, check: true}
+  pine_taiapa: {proper: master carver}
+  ō_mātou: our (plural, not you)
+  wanganui: {proper: Wanganui}
+  whakakāhore: reject
+  hā: breath
+  hui_whakanui: celebration
+  whakatakotohia: set out
+  whakatauira: model
+  tūmū: {proper: Hawke's Bay pā}
+  pīhanga: {proper: mountain maiden of legend}
+  heipū: {check: true}
+  wāpu: wharf
+  whakararuraru: disturb
+  whiriwhiria: debated
+  whakaatuhia: shown
+  haora: hour
+  waihangahia: constructed
+  hāpua: {english: lagoon, check: true}
+  taumāhekeheke: sports competition
+  herenga: tie, bond
+  raupatuhia: confiscated
+  waari: ward
+  rōpū_nāhinara: National Party
+  motukā: car
+  tereina: train
+  haurangi: drunk
+  koti: coat
+  tamarikitanga: childhood
+  pānui_pukapuka: read books
+  pakeketanga: adulthood
+  nohanga: {english: residence, check: true}
+  papakupu: dictionary
+  paraikete: blanket
+  pāhuatia: plundered
+  paura: gunpowder
+  hei_waha_kōrero: as spokesperson
+  rangihouhiri: {proper: Te Arawa ancestor}
+  tohu_whakamaharatanga: memorial
+  matakātea: {proper: personal name, check: true}
+  poananga: {proper: personal name, check: true}
+  haukotia: blocked
+  tamarau: {proper: ancestor, check: true}
+  petipeti: gamble
+  mōhio_whānuitia: widely known
+  manuao: man-of-war (warship)
+  rekoata: record
+  waha_kōrero: spokesperson
+  motokā: car
+  hautoa: brave
+  minitatanga: ministry (church)
+  auraki: mainstream
+  wāna: {check: true}
+  herekiekie: {proper: personal name, check: true}
+  reremoana: {proper: personal name, check: true}
+  uamairangi: {proper: personal name, check: true}
+  ngāti_hinepare: {proper: Hawke's Bay hapū}
+  turikatuku: {proper: wife of Hongi Hika}
+  hāre_hongi: {proper: personal name, check: true}
+  āporo: apple; =Absalom
+  hārata: {proper: Charlotte}
+  poropititanga: prophecy
+  rohu: {proper: ancestor, check: true}
+  ngāpora: {proper: Kīngitanga leader}
+  nēra: {check: true}
+  ngātapa: {proper: East Coast pā (1869)}
+  ēria: {proper: Eliza}
+  hānara: {proper: Hannah}
+  waitoa: {proper: personal name, check: true}
+  hōngere: channel
+  manu_tukutuku: kite
+  niu: niu (pole); New
+  puanga: Rigel (star)
+  taupōnuiatia: {proper: Lake Taupō, name: Taupō-nui-a-Tia}
+  paora: {proper: Paul}
+  piko: bend
+  ahuahu: {proper: place, check: true}
+  tamatāne: {proper: place, check: true}
+  kaikōmihana: commissioner
+  whangaokeno: {proper: place, check: true}
+  $: dollar ($)
+  puare: opening
+  whakairi: hang
+  kāhakina: carried off
+  ngira: needle
+  tohutohungia: instructed
+  whāngāpē: {proper: Northland harbour}
+  whakauta: inland, landward
+  pūkōrero: orator
+  kikokiko: flesh; physical
+  whakawehe: divide
+  kakara: scent
+  hineahuone: {proper: first woman}
+  ahatia: whatever happens
+  kanga: curse
+  pūkeke: able, skilled
+  titi: peg
+  kainoho: resident, tenant
+  kaiwhakarite: organiser
+  paepae: threshold; speakers' bench
+  maumaharatanga: memorial
+  whakahekenga: descent
+  toa_takitini: {proper: newspaper, name: Te Toa Takitini}
+  tohatoha: distribute
+  toha: share out
+  tonuhia: {check: true}
+  taiwhanga_toi: art gallery
+  whakakaupapa: establish policy
+  uepū: team, unit
+  mōkete: mortgage
+  kīngi_hōri: {proper: King George}
+  hahua: exhume
+  maaka: {proper: Mark}
+  taratoa: {proper: personal name, check: true}
+  rangiotū: {proper: personal name, check: true}
+  pene_taka: {proper: personal name, check: true}
+  rangitīaria: {proper: personal name, check: true}
+  whakamāoritia: translated into Māori
+  reiwhati: {proper: personal name, check: true}
+  kaiwhakauru: candidate
+  whakapā_atu: contact
+  kōmihana_uiui: commission of inquiry
+  kaiwhakataetae: competitor
+  hore_kau: none at all
+  hīnota: synod
+  aronui: knowledge
+  takohatia: given
+  rore: lord
+  īngoa_iriiri: baptismal name
+  popo: {check: true}
+  aitū: {proper: personal name, check: true}
+  meha: {proper: personal name, check: true}
+  tumutara: {proper: personal name, check: true}
+  hopere: {proper: Hopere}
+  āria: concept, idea
+  tāmaki_paenga_hira: {proper: Auckland Museum}
+  maro: apron; firm
+  pipiri: June
+  haratua: May
+  pāmu_miraka_kau: dairy farm
+  paingia: liked
+  whakamoe: {proper: ancestor, check: true}
+  nohonga: residence
+  moemoe: sleep
+  tōhē: {proper: Far North ancestor}
+  tīkapa: {proper: Hauraki Gulf, name: Tīkapa Moana}
+  rangirua: confused
+  takahitanga: breach
+  whakamahana: warm up
+  whaipara_tangata: archaeology
+  rangihoua: {proper: Bay of Islands mission site}
+  hoea: paddled
+  māmari: {proper: ancestral canoe}
+  houmaitawhiti: {proper: Te Arawa ancestor}
+  waitomo: {proper: caves; town}
+  puāwai: blossom
+  waimā: {proper: Hokianga valley}
+  mōtatau: {proper: place, check: true}
+  māwhera: {proper: Greymouth}
+  haumaru: safe
+  kārearea: falcon
+  upoko: head; chapter
+  tu: stand (no macron)
+  naomia: seized
+  whakarākai: adorn
+  ōna_pūmanawa: his/her talents
+  tāpiritia: added
+  whatinga: breaking
+  pokea: overgrown
+  āta_tirohia: examined closely
+  haumia: {proper: god of wild food}
+  tētē: figurehead
+  koru: koru (scroll pattern)
+  maringi: spill
+  kereama: {proper: Graham}
+  kohaina: given
+  ngāti_toarangatira: {proper: Ngāti Toa}
+  puhiwahine: {proper: Ngāti Tūwharetoa composer}
+  poata: {proper: personal name, check: true}
+  make: make (English)
+  moumou: waste
+  ruawharo: {proper: Tākitimu tohunga}
+  aratakina: guided
+  rōpū_paionia: Pioneer Battalion
+  māhita: master; teacher
+  rorohiko: computer
+  whakawhitiwhiti_whakaaro: exchange ideas
+  tāina: younger siblings
+  rōpū_rangatahi: youth group
+  ihi: power, charisma
+  horopaki: context
+  tūtūā: low-born
+  whakahētanga_hoko_whenua: opposition to land sales
+  kura_māhita: teachers' college
+  tama_mātāmua: eldest son
+  hēni_materoa: {proper: personal name, check: true}
+  whakahētia: opposed
+  tautōhito: expert
+  kairaranga: weaver
+  reiti: rate
+  whakawākia: tried (in court)
+  māoritanga: Māori culture
+  maioha: {proper: personal name, check: true}
+  tata_paunga: late (in a period)
+  karaihe: glass
+  okataina: {proper: Rotorua lake}
+  kaniātakirau: {proper: personal name, check: true}
+  poukai: Kīngitanga gathering
+  aokapurangi: {proper: Te Arawa woman of legend}
+  korou: {proper: personal name, check: true}
+  karaitiana_takamoana: {proper: Hawke's Bay politician}
+  hēnare_tomoana: {proper: Hawke's Bay politician}
+  rangitaamo: {proper: personal name, check: true}
+  tāmairangi: {proper: Ngāti Ira woman leader}
+  pakipūmeka: documentary
+  panonitanga: change
+  unuhia: withdrawn
+  kōpura: seed kūmara
+  kūaha: doorway
+  pūpū: periwinkle
+  whakatō_kai: plant food
+  hae: jealous; ?(uncertain)
+  whakararo: downwards
+  pīhopa_herewini: {proper: Whanganui chief}
+  patupatua: beaten
+  parauri: brown
+  maharatanga: memory
+  tararua: {proper: range of mountains}
+  parapara: {check: true}
+  patupatu: {check: true}
+  whakatūngia: {english: established, check: true}
+  matiu_rata: {proper: politician}
+  tetahi: a, one (no macron)
+  tūwatawata: stockade
+  maire: maire tree
+  kaupeka: season; branch
+  wharau: shelter, shed
+  paku_iho: a little smaller
+  kiekie: kiekie vine
+  whakangaro: destroy
+  kaumātuatanga: old age
+  toitehuatahi: {proper: ancestor, check: true}
+  huarere: weather
+  pōkia: {check: true}
+  purotu: handsome
+  rāhera: {proper: Rachel}
+  ōna_makawe: his/her hair
+  rarohenga: underworld
+  kēnana: {proper: Kenana}
+  whakautua: answered
+  pou_haki: flagstaff
+  rohenga: boundary
+  polynesian: Polynesian (English)
+  mataara: vigilant
+  umuroa: {proper: place, check: true}
+  tahitia: swept
+  wairewa: {proper: Lake Forsyth}
+  hoki_whakamuri: go back
+  ō_rātou_tīpuna: their ancestors
+  tekau_mā_iwa: nineteen
+  whakairohia: carved
+  wairua_auaha: creative spirit
+  whakahiato: compile
+  pahī: {proper: place, check: true}
+  urungi: steering paddle
+  tipa: {proper: personal name, check: true}
+  tuwheratanga: openness
+  home: home (English)
+  whakarerekētia: changed
+  hīra: {check: true}
+  ihowā: Jehovah
+  whānuitanga: breadth
+  hīmene: hymn
+  whitiorongomai: {proper: Parihaka prophet, name: Te Whiti o Rongomai}
+  pēpi: baby
+  kaiwhakaari: actor
+  ōpera: opera
+  atamira: stage
+  mātai: study, -ology
+  pākihiwhakatekatekaawaitaha: {proper: Canterbury Plains}
+  katikati: {proper: Bay of Plenty town}
+  taipari: {proper: personal name, check: true}
+  tukumana: {proper: personal name, check: true}
+  pakangatia: fought
+  rangitukia: {proper: East Coast settlement}
+  rotomahana: {proper: Rotorua lake}
+  hohoro: hasty
+  hineitūrama: {proper: personal name, check: true}
+  itari: Italy
+  huatahi: only child
+  rangapū: partnership
+  āpiha_toko: welfare officer
+  mīria: {proper: Miriam}
+  kiti: {proper: Kitty}
+  piriniha: prince
+  wirihana: {proper: Wilson}
+  whakatapu: make sacred
+  mārenatia: married
+  whakapāpā: set off
+  tāhiwi: {proper: personal name, check: true}
+  whakaurunga: inclusion
+  whakaparahako: scorn
+  pou_kara: flagpole
+  ākuanei_pea: {english: perhaps soon, check: true}
+  mākere: {proper: personal name, check: true}
+  tirikātene: {proper: Tirikātene family}
+  kakapi: {proper: personal name, check: true}
+  wharetutu: {proper: personal name, check: true}
+  nākahi: {proper: serpent god of Papahurihia, name: Te Nākahi}
+  pātete: {proper: personal name, check: true}
+  kaiwhakataki: presenter
+  pātaka_kai: food storehouse
+  whakamātauria: tested
+  moana_uriuri: deep sea
+  pērātia: done thus
+  rarahi: large (plural)
+  raupō: bulrush
+  kākahi: freshwater mussel
+  tāmure: snapper
+  hīkina: lifted
+  whakanikoniko: decorate
+  tokerau: north
+  kaupapa_ahuwhenua: farming scheme
+  ranei: or (no macron)
+  kikorangi: blue
+  koro: old man; =?personal name
+  torotoro_haere: travel about
+  uia: asked
+  kuhuna: {check: true}
+  whakakeke: rebel
+  pēhia: pressed
+  arotahi: focus
+  pāpaku: shallow
+  tūhuratia: discovered
+  porowhita: circle
+  pakipaki: clap; =?personal name
+  tūkinotanga: abuse, mistreatment
+  rāwaho: outsider
+  pakupaku_noa: very small
+  karu: eye
+  pīpīwharauroa: shining cuckoo; =newspaper title
+  nānā: look after
+  ngāti_ranginui: {proper: Tauranga iwi}
+  korikori: move, wriggle
+  angitū: success
+  tautohea: disputed
+  witi_ihimaera: {proper: novelist}
+  ngati: (tribe) descendants of (no macron)
+  pirinoa: {proper: place, check: true}
+  tarea: {check: true}
+  hunaia: hidden
+  tou: buttocks; ?(uncertain)
+  hiranga: excellence
+  paewai: {proper: personal name, check: true}
+  wāwāhia: broken up
+  tuia: sewn
+  katinga: {check: true}
+  tekaumārua: the Twelve (apostles)
+  hauraro: {check: true}
+  tūrangi: {proper: Taupō town}
+  werawera: sweat; =?(myth)
+  hautaka: journal
+  poutini_ngāi_tahu: {proper: West Coast Ngāi Tahu}
+  wharekura: school of learning; secondary school
+  koutu: {proper: place, check: true}
+  hainahia: signed
+  mate_manawa: heart disease
+  whakakorenga: cancellation
+  we: we (English)
+  pitoone_petone: {proper: Petone, name: Pito-one}
+  whakaputahia: published
+  poronihia_tata: near Polynesia
+  tiketike: lofty
+  uriohau: {proper: Kaipara iwi, name: Te Uri-o-Hau}
+  rumaki: plant, bury
+  takanga: occurrence; ?(uncertain)
+  āpihai: {proper: personal name, check: true}
+  rukupō: {proper: carver, name: Raharuhi Rukupō}
+  niu_tireni: {proper: New Zealand}
+  manawapā: reluctant
+  ngāpiki: {proper: personal name, check: true}
+  taumutu: {proper: Canterbury settlement}
+  tokoiwa: nine (people)
+  waipukurau: {proper: Hawke's Bay town}
+  ure: {proper: ancestor; penis, check: true}
+  wera_hauraki: {proper: hapū, check: true}
+  waipatu: {proper: Hawke's Bay marae}
+  kōhurutia: murdered
+  ito: object of revenge
+  wākana_völkner: {proper: missionary, name: Völkner}
+  urutomo: invade
+  peti: {proper: Betty}
+  kereme: claim
+  puni_kōkiri: {proper: Ministry of Māori Development, name: Te Puni Kōkiri}
+  tinitini: very many
+  komiti_tohutohu: advisory committee
+  anā_kē: {check: true}
+  kairīpoata: reporter
+  erangi: rather
+  whakahāwea: disparage
+  kirimina: contract
+  ākuanei: soon
+  hīpango: {proper: Whanganui chief}
+  tareahi: {proper: personal name, check: true}
+  takamoana: {proper: Hawke's Bay leader}
+  tarapīpipi: {proper: personal name, check: true}
+  whakarauora: revive
+  marutūāhu: {proper: Hauraki ancestor}
+  moko_kauae: chin tattoo
+  tuini_ngāwai: {proper: composer}
+  mahuru: September
+  tahito: ancient
+  poutūterangi: March
+  moutere_ririki: small islands
+  ipo: sweetheart
+  ōku: my (plural)
+  makuru: abundant
+  pukepuke: hills
+  whakatōngia: planted
+  raweke: meddle
+  tapuae: footstep
+  whakahāngai: align
+  kono: small basket
+  aitanga: descendants
+  anuanu: ugly
+  mōunu: bait
+  ngāti_rāhiri: {proper: Te Āti Awa hapū}
+  ruapekapeka: {proper: Northland pā (1846)}
+  ngaruroro: {proper: Hawke's Bay river}
+  kōnae: file
+  koinā: that's it
+  kahutiaterangi: {proper: Paikea's name}
+  neherā: ancient times
+  ahurewa: sacred place
+  poho: chest
+  papatipu: ancestral (rūnanga)
+  taurapa: sternpost
+  mahuika: {proper: goddess of fire}
+  korimako: bellbird
+  nohinohi: small; little one
+  tui: sew
+  tope: cut down
+  manu_aute: kite
+  tamariki_tokorima: five children
+  ahumoni: finance
+  whakahere: offering
+  whai_kiko: substantial
+  tohia: performed tohi rite
+  hineteiwaiwa: {proper: goddess of childbirth}
+  whakarewaina: launched
+  whakaterāwhiti: eastward
+  kāuta: cookhouse
+  meneti: minute
+  pāhau: beard
+  torutoru: few
+  hoahoanga: design; architecture
+  huritau: anniversary, birthday
+  waihangatanga: {check: true}
+  nekenga: movement
+  pita_pereiha: {proper: Peter Fraser}
+  kārangaranga: related (groups)
+  raupapa: order, sequence
+  rōpū_poronihiana: Polynesian Society
+  mōtītī: {proper: Bay of Plenty island}
+  māreikura: high-born woman
+  pīkau: carry on back
+  raharuhi_rukupō: {proper: carver}
+  mokopuna_tuarua: great-grandchild
+  tūria: {proper: personal name, check: true}
+  kaituku: submitter
+  tāwai: mock; beech tree
+  kaihū: {proper: Northland river}
+  kohimarama: {proper: Auckland suburb (1860 conference)}
+  aweawe: {proper: personal name, check: true}
+  hūnga: {proper: place, check: true}
+  hoani_waititi: {proper: Auckland marae}
+  rota: {proper: personal name, check: true}
+  rika: {proper: personal name, check: true}
+  amohau: {proper: personal name, check: true}
+  whakataetaetanga: competition
+  māhorahora: widespread
+  whakaūngia: confirmed
+  koaea: choir
+  rēnata_kawepō: {proper: Hawke's Bay chief}
+  tukunga_iho: result
+  piipi: {check: true}
+  mōnita: {proper: personal name, check: true}
+  horotiu: {proper: Waikato place}
+  hāmi: {check: true}
+  rangiuia: {proper: personal name, check: true}
+  rongonga: {proper: personal name, check: true}
+  rehutai: {proper: personal name, check: true}
+  whakanoa: make noa (remove tapu)
+  rangiipāia: {proper: ancestor, check: true}
+  ngāti_koura: {proper: Northland hapū}
+  whānau_pani: bereaved family
+  whakataupuka: {proper: Ngāi Tahu chief}
+  tamahore: {proper: ancestor, check: true}
+  topeora: {proper: Ngāti Toa woman leader}
+  ororongo: audio recording
+  moka: tip; =?place
+  ahuone: horticulture
+  pōhā: kelp bag
+  ururua: overgrown
+  whakatōkia: planted
+  kohitātea: January
+  kōaro: upside down
+  miriona_heketea: million hectares
+  hātepe: process
+  raorao: plain
+  tō_rātou_tipuna: their ancestor
+  porou: {proper: ancestor, check: true}
+  wairaweke: {proper: personal name, check: true}
+  ātuhi: {check: true}
+  ōnoke: {proper: Lake Ōnoke}
+  aurere: {proper: place, check: true}
+  kāwanatanga_rīpera: Liberal government
+  puihi: bush
+  mohoao: wild
+  mataora: {proper: ancestor of tattoo}
+  hoa_tauwhāinga: opponent
+  waipapa: {proper: place, check: true}
+  rakataura: {proper: Tainui tohunga}
+  tūturutia: confirmed
+  kōrari: flax stalk
+  whakapōrearea: harass
+  puna_wai: spring of water
+  pekapeka: bat
+  haehae: scar; lacerate
+  hōhonutanga: depth
+  kaipānui: reader
+  whakatinanatanga: implementation
+  tēhea: which
+  aranga_ake: {english: revival, check: true}
+  rīpene: tape, ribbon
+  takarangi: {proper: personal name, check: true}
+  whakamaru: shelter
+  whāngaihia: fed
+  reihana: {proper: personal name, check: true}
+  tāheke: waterfall
+  piu: skip; swing
+  nihoniho: {proper: personal name, check: true}
+  rangiriri: {proper: 'Waikato battle site, 1863'}
+  mahinga_toi: artwork
+  rua_mano: two thousand
+  pahemo: pass away
+  ōna_tungāne: her brothers
+  taipua: {proper: personal name, check: true}
+  maheni: magazine
+  mango: shark; ?(uncertain)
+  rawa_hao_ika: fishing assets
+  taimana: diamond
+  tutunui: {proper: Tinirau's pet whale}
+  perohuka: {proper: personal name, check: true}
+  whakawāteatia: cleared
+  hapanihi: Japan
+  roanga_ake: longer
+  pirinihi: prince
+  taraiwa: drive
+  kōtimana: Scotland
+  reihi: race
+  taituarā: supporter
+  school: school (English)
+  tāruru_nui: glossary
+  maumaharatia: remembered
+  tākina: recited
+  tūruki: {proper: personal name, check: true}
+  whakawhiua: oppressed
+  wharekahika: {proper: Hicks Bay}
+  whatihua: {proper: Tainui ancestor}
+  ngutuotemanu: {proper: Taranaki battle site}
+  kaiwhiriwhiri: negotiator
+  huataki: {check: true}
+  haowhenua: {proper: Kāpiti battle site}
+  whakapuaka: {check: true}
+  tūheitia: {proper: personal name, check: true}
+  mahitahi: collaborate
+  ōrau_noa_iho: only percent
+  wira: {proper: Will}
+  tuaruatia: repeated
+  whakahauhautia: encouraged
+  kāti_koa: jubilee
+  taetae_ake: arrive at
+  mate_ohorere: sudden death
+  tēina: younger siblings
+  atamai: clever
+  tuhituhia: written
+  whakawhānuitia: expanded
+  whakakapia: replaced
+  ruki_kawiti: {proper: personal name, check: true}
+  pirimi: {proper: personal name, check: true}
+  kōhine: girl
+  pōrere: {proper: 'Taupō battle site, 1869'}
+  pāpāhia: {proper: personal name, check: true}
+  ōraukawa: {proper: personal name, check: true}
+  āperahama_taonui: {proper: Northland prophet}
+  whakawhānautanga: birth
+  ōtene_pītau: {proper: personal name, check: true}
+  rangi_topeora: {proper: Ngāti Toa leader}
+  eruini: {proper: personal name, check: true}
+  mahuki: {proper: personal name, check: true}
+  porotēhi: protest
+  kotahi_mano: one thousand
+  paopao: {english: crush (fern root), check: true}
+  mimiti: dry up
+  tāhere: bird snare
+  ngakia: avenged
+  horahia: spread out
+  mōkena_kōhere: {proper: East Coast leader}
+  tapuika: {proper: Bay of Plenty iwi}
+  tākiwira: {proper: place, check: true}
+  pōhutukawa: pōhutukawa tree
+  taitapu: {proper: place, check: true}
+  whakatakotoranga: setting out
+  ahipara: {proper: Northland settlement}
+  hauwhā: quarter
+  hurihuri: turn around
+  marewa: {proper: star, check: true}
+  karoro: black-backed gull
+  wana: shoot; vigour
+  uwha: female (animal)
+  kāta: cart
+  pāpara: {check: true}
+  pirita: supplejack
+  takaroa: delay
+  ruia: sown
+  kahikatea: kahikatea tree
+  pito_raki: northern end
+  mātāpuna: source
+  mohi_tūrei: {proper: East Coast leader}
+  waitākere: {proper: Auckland ranges}
+  hihi: sunbeam; stitchbird
+  whakaorangia: saved
+  heuheu_tūkino_ii: {proper: Te Heuheu Tūkino II, name: Te Heuheu}
+  whaiāipo: sweetheart
+  tāhū: {proper: ancestor}
+  pākeke: shoot (plant)
+  tāne_mahuta: {proper: god of the forest}
+  hōhā: bored, fed up
+  whea: where (no macron)
+  whakaaraara: rouse
+  whakaroto: inland
+  whakahemohemo: {check: true}
+  kihikihi: {proper: Waikato settlement}
+  whio: blue duck
+  ngārehu: charcoal
+  aoake: next day
+  rimurapa: bull kelp
+  kōrerotanga: speaking
+  kapohia: snatched
+  karapoti: surround
+  hērangi: {proper: Te Puea's family}
+  karaehe: class
+  hīanga: {english: 'mischief, deceit', check: true}
+  harakoa: joyful
+  takatakahi: trample
+  ate: liver
+  whakakao: collect
+  hia_kē: how much
+  kōwhaiwhai: painted scroll patterns
+  miha: mass
+  kānata: Canada
+  whakararu: hinder
+  kaunihera_whiriwhiri: Executive Council
+  hōrana: {proper: Holland}
+  tō_rātou_hokinga: their return
+  taipakeke: adult
+  reorua: bilingual
+  tino_rawe: excellent
+  manakohia: desired
+  waiataāringa: action song
+  kawerauamaki: {proper: Auckland iwi, name: Kawerau-ā-Maki}
+  tā_hōri_kerei: {proper: Sir George Grey}
+  māhuhukiterangi: {proper: ancestral canoe, name: Māhuhu-ki-te-rangi}
+  ngāwari_noa: quite easy
+  haukitūranga: {proper: meeting house carved by Raharuhi Rukupō, name: Te Hau-ki-Tūranga}
+  kaingākautia: valued
+  kokoti: cut off
+  kōmihana_roera: Royal Commission
+  mautaranui: {proper: personal name, check: true}
+  kimihia: sought
+  wete: untie
+  ngāti_rongomaiwahine: {proper: Māhia iwi}
+  peeti: {proper: personal name, check: true}
+  whakatekau: tithe
+  pākōwhai: {proper: Hawke's Bay settlement}
+  board: board (English)
+  urutau: adapt
+  hanganga_hou: restructuring
+  porotū: {check: true}
+  ākenehi: {proper: Agnes}
+  heremia: {proper: Jeremiah}
+  whakarae: {check: true}
+  kauhanga_riri: battlefield
+  wharekauri_arā: {proper: Chatham Islands, name: Wharekauri}
+  tāpukena: {english: buried, check: true}
+  hata: {proper: personal name, check: true}
+  atirau: {proper: personal name, check: true}
+  meatanga: {english: doing, check: true}
+  rāwene: {proper: Hokianga town}
+  hōia_mōrehu: returned soldiers
+  arohaina: loved
+  ōna_tēina: his/her younger siblings
+  pereki: brick
+  hūtana: {proper: Hudson}
+  pēraka: {check: true}
+  kai_waipiro: drinker
+  haukāinga: home people
+  tamariki_tokowhā: four children
+  hōkī: hockey
+  tene: {proper: personal name, check: true}
+  pahikore: {proper: personal name, check: true}
+  tohu_whakahōnore: honour, award
+  hinematioro: {proper: East Coast woman leader}
+  kāenga: home
+  matutaera: {proper: King Tāwhiao (earlier name)}
+  hemonga: death
+  kupu_whakaari: prophetic saying
+  mihikitekapua: {proper: Te Arawa composer}
+  pātiti: hatchet
+  maharaia: {check: true}
+  mātāpono_tiriti: Treaty principles
+  wai_ngārahu: {english: ink (for tattoo), check: true}

@@ -82,3 +82,11 @@ stages:
     numbers: outputs/themes/te-ara-tsne-candidates
     min_size: 5
     top_words: 15
+
+  # ----------------------------------------------------------- translations
+
+  build_translations:
+    layout: web/public/data/te-ara-tsne.csv
+    spec: translations/te-ara-tsne.yaml               # English for every word; drafted, see its header
+    output: web/public/data/te-ara-tsne.translations.json
+    numbers: outputs/translations/te-ara-tsne
