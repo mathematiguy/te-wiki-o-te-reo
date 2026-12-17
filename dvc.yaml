@@ -150,3 +150,32 @@ stages:
     outs:
       - ${stages.cluster_candidates.numbers}:
           cache: false
+
+  # ------------------------------------------------------------------ reports
+  # The numbers the pipeline report prints (reports/pipeline/, compiled by `make reports`): the
+  # source text, what the 2018 notebooks printed, this pipeline's counts, and the published layouts.
+  pipeline_numbers:
+    cmd: >-
+      python3 -m pumotomoto.stages.pipeline_numbers
+      --source ${stages.clean_te_ara.source}
+      --cleaning-notebook notebooks/cleaning-te-ara.ipynb
+      --language-model-notebook notebooks/te_ara_language_model.ipynb
+      --metrics metrics/te-ara
+      --sentences ${stages.phrases.output}
+      --model ${stages.word2vec.output}
+      --layout ${stages.layouts.tsne_output}
+      --layout ${stages.layouts.umap_output}
+      --output outputs/pipeline
+    deps:
+      - pumotomoto/stages/pipeline_numbers.py
+      - ${stages.clean_te_ara.source}
+      - notebooks/cleaning-te-ara.ipynb
+      - notebooks/te_ara_language_model.ipynb
+      - metrics/te-ara
+      - ${stages.phrases.output}
+      - ${stages.word2vec.output}
+      - ${stages.layouts.tsne_output}
+      - ${stages.layouts.umap_output}
+    outs:
+      - outputs/pipeline:
+          cache: false

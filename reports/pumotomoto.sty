@@ -39,6 +39,19 @@
 \setlength{\emergencystretch}{3em}
 \RequirePackage[skip=6pt plus 2pt]{parskip}
 
+% ---- Pipeline diagrams: stage boxes and arrows (as in ocrreport.sty)
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\tikzset{
+  stage/.style={draw=accent, fill=zone, rounded corners=2pt, font=\sffamily\small,
+    align=center, inner sep=4pt, minimum height=7mm},
+  data/.style={draw=muted, fill=white, font=\sffamily\small, align=center, inner sep=4pt,
+    minimum height=7mm},
+  frozen/.style={stage, dashed, fill=white},
+  flow/.style={-{Stealth[length=2mm]}, draw=muted, thick},
+  note/.style={font=\sffamily\scriptsize, text=muted, align=center},
+}
+
 % ---- Code and paths: underscores print as-is in text; \file breaks long paths anywhere
 \RequirePackage[strings]{underscore}
 \RequirePackage{xurl}

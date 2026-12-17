@@ -249,3 +249,56 @@ stages:
       hash: md5
       md5: 6477fe21a1451bbc144a82f6e3db4cf9
       size: 144719
+  pipeline_numbers:
+    cmd: python3 -m pumotomoto.stages.pipeline_numbers --source 
+      sources/teara-mi-content.txt --cleaning-notebook 
+      notebooks/cleaning-te-ara.ipynb --language-model-notebook 
+      notebooks/te_ara_language_model.ipynb --metrics metrics/te-ara --sentences
+      data/te-ara/trigram-sentences.txt --model models/te-ara --layout 
+      web/public/data/te-ara-tsne.csv --layout web/public/data/te-ara-umap.csv 
+      --output outputs/pipeline
+    deps:
+    - path: data/te-ara/trigram-sentences.txt
+      hash: md5
+      md5: 6c6b125135064b14617c5a4f8049e43f
+      size: 8055730
+    - path: metrics/te-ara
+      hash: md5
+      md5: b63f3a1aa8d149bcb98ba4f92e76abda.dir
+      size: 380
+      nfiles: 3
+    - path: models/te-ara
+      hash: md5
+      md5: 61182ea0a33e1d0d03dddcf33a799b24.dir
+      size: 2960961
+      nfiles: 1
+    - path: notebooks/cleaning-te-ara.ipynb
+      hash: md5
+      md5: e9e6d1a167ee96523e4eeb511996f358
+      size: 16569
+    - path: notebooks/te_ara_language_model.ipynb
+      hash: md5
+      md5: f3ebe277fa211bca12da75508c0cc5c3
+      size: 2682437
+    - path: pumotomoto/stages/pipeline_numbers.py
+      hash: md5
+      md5: cb902e88b28c96ad070efb77d55455e7
+      size: 6134
+    - path: sources/teara-mi-content.txt
+      hash: md5
+      md5: 39bb5583d443ea295080494cf16ef82c
+      size: 9308826
+    - path: web/public/data/te-ara-tsne.csv
+      hash: md5
+      md5: 8e13cfe7f6051c264f804541cbbdf5db
+      size: 151213
+    - path: web/public/data/te-ara-umap.csv
+      hash: md5
+      md5: 6477fe21a1451bbc144a82f6e3db4cf9
+      size: 144719
+    outs:
+    - path: outputs/pipeline
+      hash: md5
+      md5: ef7711c54f088145a6807d6e022b5e85.dir
+      size: 1838
+      nfiles: 1

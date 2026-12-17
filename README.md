@@ -47,6 +47,10 @@ sources/teara-mi-content.txt
                                                            └─ cluster_candidates
 ```
 
+`reports/pipeline/2026-12-17.tex` (compiled with `make reports`) describes the whole pipeline:
+every stage, what it reads and writes, where its data lives, and how it compares with the 2018
+notebooks. Its numbers come from the `pipeline_numbers` stage.
+
 **Word vectors and layouts.** The stages `clean_te_ara`, `phrases`, `word2vec` and `layouts`
 are the 2018 notebooks in `notebooks/` written as pipeline stages (code in `pumotomoto/`):
 Te Ara's Māori-language text is split into sentences, stripped of page markers, URLs, English

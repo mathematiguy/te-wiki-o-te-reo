@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage{pumotomoto}
+\usepackage{pmnumbers}
+
+% Every number, parameter and path below is printed by Python (reports/values.py): numbers from the DVC outputs
+% outputs/pipeline/ (pipeline_numbers stage) and outputs/themes/ (theme stages), and the stage list from dvc.yaml
+% and params.yaml as they are. Build: make repro && make reports.
+\begin{pycode}
+PN = N["pipeline"]
+SRC, NB, PL, LY = PN["source"], PN["notebook"], PN["pipeline"], PN["layouts"]
+T = N["themes/te-ara-tsne"]
+C = N["themes/te-ara-tsne-candidates"]
+TSNE, UMAP = LY["te-ara-tsne"], LY["te-ara-umap"]
+STAGES = stages()
+
+
+def fp(p):
+    """A path printed from Python (\\file cannot take one): code font, breakable after slashes."""
+    return r"\code{" + tex(p).replace("/", r"/\allowbreak{}") + "}"
+
+
+def paths(ps):
+    return ", ".join(fp(p) for p in ps) or r"\textcolor{muted}{—}"
+
+
+def stage_table():
+    print(r"{\small")
+    print(r"\begin{longtable}{@{}P{3.3cm}P{5.9cm}P{6.5cm}@{}}")
+    print(r"\caption{The stages, from \file{dvc.yaml} with \file{params.yaml}'s values filled in.}\label{tab:stages}\\")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Stage & \sffamily\bfseries Reads & \sffamily\bfseries Writes \\")
+    print(r"\midrule\endhead")
+    for s in STAGES:
+        code_file = s["module"].replace(".", "/") + ".py"
+        reads = [d for d in s["deps"] if d != code_file]
+        writes = [fp(p) + ("" if git else r"\,\textsuperscript{\textcolor{accent}{c}}")
+                  for p, git in s["outs"]] + [fp(m) for m in s["metrics"]]
+        name = code(s["name"]) + (r"\newline\textcolor{muted}{\footnotesize frozen}" if s["frozen"] else "")
+        print(rf"{name} & {paths(reads)} & {', '.join(writes)} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}}")
+
+
+def compare_table():
+    rows = [
+        ("Characters in the source", NB["characters"], PL["clean"]["characters"]),
+        (r"Pages (``\#\#\# New article'' lines)", NB["articles"], SRC["articles"]),
+        ("Sentences after splitting", NB["sentences"], PL["clean"]["sentences"]),
+        ("Sentences without the page lines", NB["after_dropping_markers"], PL["clean"]["after_dropping_markers"]),
+        ("English word types found", NB["english_word_types"], PL["clean"]["english_word_types"]),
+        ("English word tokens found", NB["english_word_tokens"], PL["clean"]["english_word_tokens"]),
+        (r"Occurrences of \emph{te} after phrases", NB["te_count"], PL["te_count"]),
+        ("Words in the vocabulary (the map)", TSNE["words"], PL["word2vec"]["vocabulary"]),
+    ]
+    print(r"\begin{longtable}{@{}P{7.2cm}rrr@{}}")
+    print(r"\toprule")
+    print(r"\sffamily\bfseries Count & \sffamily\bfseries 2018 notebook & \sffamily\bfseries This pipeline "
+          r"& \sffamily\bfseries Difference \\")
+    print(r"\midrule")
+    for label, a, b in rows:
+        d = b - a
+        sign = "+" if d > 0 else r"\ensuremath{-}"
+        diff = "same" if d == 0 else f"{sign}{n(abs(d))} ({sign}{pct(abs(d) / a, 2)}\\%)"
+        print(rf"{label} & {n(a)} & {n(b)} & {diff} \\")
+    print(r"\bottomrule")
+    print(r"\end{longtable}")
+
+
+def param_list(dotted, keys=None):
+    p = param(dotted)
+    items = [(k, v) for k, v in p.items() if (keys is None or k in keys) and not isinstance(v, dict)]
+    return ", ".join(rf"\code{{{tex(k)}}}~{tex(v)}" for k, v in items)
+\end{pycode}
+
+\title{The DVC pipeline, end to end}
+\date{17 December 2026 \quad·\quad \file{dvc.yaml} as of this date; numbers from the stages' outputs}
+\lede{How Pūmotomoto's map is made: from Te Ara's Māori-language text to word vectors, the 2D layouts the map
+shows, and its themes. What each stage of \file{dvc.yaml} does, what it reads and writes, where its data lives,
+and how it compares with the 2018 notebooks it replaces.}
+
+\begin{document}
+\makereporttitle
+
+\begin{kpis}{4}
+\kpi{\py{n(len(STAGES))}}{stages in \file{dvc.yaml}}
+\kpi{\py{n(SRC["articles"])}}{Te Ara pages read}
+\kpi{\py{n(TSNE["words"])}}{words on the map}
+\kpi{\py{n(T["themes_count"])}}{themes, \py{n(T["reviewed"])} names reviewed}
+\end{kpis}
+
+\begin{headline}
+The pipeline reruns the 2018 notebooks as DVC stages, but the map itself is not rebuilt. The \code{layouts}
+stage is \textbf{frozen}: its outputs are the t-SNE and UMAP layouts from the original 2018 run, recorded in
+\file{dvc.lock} with \code{dvc commit}. Everything after it (the themes) is built from those layouts; everything
+before it reproduces the notebooks with today's libraries, closely but not exactly
+(section~\ref{sec:notebooks}).
+\end{headline}
+
+\section*{The flow at a glance}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={minimum width=3.6cm}]
+\node[data] (src) at (0, 0) {Te Ara, Māori pages\\\footnotesize\file{sources/teara-mi-content.txt}};
+\node[stage] (clean) at (0, -1.3) {\code{clean_te_ara}\\\footnotesize sentences, no English};
+\node[stage] (phr) at (0, -2.6) {\code{phrases}\\\footnotesize bigrams, then trigrams};
+\node[stage] (w2v) at (0, -3.9) {\code{word2vec}\\\footnotesize skip-gram vectors};
+\node[frozen] (lay) at (0, -5.2) {\code{layouts} (frozen)\\\footnotesize t-SNE and UMAP, 2018};
+\node[data] (nb) at (-5, -1.3) {2018 notebooks\\\footnotesize\file{notebooks/*.ipynb}};
+\node[stage] (pn) at (-5, -2.6) {\code{pipeline_numbers}\\\footnotesize this report's numbers};
+\node[stage] (bt) at (-2.3, -6.7) {\code{build_themes}\\\footnotesize themes for the map};
+\node[stage] (cc) at (2.3, -6.7) {\code{cluster_candidates}\\\footnotesize every cluster};
+\node[data] (web) at (-2.3, -8.2) {the web app\\\footnotesize\file{web/public/data/}};
+\node[data] (spec) at (2.3, -8.2) {theme names\\\footnotesize\file{themes/te-ara-tsne.yaml}};
+\draw[flow] (src) -- (clean);
+\draw[flow] (clean) -- (phr);
+\draw[flow] (phr) -- (w2v);
+\draw[flow, dashed] (w2v) -- (lay);
+\draw[flow] (lay) -- (bt);
+\draw[flow] (lay) -- (cc);
+\draw[flow] (spec) -- (cc);
+\draw[flow] (spec) -- (bt);
+\draw[flow] (bt) -- (web);
+\draw[flow] (lay.west) -| (-4.6, -8.2) -- (web.west);
+\draw[flow] (nb) -- (pn);
+\draw[flow] (w2v.west) -| (pn.south);
+\end{tikzpicture}
+\caption{The stages (filled boxes) and what they read and write (white boxes). The dashed arrow and box: the
+layouts stage is frozen, so its 2018 outputs are kept rather than rebuilt from the vectors.}
+\end{figure}
+
+\section{Inputs the pipeline does not make}
+
+\begin{description}[style=nextline]
+\item[\file{sources/teara-mi-content.txt}] The Māori-language pages of Te Ara, the Encyclopedia of New Zealand:
+  \py{n(SRC["characters"])} characters (\py{n(SRC["bytes"])} bytes in UTF-8) in \py{n(SRC["articles"])} pages, each
+  starting with a \code{\#\#\# New article} line and its URL. It is the text the 2018 notebooks used (the same
+  character count) and is copied from \file{data/corpus/te-ara.txt} in the controlled-generation-for-ocr project.
+  Tracked by DVC (\file{sources/teara-mi-content.txt.dvc}); there is no DVC remote yet, so a new machine needs it
+  copied in. Licensed by Manatū Taonga Ministry for Culture and Heritage under CC BY-NC 3.0 NZ.
+\item[\file{nga-kupu/}] Te Hiku Media's \code{taumahi} package, which \code{clean_te_ara} uses to find English
+  words. Git records it only as a submodule whose repository (\code{TeHikuMedia/nga-kupu}) is no longer public, so
+  a fresh clone gets an empty folder: the copy on this machine is the only one. The stage lists
+  \file{nga-kupu/taumahi/__init__.py} as an input, so DVC notices if it changes.
+\item[\file{themes/te-ara-tsne.yaml}] The themes: each theme's te reo Māori and English names, review status and
+  notes, and the clusters it is made of, named by seed words. Written by hand (the names drafted by Claude, to be
+  reviewed); \file{reports/themes/te-ara-tsne.tex} is the document for reviewing them.
+\item[\file{web/public/data/niupepa.csv}] The Niupepa layout, which the web app can also load. It predates this
+  pipeline and how it was made is not recorded; no stage builds it.
+\end{description}
+
+\section{The stages}
+
+Table~\ref{tab:stages} lists every stage in \file{dvc.yaml}, in order, with what it reads (besides its own code
+in \file{pumotomoto/stages/}) and writes. Outputs marked \textsuperscript{\textcolor{accent}{c}} live in the DVC
+cache; the rest are committed to git (\code{cache: false}), so the site and the reports build from a plain clone.
+
+\begin{pycode}
+stage_table()
+\end{pycode}
+
+\subsection{Word vectors and layouts}
+
+These four stages are \file{notebooks/cleaning-te-ara.ipynb} and \file{notebooks/te_ara_language_model.ipynb},
+written as code in \file{pumotomoto/}. Their settings are the notebooks'; where the notebooks relied on a
+library's defaults (gensim~3.5, scikit-learn~0.19, umap-learn~0.3 in 2018), \file{params.yaml} spells the values
+out, because today's defaults differ.
+
+\paragraph{\code{clean_te_ara}} Splits each line into sentences (NLTK's \code{sent_tokenize}), drops the
+\code{\#\#\# New article} lines and every sentence containing one of the pages' URLs, then finds English words
+with \code{taumahi.kupu_pākehā} over the whole corpus, ignoring macrons. Each sentence is lowercased, stripped of
+punctuation, of those English words and of digits, and kept if anything is left:
+\py{n(PL["clean"]["cleaned_sentences"])} sentences, written to \py{fp(param("stages.clean_te_ara.output"))}.
+The notebook removed English words with one large regular expression, which took \py{tex(NB["english_removal_wall_time"])}
+on many cores; dropping whitespace-separated tokens that are in the English word set gives the same result in
+seconds. (The notebook also tried writing numbers out as Māori words, then removed digits instead; the pipeline
+removes them, as the notebook's output did.)
+
+\paragraph{\code{phrases}} Joins word pairs that occur together more than chance would suggest into single
+tokens (\emph{tai rāwhiti} becomes \code{tai_rāwhiti}) with gensim's \code{Phrases}, twice, so phrases of up to
+four words form: \py{param_list("stages.phrases", ["min_count", "threshold"])}. The result has
+\py{n(PL["phrases"]["tokens"])} tokens of \py{n(PL["phrases"]["types"])} types, \py{n(PL["phrases"]["phrase_types"])}
+of them phrases.
+
+\paragraph{\code{word2vec}} Trains skip-gram word2vec on the phrase-joined sentences:
+\py{param_list("stages.word2vec", ["vector_size", "window", "min_count", "sg"])}. Like the notebook it trains
+\py{param("stages.word2vec.initial_epochs")} epochs and then \py{param("stages.word2vec.extra_epochs")} more.
+Unlike the notebook it is deterministic: one worker thread, \code{seed}~\py{param("stages.word2vec.seed")}, and a
+fixed \code{PYTHONHASHSEED} in the analysis container. Words seen at least
+\py{param("stages.word2vec.min_count")} times make the vocabulary: \py{n(PL["word2vec"]["vocabulary"])} words.
+
+\paragraph{\code{layouts} (frozen)} Describes each word by its row of the cosine-similarity matrix (its similarity
+to every other word) and projects those rows to two dimensions with t-SNE and with UMAP, writing the CSVs the web
+app loads: \code{word}, \code{x_coord}, \code{y_coord}, \code{word_count} and \code{rank}. t-SNE settings:
+\py{param_list("stages.layouts.tsne")}. UMAP: \py{param_list("stages.layouts.umap")}. The stage is frozen, and
+its outputs are the 2018 layouts (\py{n(TSNE["words"])} words each); see section~\ref{sec:frozen}.
+
+\subsection{Themes}
+
+\paragraph{\code{build_themes}} Re-derives every theme in \file{themes/te-ara-tsne.yaml} from the t-SNE layout:
+a theme is one or more clusters, each ``the cluster containing \emph{seed} in pass \emph{P}'', from
+\py{n(len(T["passes"]))} DBSCAN passes over the 2D coordinates (\file{params.yaml},
+\code{stages.build_themes.passes}). It checks that no theme is wider than \py{T["checks"]["max_extent"]} of the
+map, that no theme's outline takes in more than \py{n(T["checks"]["max_swallowed"])} words of another, and that
+no two themes share a word, and fails otherwise. It writes the themes JSON the web app loads and the numbers of
+the review document: \py{n(T["themes_count"])} themes covering \py{n(T["themed_words"])} of
+\py{n(T["words"])} words (\py{pct(T["themed_words"] / T["words"])}\%).
+
+\paragraph{\code{cluster_candidates}} Lists every cluster of every pass with at least \py{n(C["min_size"])} words,
+used by a theme or not: the worksheet for finding new themes (\file{reports/themes/te-ara-tsne-candidates.tex}).
+
+\subsection{Reports}
+
+\paragraph{\code{pipeline_numbers}} Collects this report's numbers: the source text's size, what the 2018
+notebooks printed when they were run (parsed from the outputs saved in the \file{.ipynb} files, not retyped), the
+counts the vector stages wrote to \file{metrics/te-ara/}, and the published layouts.
+
+\Needspace{16\baselineskip}
+\section{Against the 2018 notebooks}\label{sec:notebooks}
+
+\begin{pycode}
+compare_table()
+\end{pycode}
+
+The cleaning matches the notebook closely: the same English words are found, and the sentence counts differ by
+\py{pct((PL["clean"]["sentences"] - NB["sentences"]) / NB["sentences"], 1)}\%, most likely because NLTK's sentence
+splitter has changed since 2018. The vocabulary differs by \py{n(abs(TSNE["words"] - PL["word2vec"]["vocabulary"]))}
+words, and \py{n(TSNE["shared_with_pipeline"])} of the map's \py{n(TSNE["words"])} words are in this pipeline's
+vocabulary: words near the \py{param("stages.word2vec.min_count")}-occurrence cut-off, and phrases (which depend
+on corpus-wide counts), fall on different sides of it.
+
+The published map's word counts are the notebook's (\emph{te}: \py{n(TSNE["top_count"])} in the CSV,
+\py{n(NB["te_count"])} printed by the notebook), not this pipeline's.
+
+\section{Why \code{layouts} is frozen}\label{sec:frozen}
+
+t-SNE and UMAP are random, the 2018 notebook set no seed, and the libraries and the vectors underneath have all
+changed since; rerunning the stage makes a different map. The map, its tour and its themes are built on the 2018
+layout, so the stage is frozen and its outputs, \py{fp(param("stages.layouts.tsne_output"))} and
+\py{fp(param("stages.layouts.umap_output"))}, were recorded as they are with \code{dvc commit}.
+\code{dvc status} does not check a frozen stage's inputs, and \code{make repro} never runs it.
+
+To make a new layout on purpose: \code{dvc unfreeze layouts}, then \code{make repro}. That rewrites both CSVs and
+reruns the theme stages on the new layout, where many seeds will name different clusters; the themes then need
+curating again.
+
+\section{Where things live}
+
+\begin{description}[style=nextline]
+\item[In git] Code, \file{dvc.yaml}, \file{params.yaml}, \file{dvc.lock}, the theme spec, the layouts and themes
+  JSON the web app loads, the stage metrics (\file{metrics/}) and the reports' numbers (\file{outputs/}).
+\item[In the DVC cache only] The source text (\file{sources/teara-mi-content.txt}) and the stages' intermediate files: \py{paths([p for s in STAGES for p, git in s["outs"] if not git])}.
+  There is no DVC remote yet, so these exist only on this machine. Adding one (\code{dvc remote add}) and running
+  \code{dvc push} would let another machine fetch them with \code{dvc pull}.
+\item[Not kept] Report PDFs (\code{make reports} remakes them) and LaTeX's build files.
+\end{description}
+
+\section{Containers and commands}
+
+Each kind of work has its own Docker image; the makefile runs every command in the right one, as the current
+user, with the repository mounted at \file{/code}.
+
+\begin{description}[style=nextline]
+\item[Analysis (\file{containers/analysis.Dockerfile})] Python~3.12 with DVC, gensim, NLTK (with its sentence
+  tokenizer data), scikit-learn, umap-learn and \code{taumahi}'s dependencies, all pinned in
+  \file{containers/requirements-analysis.txt}. \code{make analysis-docker} builds it; \code{make repro} runs the
+  pipeline, \code{make dvc-status} shows what is out of date, \code{make analysis-test} runs the tests.
+\item[LaTeX (\file{containers/latex.Dockerfile})] TeX Live with LuaLaTeX, PythonTeX, and DVC; a Docker version of
+  controlled-generation-for-ocr's \file{Singularity.latex}. \code{make latex-docker} builds it; \code{make reports}
+  compiles every report whose source or numbers changed.
+\item[Web (\file{web/Dockerfile})] Node for the Svelte front end: \code{make web-dev}, \code{web-build},
+  \code{web-test}.
+\end{description}
+
+\section{Pitfalls}
+
+\begin{itemize}
+\item \textbf{Determinism of \code{word2vec}.} Python randomises string hashing per process, which changes
+  gensim's vocabulary order and so the vectors; the analysis container fixes \code{PYTHONHASHSEED}. More worker
+  threads would train faster but not reproducibly.
+\item \textbf{Running as your own user.} The containers run as the host user, who has no entry in the image's
+  \file{/etc/passwd}; DVC then fails (\code{getpwuid(): uid not found}) unless \code{USER} and \code{LOGNAME} are
+  set, which the makefile does. UMAP's numba needs a writable cache, set by \code{NUMBA_CACHE_DIR}.
+\item \textbf{\code{taumahi}'s warnings.} Importing it prints \code{SyntaxWarning}s about old-style escapes in its
+  regular expressions. They are harmless; the cleaning code silences them.
+\item \textbf{No remote, no submodule.} A fresh clone has neither the source text nor \file{nga-kupu/}; until
+  both have a home, only this machine can rerun the vector stages. The themes and reports run anywhere.
+\end{itemize}
+
+\provenance
+
+\end{document}

@@ -12,7 +12,11 @@ container has both).
 
 Formatters (each returns LaTeX): n integer, f fixed decimals, pct share as a percentage (no % sign).
 Text: tex escapes, word prints a vocabulary word (phrase tokens with spaces), code, inline (`spans` as code).
+
+The pipeline's definition: P is params.yaml; stages() lists dvc.yaml's stages with their commands, inputs
+and outputs resolved (${...} filled in from params.yaml), so a report describes the pipeline as it is.
 """
+import re
 import json
 from pathlib import Path
 
@@ -58,6 +62,58 @@ class Numbers:
 
 
 N = Numbers()
+
+
+# ---- the pipeline's definition (dvc.yaml, params.yaml)
+
+P = yaml.safe_load((REPO / "params.yaml").read_text(encoding="utf-8"))
+
+
+def param(dotted):
+    """A value from params.yaml: param("stages.word2vec.window") -> 5."""
+    value = P
+    for key in dotted.split("."):
+        value = value[key]
+    return value
+
+
+def resolve(text):
+    """Fill dvc.yaml's ${stages.x.y} references from params.yaml."""
+    return re.sub(r"\$\{([^}]+)\}", lambda m: str(param(m.group(1).strip())), str(text))
+
+
+def _entries(items):
+    """dvc.yaml outs/metrics: plain paths or {path: {cache: false}}, as (path, options)."""
+    for item in items or []:
+        if isinstance(item, dict):
+            (path, opts), = item.items()
+            yield resolve(path), opts or {}
+        else:
+            yield resolve(item), {}
+
+
+def stages():
+    """dvc.yaml's stages, in order, resolved: name, cmd, module, deps, outs [(path, in_git)], metrics, frozen."""
+    spec = yaml.safe_load((REPO / "dvc.yaml").read_text(encoding="utf-8"))["stages"]
+    out = []
+    for name, st in spec.items():
+        cmd = " ".join(resolve(st["cmd"]).split())
+        m = re.search(r"-m (\S+)", cmd)
+        out.append({
+            "name": name,
+            "cmd": cmd,
+            "module": m.group(1) if m else "",
+            "deps": [resolve(d) for d in st.get("deps", [])],
+            "params": st.get("params", []),
+            "outs": [(path, opts.get("cache", True) is False) for path, opts in _entries(st.get("outs"))],
+            "metrics": [path for path, _ in _entries(st.get("metrics"))],
+            "frozen": bool(st.get("frozen")),
+        })
+    return out
+
+
+def stage(name):
+    return next(s for s in stages() if s["name"] == name)
 
 
 # ---- numbers

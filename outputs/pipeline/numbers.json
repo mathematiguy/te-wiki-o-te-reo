@@ -1,0 +1,86 @@
+{
+ "stage": "pipeline_numbers",
+ "sources": [
+  "sources/teara-mi-content.txt",
+  "notebooks/cleaning-te-ara.ipynb",
+  "notebooks/te_ara_language_model.ipynb",
+  "metrics/te-ara",
+  "data/te-ara/trigram-sentences.txt",
+  "models/te-ara",
+  "web/public/data/te-ara-tsne.csv",
+  "web/public/data/te-ara-umap.csv"
+ ],
+ "numbers": {
+  "source": {
+   "path": "sources/teara-mi-content.txt",
+   "characters": 8873533,
+   "bytes": 9308826,
+   "articles": 5407
+  },
+  "notebook": {
+   "characters": 8873533,
+   "sentences": 109617,
+   "articles": 5407,
+   "after_dropping_markers": 104210,
+   "urls": 5411,
+   "english_word_types": 7348,
+   "english_word_tokens": 38806,
+   "te_count": 188333,
+   "english_removal_wall_time": "21min 7s",
+   "tsne_wall_time": "7min 36s"
+  },
+  "pipeline": {
+   "clean": {
+    "characters": 8873533,
+    "sentences": 109870,
+    "after_dropping_markers": 104463,
+    "after_dropping_urls": 99052,
+    "english_word_types": 7348,
+    "english_word_tokens": 38810,
+    "cleaned_sentences": 98475
+   },
+   "phrases": {
+    "sentences": 98475,
+    "tokens": 1592434,
+    "types": 21931,
+    "phrase_types": 1401
+   },
+   "word2vec": {
+    "vocabulary": 3554,
+    "corpus_sentences": 98475,
+    "corpus_words": 1592434
+   },
+   "te_count": 187592
+  },
+  "layouts": {
+   "te-ara-tsne": {
+    "path": "web/public/data/te-ara-tsne.csv",
+    "words": 3560,
+    "columns": [
+     "word",
+     "x_coord",
+     "y_coord",
+     "word_count",
+     "rank"
+    ],
+    "top_word": "te",
+    "top_count": 188333,
+    "shared_with_pipeline": 3516
+   },
+   "te-ara-umap": {
+    "path": "web/public/data/te-ara-umap.csv",
+    "words": 3560,
+    "columns": [
+     "word",
+     "x_coord",
+     "y_coord",
+     "word_count",
+     "rank"
+    ],
+    "top_word": "te",
+    "top_count": 188333,
+    "shared_with_pipeline": 3516
+   }
+  }
+ }
+}

@@ -45,3 +45,21 @@ def test_theme_numbers_exist_for_the_reports():
     T = values.N["themes/te-ara-tsne"]
     assert T["themes_count"] == len(T["themes"])
     assert T["themed_words"] == sum(len(t["words"]) for t in T["themes"])
+
+
+def test_resolve_fills_params():
+    assert values.resolve("--window ${stages.word2vec.window}") == f"--window {values.param('stages.word2vec.window')}"
+
+
+def test_stages_match_dvc_yaml():
+    stages = {s["name"]: s for s in values.stages()}
+    assert stages["layouts"]["frozen"] and not stages["word2vec"]["frozen"]
+    assert stages["word2vec"]["module"] == "pumotomoto.stages.word2vec"
+    assert "${" not in " ".join(s["cmd"] + " ".join(s["deps"]) for s in stages.values())
+    assert (values.param("stages.layouts.tsne_output"), True) in stages["layouts"]["outs"]
+
+
+def test_pipeline_numbers_match_metrics():
+    PN = values.N["pipeline"]
+    assert PN["pipeline"]["clean"]["characters"] == PN["source"]["characters"]
+    assert PN["notebook"]["te_count"] == PN["layouts"]["te-ara-tsne"]["top_count"]
