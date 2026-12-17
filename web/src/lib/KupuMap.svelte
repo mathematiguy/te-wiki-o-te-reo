@@ -284,22 +284,6 @@
     ctx.strokeStyle = 'rgba(255, 210, 120, 0.9)';
     ctx.stroke();
 
-    // Highlight rings for hover and selection.
-    for (const k of [hovered, selected]) {
-      if (!k) continue;
-      const [sx, sy] = toScreen(k);
-      const r = radius(k.count);
-      ctx.beginPath();
-      ctx.arc(sx, sy, r, 0, Math.PI * 2);
-      ctx.fillStyle = colourFor(k, items.length);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
-      ctx.lineWidth = k === selected ? 2 : 1.5;
-      ctx.strokeStyle = k === selected ? '#fff' : 'rgba(255,255,255,0.7)';
-      ctx.stroke();
-    }
-
     // Labels: most frequent first, skipping any that would overlap.
     const forced: LabelCandidate[] = [];
     for (const k of [selected, hovered]) {
@@ -312,6 +296,8 @@
         ? Math.min(1, Math.max(0, (transform.k - WORD_LABELS_FROM) / (WORD_LABELS_FULL - WORD_LABELS_FROM)))
         : 1;
     const alwaysLabelled = new Set<Kupu>(highlight);
+    // The hovered and selected words are drawn last, in front of the theme names.
+    const focus = new Set<Kupu>([selected, hovered].filter((k): k is Kupu => k !== null));
     function* candidates(): Generator<LabelCandidate> {
       for (const k of highlight) {
         const [x, y] = toScreen(k);
@@ -343,7 +329,7 @@
       ctx.lineWidth = emphasis ? 4 : 3;
       ctx.fillStyle = '#fff';
       for (const b of labelBoxes) {
-        if (b.emphasis !== emphasis) continue;
+        if (b.emphasis !== emphasis || focus.has(b.item)) continue;
         ctx.globalAlpha = emphasis || alwaysLabelled.has(b.item) ? 1 : wordAlpha;
         ctx.strokeText(b.item.label, b.x, b.y);
         ctx.fillText(b.item.label, b.x, b.y);
@@ -367,6 +353,30 @@
       ctx.fillText(b.theme.name, b.x, b.y + 0.5);
     }
     ctx.textAlign = 'start';
+
+    // The hovered and selected words in front of everything: dot, ring and label (hovered on top).
+    for (const k of [selected, hovered]) {
+      if (!k) continue;
+      const [sx, sy] = toScreen(k);
+      const r = radius(k.count);
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = colourFor(k, items.length);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
+      ctx.lineWidth = k === selected ? 2 : 1.5;
+      ctx.strokeStyle = k === selected ? '#fff' : 'rgba(255,255,255,0.7)';
+      ctx.stroke();
+      const b = labelBoxes.find((l) => l.item === k);
+      if (!b) continue;
+      ctx.font = font(b.emphasis);
+      ctx.lineWidth = b.emphasis ? 4 : 3;
+      ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+      ctx.fillStyle = '#fff';
+      ctx.strokeText(b.item.label, b.x, b.y);
+      ctx.fillText(b.item.label, b.x, b.y);
+    }
   }
 
   function pickTheme(px: number, py: number): Theme | null {
