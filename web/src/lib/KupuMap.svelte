@@ -15,7 +15,6 @@
     selected,
     highlight = [],
     themes = [],
-    showThemes = true,
     activeTheme = null,
     onselect,
     onthemeselect = () => {},
@@ -26,7 +25,6 @@
     highlight?: Kupu[];
     themes?: Theme[];
     /** Draw every theme's outline and name (the active theme is always drawn). */
-    showThemes?: boolean;
     activeTheme?: Theme | null;
     onselect: (k: Kupu | null) => void;
     onthemeselect?: (t: Theme) => void;
@@ -154,7 +152,7 @@
    * then larger themes, skipping any that would overlap.
    */
   function drawThemes(s: number, ox: number, oy: number): ThemeBox[] {
-    const visible = showThemes ? themes : activeTheme ? [activeTheme] : [];
+    const visible = themes;
     if (visible.length === 0) return [];
     const order = [...visible].sort(
       (a, b) => Number(b === activeTheme) - Number(a === activeTheme) || b.members.length - a.members.length,
@@ -293,7 +291,7 @@
       forced.push({ item: k, x, y, r: radius(k.count) + 3 });
     }
     const wordAlpha =
-      showThemes && themes.length
+      themes.length
         ? Math.min(1, Math.max(0, (transform.k - WORD_LABELS_FROM) / (WORD_LABELS_FULL - WORD_LABELS_FROM)))
         : 1;
     const alwaysLabelled = new Set<Kupu>(highlight);
@@ -497,7 +495,6 @@
     void selected;
     void highlight;
     void themes;
-    void showThemes;
     void activeTheme;
     schedule();
   });

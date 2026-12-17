@@ -54,13 +54,23 @@
     active = 0;
   }
 
+  function clear() {
+    value = '';
+    open = false;
+    input.focus();
+  }
+
   export function focus() {
     input.focus();
     input.select();
   }
 </script>
 
-<div class="search" role="search">
+<div class="search" class:open={open && value.trim()} role="search">
+  <svg class="glass" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M15.5 15.5 21 21" />
+  </svg>
   <input
     bind:this={input}
     bind:value
@@ -80,6 +90,13 @@
     aria-controls="search-results"
     aria-activedescendant={open && results[active] ? `result-${active}` : undefined}
   />
+  {#if value}
+    <button class="clear" onpointerdown={(e) => e.preventDefault()} onclick={clear} aria-label={T.search.clear}
+      >×</button
+    >
+  {:else}
+    <kbd class="hint" aria-hidden="true">/</kbd>
+  {/if}
   {#if open && value.trim()}
     <ul id="search-results" role="listbox">
       {#each results as k, i (k.word)}
@@ -110,37 +127,109 @@
     flex: 1;
     min-width: 0;
   }
+  .glass {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: #ffd278;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
   input {
     width: 100%;
     box-sizing: border-box;
-    padding: 10px 14px;
+    height: 48px;
+    padding: 0 44px 0 42px;
     font: inherit;
     font-size: 16px; /* ≥16px stops iOS zooming on focus */
     color: #fff;
-    background: #111;
-    border: 1px solid #444;
-    border-radius: 8px;
+    background: rgba(20, 20, 20, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
     outline: none;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+    appearance: none;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
   }
   input:focus {
-    border-color: #e05a47;
-    background: #1a1a1a;
+    border-color: rgba(255, 210, 120, 0.7);
+    box-shadow:
+      0 6px 24px rgba(0, 0, 0, 0.55),
+      0 0 0 3px rgba(255, 210, 120, 0.18);
+  }
+  .open input {
+    border-radius: 24px 24px 12px 12px;
   }
   input::placeholder {
+    color: #8d8d8d;
+  }
+  .clear,
+  .hint {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .clear {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    line-height: 1;
+    color: #aaa;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .clear:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .hint {
+    right: 14px;
+    padding: 2px 7px;
+    font: inherit;
+    font-size: 12px;
     color: #888;
+    border: 1px solid #444;
+    border-radius: 5px;
+    pointer-events: none;
+  }
+  input:focus ~ .hint {
+    display: none;
+  }
+  /* No keyboard shortcut to show on touch screens. */
+  @media (hover: none) {
+    .hint {
+      display: none;
+    }
   }
   ul {
     position: absolute;
-    top: calc(100% + 4px);
+    top: calc(100% + 6px);
     left: 0;
     right: 0;
     margin: 0;
-    padding: 4px;
+    padding: 6px;
     list-style: none;
-    background: #111;
-    border: 1px solid #444;
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    background: rgba(20, 20, 20, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     max-height: 60dvh;
     overflow-y: auto;
   }
@@ -148,15 +237,16 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 10px;
-    border-radius: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
     cursor: pointer;
   }
   li.active {
-    background: #2a2a2a;
+    background: rgba(255, 210, 120, 0.12);
   }
   .count {
     color: #888;
+    font-size: 14px;
     font-variant-numeric: tabular-nums;
   }
   .empty {

@@ -20,6 +20,9 @@ page:
   # Shown by search engines, not on the page
   description: An interactive visual dictionary of te reo Māori based on Te Ara Encyclopedia.
   loading: E uta ana… Loading
+  # The app's name in the bottom left; pressing it goes back to the whole map
+  wordmark: pūmotomoto
+  wordmark_screen_reader: Pūmotomoto – show the whole map
   # Read by screen readers in place of the map
   map_description: >-
     Pūmotomoto, a visual dictionary of te reo Māori. Drag to pan, scroll or pinch to zoom, tap a word to select it.
@@ -28,29 +31,28 @@ search:
   placeholder: Rapua he kupu · Search kupu
   no_matches: Kāore he kupu e hāngai ana · No matches
   screen_reader: Search for a word
+  clear: Clear the search
 
-# The buttons down the right-hand side. tooltip shows on hover; screen_reader is read aloud.
+# The buttons in the bottom right. label is shown beside the icon; screen_reader is read aloud.
 buttons:
   themes: Themes
   about:
-    tooltip: About Pūmotomoto
+    label: About
     screen_reader: About Pūmotomoto
   tour:
-    tooltip: Take the tour
+    label: Tour
     screen_reader: Take the tour
   zoom_in:
+    label: Zoom in
     screen_reader: Zoom in
   zoom_out:
+    label: Zoom out
     screen_reader: Zoom out
-  whole_map:
-    tooltip: Show whole map
-    screen_reader: Show whole map
 
 # The list that opens from the Themes button
 themes_list:
   heading: Ngā kaupapa
   heading_english: · Themes
-  show_on_map: Show themes on the map
   filter_placeholder: Filter themes or find a word’s theme
   filter_screen_reader: Filter themes
   no_matches: No themes match
@@ -171,8 +173,9 @@ tour:
 
     - title: Over to you
       body: >-
-        Use these buttons to zoom, or to zoom back out to the whole map.
-        ⓘ tells you more about the map and its sources, and ? replays this tour. Happy exploring!
+        Use these buttons to zoom in and out, and press pūmotomoto in the bottom left to go back
+        to the whole map. About tells you more about the map and its sources, and Tour replays
+        this tour. Happy exploring!
       placement: bottom
       target: controls
       overview: true

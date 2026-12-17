@@ -12,14 +12,11 @@
   import { TOUR_STEPS, markTourSeen, tourSeen, type TourStep } from './lib/tour';
   import { T, counts } from './lib/text.svelte';
 
-  const SHOW_THEMES_KEY = 'pumotomoto:show-themes';
-
   let corpusId = $state(DEFAULT_CORPUS.id);
   let items = $state.raw<Kupu[]>([]);
   let themes = $state.raw<Theme[]>([]);
   let selected = $state.raw<Kupu | null>(null);
   let activeTheme = $state.raw<Theme | null>(null);
-  let showThemes = $state(readShowThemes());
   let themePanelOpen = $state(false);
   let query = $state('');
   let loading = $state(true);
@@ -35,27 +32,11 @@
   // Ring and prioritise labels for the tour stop, or else the open theme.
   const highlight = $derived(tourHighlight.length ? tourHighlight : (activeTheme?.members ?? []));
 
-  function readShowThemes(): boolean {
-    try {
-      return localStorage.getItem(SHOW_THEMES_KEY) !== 'false';
-    } catch {
-      return true;
-    }
-  }
-
   // Counts for the {words}, {themes} and {themed_words} placeholders in the site's text.
   $effect(() => {
     counts.words = items.length;
     counts.themes = themes.length;
     counts.themed_words = themes.reduce((n, t) => n + t.members.length, 0);
-  });
-
-  $effect(() => {
-    try {
-      localStorage.setItem(SHOW_THEMES_KEY, String(showThemes));
-    } catch {
-      // storage unavailable: the setting just won't persist
-    }
   });
 
   /** URL hash holds the view so it can be shared: #c=te-ara-tsne&w=aroha&t=manu */
@@ -119,6 +100,14 @@
   function onMapSelect(k: Kupu | null) {
     if (!k && !selected && activeTheme) selectTheme(null);
     else select(k);
+  }
+
+  /** The name in the bottom left: back to the whole map, nothing selected. */
+  function resetScreen() {
+    themePanelOpen = false;
+    if (selected) select(null);
+    if (activeTheme) selectTheme(null);
+    map.resetView();
   }
 
   function startTour() {
@@ -203,7 +192,6 @@
     {selected}
     {highlight}
     {themes}
-    {showThemes}
     {activeTheme}
     onselect={onMapSelect}
     onthemeselect={(t) => selectTheme(t)}
@@ -213,40 +201,51 @@
     <div class="search-slot" data-tour="search">
       <Search bind:this={searchBox} bind:value={query} {items} onpick={select} />
     </div>
-    {#if themes.length}
-      <button
-        class="themes-button"
-        class:on={themePanelOpen}
-        onclick={() => (themePanelOpen = !themePanelOpen)}
-        aria-expanded={themePanelOpen}
-        data-tour="themes"
-      >
-        {T.buttons.themes}
-      </button>
-      {#if themePanelOpen}
-        <ThemePanel
-          {themes}
-          active={activeTheme}
-          bind:showThemes
-          onpick={(t) => selectTheme(t)}
-          onclose={() => (themePanelOpen = false)}
-        />
-      {/if}
-    {/if}
   </div>
 
-  <div class="controls" class:raised={(selected !== null || activeTheme !== null) && !touring} data-tour="controls">
-    <button onclick={() => about.open()} aria-label={T.buttons.about.screen_reader} title={T.buttons.about.tooltip}
-      >ⓘ</button
-    >
-    <button onclick={startTour} aria-label={T.buttons.tour.screen_reader} title={T.buttons.tour.tooltip}>?</button>
-    <button onclick={() => map.zoomBy(1.6)} aria-label={T.buttons.zoom_in.screen_reader}>+</button>
-    <button onclick={() => map.zoomBy(1 / 1.6)} aria-label={T.buttons.zoom_out.screen_reader}>−</button>
-    <button
-      onclick={() => map.resetView()}
-      aria-label={T.buttons.whole_map.screen_reader}
-      title={T.buttons.whole_map.tooltip}>⤢</button
-    >
+  {#if !selected && !(activeTheme && !touring)}
+    <button class="wordmark" onclick={resetScreen} aria-label={T.page.wordmark_screen_reader}>
+      {T.page.wordmark}
+    </button>
+  {/if}
+
+  <!-- The buttons in the bottom right, each with an icon and a short label from text.yaml. -->
+  <div class="controls" class:raised={(selected !== null || activeTheme !== null) && !touring}>
+    {#if themes.length}
+      <div class="themes-slot">
+        <button
+          class="themes-button"
+          class:on={themePanelOpen}
+          onclick={() => (themePanelOpen = !themePanelOpen)}
+          aria-expanded={themePanelOpen}
+          data-tour="themes"
+        >
+          <span class="icon" aria-hidden="true">◌</span>{T.buttons.themes}
+        </button>
+        {#if themePanelOpen}
+          <ThemePanel
+            {themes}
+            active={activeTheme}
+            onpick={(t) => selectTheme(t)}
+            onclose={() => (themePanelOpen = false)}
+          />
+        {/if}
+      </div>
+    {/if}
+    <div class="group" data-tour="controls">
+      <button onclick={() => about.open()} aria-label={T.buttons.about.screen_reader}
+        ><span class="icon" aria-hidden="true">ⓘ</span>{T.buttons.about.label}</button
+      >
+      <button onclick={startTour} aria-label={T.buttons.tour.screen_reader}
+        ><span class="icon" aria-hidden="true">?</span>{T.buttons.tour.label}</button
+      >
+      <button onclick={() => map.zoomBy(1.6)} aria-label={T.buttons.zoom_in.screen_reader}
+        ><span class="icon" aria-hidden="true">+</span>{T.buttons.zoom_in.label}</button
+      >
+      <button onclick={() => map.zoomBy(1 / 1.6)} aria-label={T.buttons.zoom_out.screen_reader}
+        ><span class="icon" aria-hidden="true">−</span>{T.buttons.zoom_out.label}</button
+      >
+    </div>
   </div>
 
   {#if selected}
@@ -280,30 +279,31 @@
     left: 12px;
     right: 12px;
     display: flex;
-    gap: 8px;
-    max-width: 520px;
+    max-width: 420px;
   }
   .search-slot {
     flex: 1;
     min-width: 0;
     display: flex;
   }
-  .themes-button {
-    flex: none;
-    padding: 0 14px;
+  .wordmark {
+    position: absolute;
+    left: 14px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 4px 6px;
     font: inherit;
-    font-size: 15px;
-    color: #eee;
-    background: #111;
-    border: 1px solid #444;
-    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ffd278;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    background: none;
+    border: none;
+    border-radius: 6px;
     cursor: pointer;
   }
-  .themes-button:hover,
-  .themes-button.on {
-    color: #fff;
-    background: #2a2418;
-    border-color: #6b5a36;
+  .wordmark:hover {
+    color: #ffe3a8;
   }
   .controls {
     position: absolute;
@@ -311,13 +311,28 @@
     bottom: calc(12px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .themes-slot {
+    position: relative;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
     gap: 6px;
   }
   .controls button {
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 6px;
+    font: inherit;
+    font-size: 14px;
     line-height: 1;
+    white-space: nowrap;
     color: #ddd;
     background: rgba(17, 17, 17, 0.94);
     border: 1px solid #444;
@@ -327,6 +342,28 @@
   .controls button:hover {
     color: #fff;
     background: #2a2a2a;
+  }
+  .icon {
+    flex: none;
+    width: 26px;
+    font-size: 20px;
+    text-align: center;
+    color: #bbb;
+  }
+  .controls .themes-button {
+    color: #ffd278;
+    background: rgba(42, 36, 24, 0.95);
+    border-color: #6b5a36;
+    font-weight: 600;
+  }
+  .controls .themes-button:hover,
+  .controls .themes-button.on {
+    color: #ffe3a8;
+    background: #3a3020;
+    border-color: #8a7446;
+  }
+  .themes-button .icon {
+    color: inherit;
   }
   .status {
     position: absolute;
@@ -345,6 +382,18 @@
       left: 8px;
       right: 8px;
       top: calc(8px + env(safe-area-inset-top));
+    }
+    .controls {
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+    .controls button {
+      height: 38px;
+      font-size: 13px;
+    }
+    .wordmark {
+      left: 8px;
+      font-size: 19px;
     }
     /* Hide zoom buttons behind the word card on phones; pinch works there. */
     .controls.raised {

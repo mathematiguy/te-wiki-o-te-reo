@@ -6,13 +6,11 @@
   let {
     themes,
     active,
-    showThemes = $bindable(true),
     onpick,
     onclose,
   }: {
     themes: Theme[];
     active: Theme | null;
-    showThemes?: boolean;
     onpick: (t: Theme) => void;
     onclose: () => void;
   } = $props();
@@ -44,11 +42,6 @@
     <button class="close" onclick={onclose} aria-label={T.themes_list.close}>×</button>
   </header>
 
-  <label class="toggle">
-    <input type="checkbox" bind:checked={showThemes} />
-    {T.themes_list.show_on_map}
-  </label>
-
   <input
     class="filter"
     type="search"
@@ -78,10 +71,12 @@
 </section>
 
 <style>
+  /* Opens beside the Themes button (bottom right); on phones, across the top of the screen. */
   .panel {
     position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
+    bottom: 0;
+    right: calc(100% + 8px);
+    z-index: 5;
     width: min(380px, calc(100vw - 16px));
     max-height: min(70dvh, 560px);
     display: flex;
@@ -97,6 +92,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 8px;
   }
   h2 {
     margin: 0;
@@ -122,20 +118,6 @@
   .close:hover {
     color: #fff;
     background: #2a2a2a;
-  }
-  .toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 6px 0 10px;
-    font-size: 14px;
-    color: #ccc;
-    cursor: pointer;
-  }
-  .toggle input {
-    width: 18px;
-    height: 18px;
-    accent-color: #e05a47;
   }
   .filter {
     box-sizing: border-box;
@@ -205,5 +187,16 @@
   .empty {
     padding: 8px 10px;
     color: #888;
+  }
+  @media (max-width: 639px) {
+    .panel {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      bottom: auto;
+      left: 8px;
+      right: 8px;
+      width: auto;
+      max-height: calc(100dvh - 80px - env(safe-area-inset-top));
+    }
   }
 </style>

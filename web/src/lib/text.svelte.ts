@@ -13,25 +13,30 @@ import text from '../content/text.yaml';
 import type { TourStep } from './tour';
 
 interface Labelled {
-  tooltip?: string;
+  label: string;
   screen_reader: string;
 }
 
 export interface SiteText {
-  page: { title: string; description: string; loading: string; map_description: string };
-  search: { placeholder: string; no_matches: string; screen_reader: string };
+  page: {
+    title: string;
+    description: string;
+    loading: string;
+    wordmark: string;
+    wordmark_screen_reader: string;
+    map_description: string;
+  };
+  search: { placeholder: string; no_matches: string; screen_reader: string; clear: string };
   buttons: {
     themes: string;
     about: Labelled;
     tour: Labelled;
     zoom_in: Labelled;
     zoom_out: Labelled;
-    whole_map: Labelled;
   };
   themes_list: {
     heading: string;
     heading_english: string;
-    show_on_map: string;
     filter_placeholder: string;
     filter_screen_reader: string;
     no_matches: string;

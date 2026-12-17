@@ -24,8 +24,7 @@ FILES = [
     (L("KupuMap.svelte"), "The map: draws every dot, label and theme outline on one canvas, and handles "
                           "panning, zooming, hovering and tapping."),
     (L("Search.svelte"), "The search box and its list of matches."),
-    (L("ThemePanel.svelte"), "The Themes list that opens from the Themes button, with its filter box and the "
-                             "switch for showing themes on the map."),
+    (L("ThemePanel.svelte"), "The Themes list that opens from the Themes button, with its filter box."),
     (L("WordCard.svelte"), "The card for a selected word: rank, count, dictionary link, nearby words."),
     (L("ThemeCard.svelte"), "The card for a selected theme: its names and its words."),
     (L("Tour.svelte"), "The tour's card and buttons."),
@@ -89,7 +88,7 @@ def short(v, width=64):
 SECTIONS = [
     ("page", "The page: the browser tab, search engines, the loading message"),
     ("search", "The search box"),
-    ("buttons", "The Themes button and the buttons down the right"),
+    ("buttons", "The buttons in the bottom right"),
     ("themes_list", "The Themes list"),
     ("word_card", "The word card"),
     ("theme_card", "The theme card"),

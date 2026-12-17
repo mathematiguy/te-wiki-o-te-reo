@@ -221,11 +221,10 @@
 
   /* Keep clear of the zoom buttons in the bottom-right corner. */
   @media (max-width: 639px) {
+    /* The labelled buttons fill the bottom right on phones, so this step's card goes up top. */
     .tour.bottom.beside-controls {
-      left: 8px;
-      right: 64px;
-      width: auto;
-      transform: none;
+      top: calc(72px + env(safe-area-inset-top));
+      bottom: auto;
     }
   }
   @media (prefers-reduced-motion: reduce) {
