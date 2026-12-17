@@ -6,6 +6,8 @@ RUN ?= docker run -it --rm $(PORT) -v $$(pwd):/work -w /work -u $(UID):$(GID)
 RUN_IMAGE ?= $(RUN) $(IMAGE):$(TAG)
 PORT ?=
 
+all: web-build
+
 web_server: PORT=-p 8000:8000
 web_server:
 	(cd D3 && $(RUN_IMAGE) python3 -m http.server)
