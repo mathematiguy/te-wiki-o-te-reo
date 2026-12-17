@@ -16,6 +16,7 @@
     highlight = [],
     themes = [],
     activeTheme = null,
+    pace = 1,
     onselect,
     onthemeselect = () => {},
   }: {
@@ -24,8 +25,10 @@
     /** Words to ring and label ahead of others (e.g. a tour stop's cluster). */
     highlight?: Kupu[];
     themes?: Theme[];
-    /** Draw every theme's outline and name (the active theme is always drawn). */
+    /** The selected theme, drawn first and brightest. */
     activeTheme?: Theme | null;
+    /** Multiplies how long the map's movements take (the tour uses 2, to slow them down). */
+    pace?: number;
     onselect: (k: Kupu | null) => void;
     onthemeselect?: (t: Theme) => void;
   } = $props();
@@ -427,6 +430,11 @@
     return [width / 2, width < 640 ? height * 0.38 : height / 2];
   }
 
+  /** A movement's length in milliseconds: none if the visitor asked for less motion. */
+  function ms(base: number): number {
+    return reducedMotion() ? 0 : base * pace;
+  }
+
   /**
    * Animate so `k` sits at the focus point. By default zooms in to at least
    * `minZoom`; pass `zoom` to use an exact zoom level instead.
@@ -441,7 +449,7 @@
       .translate(-(base.k * k.x + base.x), -(base.k * k.y + base.y));
     canvasSel
       .transition()
-      .duration(reducedMotion() ? 0 : 750)
+      .duration(ms(750))
       .call(zoomer.transform, t);
   }
 
@@ -461,16 +469,16 @@
     const t = zoomIdentity.translate(fx, fy).scale(scale).translate(-cx, -cy);
     canvasSel
       .transition()
-      .duration(reducedMotion() ? 0 : 750)
+      .duration(ms(750))
       .call(zoomer.transform, t);
   }
 
   export function zoomBy(factor: number) {
-    canvasSel.transition().duration(reducedMotion() ? 0 : 250).call(zoomer.scaleBy, factor);
+    canvasSel.transition().duration(ms(250)).call(zoomer.scaleBy, factor);
   }
 
   export function resetView() {
-    canvasSel.transition().duration(reducedMotion() ? 0 : 500).call(zoomer.transform, zoomIdentity);
+    canvasSel.transition().duration(ms(500)).call(zoomer.transform, zoomIdentity);
   }
 
   // Rebuild spatial index and fit the view whenever the word list changes.

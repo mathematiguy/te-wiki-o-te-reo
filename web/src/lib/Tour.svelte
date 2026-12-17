@@ -121,10 +121,10 @@
     box-shadow: 0 0 0 4px rgba(255, 210, 120, 0.25);
     animation: pulse 1.6s ease-in-out infinite;
     transition:
-      top 0.2s,
-      left 0.2s,
-      width 0.2s,
-      height 0.2s;
+      top 0.4s,
+      left 0.4s,
+      width 0.4s,
+      height 0.4s;
   }
   @keyframes pulse {
     50% {

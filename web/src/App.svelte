@@ -193,6 +193,7 @@
     {highlight}
     {themes}
     {activeTheme}
+    pace={touring ? 2 : 1}
     onselect={onMapSelect}
     onthemeselect={(t) => selectTheme(t)}
   />
