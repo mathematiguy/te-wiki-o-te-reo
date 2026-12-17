@@ -33,6 +33,10 @@ make web-build    # static site in web/dist/, deployable to any static host
 `gorbachev.yaml`). Run `make web-build` and commit `web/dist/` whenever the app or its data
 changes, so the published site matches the source.
 
+Pushing a change to `web/dist/` to `master` publishes it to GitHub Pages
+(`.github/workflows/pages.yml`), at https://mathematiguy.github.io/te-wiki-o-te-reo/. One-time
+setup: in the repository's Settings → Pages, set the source to **GitHub Actions**.
+
 ## Reproducible analysis (DVC)
 
 The analysis behind the map runs as a [DVC](https://dvc.org) pipeline (`dvc.yaml`, parameters in
