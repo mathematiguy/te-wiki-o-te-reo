@@ -18,7 +18,7 @@ page:
   # The browser tab and bookmarks
   title: Pūmotomoto — a visual dictionary of te reo Māori
   # Shown by search engines, not on the page
-  description: An interactive map of Māori words based on Te Ara Encyclopedia.
+  description: An interactive visual dictionary of te reo Māori based on Te Ara Encyclopedia.
   loading: E uta ana… Loading
   # Read by screen readers in place of the map
   map_description: >-
@@ -81,6 +81,7 @@ theme_card:
 #   select: a word to select, opening its word card
 #   overview: true zooms out to the whole map
 #   placement: where the card sits (bottom, top or center)
+# In a step's body, a blank line starts a new paragraph.
 tour:
   buttons:
     skip: Skip tour

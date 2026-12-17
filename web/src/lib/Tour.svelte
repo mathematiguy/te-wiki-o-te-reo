@@ -93,7 +93,12 @@
 >
   <p class="progress">{index + 1} / {steps.length}</p>
   <h2 id="tour-title">{step.title}</h2>
-  <p id="tour-body">{fill(step.body)}</p>
+  <!-- A blank line in a step's body (text.yaml) starts a new paragraph. -->
+  <div id="tour-body">
+    {#each fill(step.body).split(/\n+/) as para, i (i)}
+      <p>{para}</p>
+    {/each}
+  </div>
   <div class="actions">
     <button class="skip" onclick={onclose}>{last ? T.tour.buttons.close : T.tour.buttons.skip}</button>
     <span class="spacer"></span>
@@ -167,6 +172,12 @@
     font-size: 15px;
     line-height: 1.45;
     color: #ccc;
+  }
+  #tour-body p {
+    margin: 0;
+  }
+  #tour-body p + p {
+    margin-top: 8px;
   }
   .actions {
     display: flex;
