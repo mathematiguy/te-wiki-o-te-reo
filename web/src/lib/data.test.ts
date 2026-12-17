@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dictionaryUrl, fold, nearestInLayout, parseCsv, applyTranslations, englishShort } from './data';
+import { dictionaryUrl, fold, nearestInLayout, parseCsv, applyTranslations, englishShort, applySalience, salienceAt } from './data';
 
 const CSV = `word,x_coord,y_coord,word_count,rank
 te,0,0,100,1
@@ -86,5 +86,30 @@ matika,2,2,1,3
     expect(i.tr).toEqual({ en: 'at', draft: false });
     expect(englishShort(i)).toBe('at');
     expect(kooti.tr).toBeUndefined();
+  });
+});
+
+describe('salience', () => {
+  const rows = () =>
+    parseCsv(`word,x_coord,y_coord,word_count,rank
+te,0,0,9,1
+manu,1,1,5,2
+`);
+
+  it('interpolates between zoom levels on a log scale, flat beyond them', () => {
+    const [te, manu] = rows();
+    applySalience([te, manu], { zooms: [2, 8], words: { te: [1, 3] } });
+    expect(salienceAt(te, 1)).toBe(1);
+    expect(salienceAt(te, 2)).toBe(1);
+    expect(salienceAt(te, 4)).toBeCloseTo(2);
+    expect(salienceAt(te, 8)).toBe(3);
+    expect(salienceAt(te, 100)).toBe(3);
+    expect(salienceAt(manu, 4)).toBeUndefined();
+  });
+
+  it('ignores scores that do not match the zoom levels', () => {
+    const [te] = rows();
+    applySalience([te], { zooms: [2, 8], words: { te: [1] } });
+    expect(te.sal).toBeUndefined();
   });
 });

@@ -1,4 +1,4 @@
-import type { Kupu } from './data';
+import { salienceAt, type Kupu } from './data';
 
 export interface LabelCandidate {
   item: Kupu;
@@ -64,6 +64,17 @@ export interface Rect {
   y0: number;
   x1: number;
   y1: number;
+}
+
+/**
+ * Candidates in the order they should be labelled: by salience at `zoom` (highest first) when
+ * the words have it, otherwise as given (most frequent first). Words without a score keep
+ * their place after those with one.
+ */
+export function bySalience<T extends { item: Kupu }>(candidates: T[], zoom: number): T[] {
+  if (!candidates.some((c) => c.item.sal)) return candidates;
+  const key = new Map(candidates.map((c) => [c, salienceAt(c.item, zoom) ?? -Infinity]));
+  return [...candidates].sort((a, b) => key.get(b)! - key.get(a)!);
 }
 
 const PAD = 2;

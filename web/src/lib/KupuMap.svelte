@@ -6,7 +6,7 @@
   import { quadtree, type Quadtree } from 'd3-quadtree';
   import { englishShort, type Kupu } from './data';
   import { colourBins, colourFor, type ColourBin } from './colour';
-  import { SUB_GAP, placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
+  import { SUB_GAP, bySalience, placeLabels, type LabelBox, type LabelCandidate, type Rect } from './labels';
   import type { Theme } from './themes';
   import { T } from './text.svelte';
 
@@ -356,12 +356,16 @@
         yield { item: k, x, y, r: radius(k.count) + 2.5 };
       }
       if (wordAlpha === 0) return;
+      const onScreen: LabelCandidate[] = [];
       for (const k of items) {
         const x = ox + s * k.x;
         const y = oy + s * k.y;
         if (x < 0 || y < 0 || x > width || y > height) continue;
-        yield { item: k, x, y, r: radius(k.count) };
+        onScreen.push({ item: k, x, y, r: radius(k.count) });
       }
+      // The words that best represent what is on screen first (salience, by the zoom the screen
+      // shows: its shorter side spans 1/zoom of the map), else the most frequent.
+      yield* bySalience(onScreen, s / Math.min(width, height));
     }
     labelBoxes = placeLabels(candidates(), {
       width,

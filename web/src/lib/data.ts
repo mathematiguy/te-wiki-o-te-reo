@@ -15,6 +15,20 @@ export interface Kupu {
   tr?: Translation;
   /** Folded English gloss, for searching in English. */
   enKey?: string;
+  /** How well the word represents the map around it, by zoom (see salienceAt). */
+  sal?: Salience;
+}
+
+/** A word's salience scores at the file's zoom levels (shared by every word). */
+export interface Salience {
+  zooms: number[];
+  scores: number[];
+}
+
+/** A salience JSON, built by the salience DVC stage (reports/salience/te-ara-tsne.tex). */
+export interface SalienceFile {
+  zooms: number[];
+  words: Record<string, number[]>;
 }
 
 /** One word's entry in a translations JSON (built by the build_translations DVC stage). */
@@ -44,6 +58,8 @@ export interface Corpus {
   file: string;
   /** English for the layout's words. */
   translations?: string;
+  /** Which words best represent each part of the layout, for choosing labels. */
+  salience?: string;
 }
 
 export const CORPORA: Corpus[] = [
@@ -60,6 +76,7 @@ export const CORPORA: Corpus[] = [
     description: 'Te Ara, the Encyclopedia of New Zealand, t-SNE layout',
     file: 'data/te-ara-tsne.csv',
     translations: 'data/te-ara-tsne.translations.json',
+    salience: 'data/te-ara-tsne.salience.json',
   },
   {
     id: 'te-ara-umap',
@@ -165,14 +182,40 @@ export function englishShort(k: Kupu): string | undefined {
   return k.tr?.short ?? k.tr?.en;
 }
 
-/** Translations are extra: if they fail to load, the map still works without them. */
-async function loadTranslations(file: string): Promise<TranslationsFile | null> {
+/** Attach each word's salience scores. */
+export function applySalience(items: Kupu[], file: SalienceFile): void {
+  for (const k of items) {
+    const scores = file.words[k.word];
+    if (scores && scores.length === file.zooms.length) k.sal = { zooms: file.zooms, scores };
+  }
+}
+
+/**
+ * A word's salience at a zoom level (1 = the map's longer side fills the view), interpolated
+ * between the file's levels on a log scale and held flat beyond them; undefined without scores.
+ */
+export function salienceAt(k: Kupu, zoom: number): number | undefined {
+  const s = k.sal;
+  if (!s) return undefined;
+  const { zooms, scores } = s;
+  if (zoom <= zooms[0]) return scores[0];
+  const last = zooms.length - 1;
+  if (zoom >= zooms[last]) return scores[last];
+  let i = 1;
+  while (zooms[i] < zoom) i++;
+  const t = Math.log(zoom / zooms[i - 1]) / Math.log(zooms[i] / zooms[i - 1]);
+  return scores[i - 1] + t * (scores[i] - scores[i - 1]);
+}
+
+/** Translations and salience are extras: if one fails to load, the map works without it. */
+async function loadOptional<T>(file: string | undefined): Promise<T | null> {
+  if (!file) return null;
   try {
     const res = await fetch(import.meta.env.BASE_URL + file);
     if (!res.ok) throw new Error(`${file} (${res.status})`);
-    return (await res.json()) as TranslationsFile;
+    return (await res.json()) as T;
   } catch (e) {
-    console.warn('Could not load translations:', e);
+    console.warn('Could not load', file, e);
     return null;
   }
 }
@@ -182,7 +225,8 @@ const cache = new Map<string, Promise<Kupu[]>>();
 export function loadCorpus(corpus: Corpus): Promise<Kupu[]> {
   let p = cache.get(corpus.id);
   if (!p) {
-    const translations = corpus.translations ? loadTranslations(corpus.translations) : Promise.resolve(null);
+    const translations = loadOptional<TranslationsFile>(corpus.translations);
+    const salience = loadOptional<SalienceFile>(corpus.salience);
     p = fetch(import.meta.env.BASE_URL + corpus.file)
       .then((res) => {
         if (!res.ok) throw new Error(`Could not load ${corpus.file} (${res.status})`);
@@ -190,8 +234,9 @@ export function loadCorpus(corpus: Corpus): Promise<Kupu[]> {
       })
       .then(parseCsv)
       .then(async (items) => {
-        const file = await translations;
-        if (file) applyTranslations(items, file);
+        const [tr, sal] = await Promise.all([translations, salience]);
+        if (tr) applyTranslations(items, tr);
+        if (sal) applySalience(items, sal);
         return items;
       });
     p.catch(() => cache.delete(corpus.id));

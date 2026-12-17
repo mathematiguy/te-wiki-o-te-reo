@@ -127,8 +127,8 @@ every word on the map and writes `web/public/data/te-ara-tsne.translations.json`
 **Salience (which words to label).** The `salience` stage scores every word, at zoom levels 2× to
 24×, by how central it is among the words around it on the map: its PageRank in a graph linking
 words that are among each other's nearest by their word vectors (CSLS similarity), weighted by
-frequency. It writes `web/public/data/te-ara-tsne.salience.json`, which the site does not use yet,
-and the numbers for `reports/salience/te-ara-tsne.tex`, which explains the method and compares
+frequency. It writes `web/public/data/te-ara-tsne.salience.json`: the map labels the words on screen
+in order of salience at the current zoom (falling back to frequency without the file), and the numbers for `reports/salience/te-ara-tsne.tex`, which explains the method and compares
 settings. It uses the `word2vec` stage's vectors, since the 2018 vectors behind the layout are lost.
 
 ## Attribution

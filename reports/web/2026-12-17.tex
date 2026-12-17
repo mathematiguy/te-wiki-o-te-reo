@@ -35,7 +35,8 @@ FILES = [
     (L("data.ts"), "Loads a layout's CSV into words; the list of layouts; the dictionary link."),
     (L("themes.ts"), "Loads the themes JSON and works out each theme's outline."),
     (L("search.ts"), "Matching for the search box (ignoring macrons: nga finds ngā)."),
-    (L("labels.ts"), "Chooses which words get labels so that labels never overlap."),
+    (L("labels.ts"), "Chooses which words get labels: those that best represent what is on screen (salience) first, "
+                     "keeping labels that are already showing, so that labels never overlap."),
     (L("colour.ts"), "The dots' colours, by how common a word is."),
 ]
 
@@ -198,9 +199,10 @@ happens in the visitor's browser: there is no server code and no database, only 
 \node[data, minimum width=5.4cm] (lib) at (-4.6, -5.7) {\code{data.ts} \code{themes.ts} \code{search.ts}\\
   \code{labels.ts} \code{colour.ts} \code{tour.ts}\\\code{text.svelte.ts}\quad\footnotesize logic, no screen of its own};
 \node[data, minimum width=4.2cm, draw=accent, very thick] (text) at (4.6, -1.15) {\file{content/text.yaml}\\\footnotesize all the site's text};
-\node[data, minimum width=5.6cm] (dat) at (4.6, -5.9) {\file{web/public/data/}\\\footnotesize
+\node[data, minimum width=5.6cm] (dat) at (4.6, -6.25) {\file{web/public/data/}\\\footnotesize
   \code{te-ara-tsne.csv} (the words)\\\footnotesize \code{te-ara-tsne.themes.json} (the themes)\\\footnotesize
-  \code{te-ara-tsne.translations.json} (the English)};
+  \code{te-ara-tsne.translations.json} (the English)\\\footnotesize
+  \code{te-ara-tsne.salience.json} (which to label)};
 \draw[flow] (html) -- (main);
 \draw[flow] (main) -- (app);
 \draw[flow, dashed] (text.south west) -- (app.north east);
@@ -297,6 +299,10 @@ typed_numbers()
   \code{status: draft} the word card says so. After editing it, \code{make repro} checks there is exactly one entry
   for every word on the map and rewrites \file{web/public/data/te-ara-tsne.translations.json}. The UMAP layout has
   the same words and uses the same file.
+\item[Which words are labelled] The words on screen are labelled in order of \emph{salience}, how well each
+  represents the map around it at the current zoom, from \file{web/public/data/te-ara-tsne.salience.json}. The
+  \code{salience} DVC stage makes it from the word vectors; \file{reports/salience/te-ara-tsne.tex} explains how,
+  and its settings are in \file{params.yaml}. Without the file the site labels the most frequent words first.
 \item[The words] Every word on the map comes from \file{web/public/data/te-ara-tsne.csv}, the 2018 layout.
   Phrases are stored with underscores (\code{tai_rāwhiti}) and shown with spaces. They are the data, so they are not
   edited by hand.

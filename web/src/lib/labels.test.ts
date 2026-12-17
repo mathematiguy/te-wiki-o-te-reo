@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseCsv } from './data';
-import { placeLabels, type LabelCandidate } from './labels';
+import { applySalience, parseCsv } from './data';
+import { bySalience, placeLabels, type LabelCandidate } from './labels';
 
 const [a, b, c] = parseCsv(`word,x_coord,y_coord,word_count,rank
 alpha,0,0,3,1
@@ -131,5 +131,20 @@ describe('placeLabels sticky', () => {
       { item: b, x: 300, y: 200, r: 2 },
     ];
     expect(placeLabels(cands, { ...opts, budget: 1, sticky: new Map([[b, 1 as const]]) }).map((x) => x.item.word)).toEqual(['beta']);
+  });
+});
+
+describe('bySalience', () => {
+  it('orders by salience at the zoom, words without a score last, and leaves unscored lists alone', () => {
+    const [p, q, r] = parseCsv(`word,x_coord,y_coord,word_count,rank
+p,0,0,3,1
+q,1,1,2,2
+r,2,2,1,3
+`);
+    const cands = [p, q, r].map((item) => ({ item, x: 0, y: 0, r: 1 }));
+    expect(bySalience(cands, 4)).toBe(cands);
+    applySalience([p, q], { zooms: [2, 8], words: { p: [3, 1], q: [1, 3] } });
+    expect(bySalience(cands, 2).map((c) => c.item.word)).toEqual(['p', 'q', 'r']);
+    expect(bySalience(cands, 8).map((c) => c.item.word)).toEqual(['q', 'p', 'r']);
   });
 });
