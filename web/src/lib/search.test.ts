@@ -20,6 +20,14 @@ describe('search', () => {
     expect(words('ngā')).toEqual(['ngā', 'nga', 'ngākau', 'tikanga_tuku_iho']);
   });
 
+  it('prefers the exact macron spelling even when the macron is a combining mark', () => {
+    const list = parseCsv(`word,x_coord,y_coord,word_count,rank
+ki,0,0,800,1
+kī,0,0,10,2
+`);
+    expect(search(list, 'ki\u0304').map((k) => k.word)).toEqual(['kī', 'ki']);
+  });
+
   it('matches phrases typed with spaces or underscores', () => {
     expect(words('korero tuku')).toEqual(['kōrero_tuku_iho']);
     expect(words('korero_tuku')).toEqual(['kōrero_tuku_iho']);
