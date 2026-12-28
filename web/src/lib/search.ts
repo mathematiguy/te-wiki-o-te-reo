@@ -21,7 +21,7 @@ function startsAWord(text: string, q: string): boolean {
 export function search(items: Kupu[], query: string, limit = 8): Kupu[] {
   const q = fold(query);
   if (!q) return [];
-  const exactRaw = query.trim().toLowerCase().replace(/\s+/g, '_');
+  const exactRaw = query.trim().toLowerCase().normalize('NFC').replace(/\s+/g, '_');
   const english = q.length >= ENGLISH_FROM;
 
   const scored: { k: Kupu; s: number }[] = [];
